@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a29">
+    <title>RL-k6 | مختبر التحليل الكمي</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo">
+                <svg viewBox="0 0 100 100" role="img" aria-label="RL-k6">
+                    <path d="M50 5 91 28 91 72 50 95 9 72 9 28Z"
+                          fill="none" stroke="#39d6bd" stroke-width="4"/>
+                    <path d="M27 68V32h14q15 0 15 13t-15 13H27m17 0 15 10"
+                          fill="none" stroke="#e9f4ff"
+                          stroke-width="6" stroke-linecap="round"/>
+                    <path d="M64 68V32h8q15 0 15 18T72 68Z"
+                          fill="none" stroke="#39d6bd"
+                          stroke-width="5" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <div>
+                <h1>RL-k6</h1>
+                <small>مختبر التحليل الكمي</small>
+            </div>
+        </div>
+
+        <div class="menu-title">القائمة الرئيسية</div>
+        <nav>
+            <a class="nav-link active" href="#home">◈ الرئيسية</a>
+            <a class="nav-link" href="#market">◉ السوق الحالي</a>
+            <a class="nav-link" href="#forecast">⌁ التنبؤات</a>
+            <a class="nav-link" href="#btc">↗ مقارنة BTC</a>
+            <a class="nav-link" href="#engines">⚙ جودة المحركات</a>
+            <a class="nav-link" href="#research">⌘ البحث والتطوير</a>
+            <a class="nav-link" href="#risk">◇ إدارة المخاطر</a>
+            <a class="nav-link" href="#tests">▤ الاختبارات والتقييم</a>
+            <a class="nav-link" href="#data">▦ البيانات والتقارير</a>
+            <a class="nav-link" href="#settings">☷ الإعدادات</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            وضع البحث والتحليل فقط
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">منصة البحث الكمي</div>
+                <h2>لوحة التحكم</h2>
+            </div>
+            <div class="top-status">
+                <span class="status-dot"></span>
+                واجهة تجريبية
+            </div>
+        </header>
+
+        <section id="home" class="welcome">
+            <div>
+                <div class="eyebrow">أهلاً بك في RL-k6</div>
+                <h2>مرحباً بك في مختبر التحليل الكمي</h2>
+                <p>منصة عربية لدراسة الأسواق، تحليل البيانات، وتقييم النماذج.</p>
+            </div>
+            <div class="welcome-mark">RL-k6</div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>العملات في قائمة البحث</span>
+                <strong>10</strong>
+                <small>حسب إعدادات المشروع</small>
+            </article>
+            <article class="stat-card">
+                <span>الفواصل الزمنية</span>
+                <strong>4</strong>
+                <small>15m · 30m · 1h · 4h</small>
+            </article>
+            <article class="stat-card">
+                <span>الشموع التاريخية</span>
+                <strong>120,000</strong>
+                <small>وفق سجل تجهيز البيانات</small>
+            </article>
+            <article class="stat-card">
+                <span>التداول الحقيقي</span>
+                <strong class="off">معطّل</strong>
+                <small>لن تُرسل أوامر تداول</small>
+            </article>
+        </section>
+
+        <section class="content-grid">
+            <article class="panel wide" id="market">
+                <div class="panel-heading">
+                    <div>
+                        <h3>السوق الحالي</h3>
+                        <p>تصنيف السوق الفعلي من محركات RL-k6</p>
+                    </div>
+                    <span id="market-status" class="soon">جاري التحضير</span>
+                </div>
+
+                <div class="market-toolbar">
+                    <label for="market-timeframe">الفاصل الزمني</label>
+                    <select id="market-timeframe">
+                        <option value="15m" selected>15 دقيقة</option>
+                        <option value="30m">30 دقيقة</option>
+                        <option value="1h">ساعة</option>
+                        <option value="4h">4 ساعات</option>
+                    </select>
+                    <button id="market-refresh" type="button">تحديث البيانات</button>
+                    <span id="market-updated">لم يتم التحديث بعد</span>
+                </div>
+
+                <div id="market-message" class="market-message" role="status">
+                    جارٍ تحميل بيانات السوق...
+                </div>
+
+                <div class="market-table-wrap">
+                    <table class="market-table">
+                        <thead>
+                            <tr>
+                                <th>العملة</th>
+                                <th>حالة السوق</th>
+                                <th>التقلب</th>
+                                <th>السعر</th>
+                                <th>قوة الاتجاه</th>
+                                <th>RSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="market-table-body">
+                            <tr>
+                                <td colspan="6">بانتظار البيانات...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="market-note">
+                    البيانات من الشموع المحفوظة محلياً، والتصنيف ليس توصية تداول.
+                    وقت الشمعة المعروض هو وقت إغلاق آخر شمعة مستخدمة.
+                </p>
+            </article>
+
+            <article class="panel" id="forecast">
+                <div class="panel-heading">
+                    <div>
+                        <h3>التنبؤات</h3>
+                        <p>توقع احتمالي لـ 20 شمعة</p>
+                    </div>
+                    <span class="soon">قريباً</span>
+                </div>
+                <div class="empty-state">
+                    <span class="empty-icon">⌁</span>
+                    <strong>محرك التنبؤ لم يكتمل</strong>
+                    <p>ستظهر الاحتمالات بعد التدريب والتقييم.</p>
+                </div>
+            </article>
+
+            <article class="panel" id="btc">
+                <div class="panel-heading">
+                    <h3>مقارنة العملات مع BTC</h3>
+                    <span class="soon">قريباً</span>
+                </div>
+                <div class="empty-state">
+                    <strong>تحليل القوة النسبية والارتباط</strong>
+                    <p>سيتم ربطه لاحقاً.</p>
+                </div>
+            </article>
+
+            <article class="panel wide" id="engines">
+                <div class="panel-heading">
+                    <div>
+                        <h3>جودة المحركات</h3>
+                        <p>متابعة الجاهزية والاختبارات ونقاط التحسين</p>
+                    </div>
+                    <span class="soon">التقييم قيد الإنشاء</span>
+                </div>
+                <div class="engine-list">
+                    <div><span>محرك البيانات</span><b>موجود — يحتاج تقييماً شاملاً</b></div>
+                    <div><span>محرك الخصائص</span><b>موجود — يحتاج تحققاً مستقلاً</b></div>
+                    <div><span>محرك حالة السوق</span><b>موجود — يحتاج معايرة</b></div>
+                    <div><span>محرك أهداف التنبؤ</span><b>موجود — يحتاج معايرة</b></div>
+                    <div><span>محرك تجميع البيانات</span><b>موجود — يحتاج تقييم</b></div>
+                    <div><span>محرك تقسيم البيانات</span><b class="muted">قريباً</b></div>
+                    <div><span>محرك تدريب النماذج</span><b class="muted">قريباً</b></div>
+                </div>
+            </article>
+
+            <article class="panel" id="research">
+                <h3>البحث والتطوير</h3>
+                <p class="muted">تدريب النماذج وتحسين الخصائص ومقارنة الخوارزميات.</p>
+                <span class="soon">قريباً</span>
+            </article>
+
+            <article class="panel" id="risk">
+                <h3>إدارة المخاطر</h3>
+                <p class="muted">حجم المخاطرة، السحب الأقصى، والرسوم والانزلاق.</p>
+                <span class="soon">قريباً</span>
+            </article>
+
+            <article class="panel" id="tests">
+                <h3>الاختبارات والتقييم</h3>
+                <p class="muted">التحقق الزمني، الدقة، الثبات، واختبارات خارج العينة.</p>
+                <span class="soon">قريباً</span>
+            </article>
+
+            <article class="panel" id="data">
+                <h3>البيانات والتقارير</h3>
+                <p class="muted">التنزيل والتحديث وتدقيق جودة الشموع.</p>
+                <span class="soon">قريباً</span>
+            </article>
+
+            <article class="panel" id="settings">
+                <h3>إعدادات النظام</h3>
+                <p class="muted">إعدادات العرض والتشغيل والاتصال بالمحركات.</p>
+                <span class="soon">قريباً</span>
+            </article>
+        </section>
+
+        <footer>
+            RL-k6 QUANT LAB · منصة بحث وتحليل · التداول الحقيقي معطّل
+        </footer>
+    </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

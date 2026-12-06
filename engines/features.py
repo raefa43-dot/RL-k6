@@ -1,0 +1,193 @@
+import numpy as np
+import pandas as pd
+
+from data.candle_validator import TIMEFRAME_MS
+
+
+REQUIRED_COLUMNS = [
+    "timestamp", "open", "high", "low", "close", "volume"
+]
+
+
+def build_features(df, timeframe):
+    """
+    Build causal quantitative features from closed OHLCV candles.
+
+    The caller is responsible for providing closed candles only.
+    No future rows are used in any calculation.
+    Warm-up values remain NaN.
+    """
+
+    if timeframe not in TIMEFRAME_MS:
+        raise ValueError(f"Unsupported timeframe: {timeframe}")
+
+    if not isinstance(df, pd.DataFrame) or df.empty:
+        raise ValueError("A non-empty DataFrame is required")
+
+    missing = set(REQUIRED_COLUMNS) - set(df.columns)
+    if missing:
+        raise ValueError(f"Missing columns: {sorted(missing)}")
+
+    data = df[REQUIRED_COLUMNS].copy()
+
+    for column in REQUIRED_COLUMNS:
+        data[column] = pd.to_numeric(data[column], errors="coerce")
+
+    values = data.to_numpy(dtype=float)
+    if not np.isfinite(values).all():
+        raise ValueError("Input contains invalid numeric values")
+
+    timestamps = data["timestamp"].to_numpy(dtype=float)
+
+    if (timestamps < 0).any() or (timestamps % 1 != 0).any():
+        raise ValueError("Timestamps must be non-negative integers")
+
+    data["timestamp"] = data["timestamp"].astype("int64")
+
+    interval = TIMEFRAME_MS[timeframe]
+    ts = data["timestamp"]
+
+    if (ts % interval != 0).any():
+        raise ValueError("Timestamps are not aligned to timeframe")
+
+    differences = ts.diff().dropna()
+
+    if (differences <= 0).any():
+        raise ValueError("Timestamps must be strictly increasing")
+
+    if (differences != interval).any():
+        raise ValueError("Input contains missing candle intervals")
+
+    prices = data[["open", "high", "low", "close"]]
+
+    if (prices <= 0).any().any():
+        raise ValueError("OHLC prices must be positive")
+
+    if (data["volume"] < 0).any():
+        raise ValueError("Volume cannot be negative")
+
+    if (
+        data["high"]
+        < prices[["open", "close", "low"]].max(axis=1)
+    ).any():
+        raise ValueError("Invalid OHLC high")
+
+    if (
+        data["low"]
+        > prices[["open", "close", "high"]].min(axis=1)
+    ).any():
+        raise ValueError("Invalid OHLC low")
+
+    result = data.copy()
+
+    close = data["close"]
+    open_price = data["open"]
+    high = data["high"]
+    low = data["low"]
+    volume = data["volume"]
+
+    # Returns
+    one_period_return = close.pct_change(fill_method=None)
+
+    result["return_1"] = one_period_return
+    result["return_5"] = close.pct_change(5, fill_method=None)
+    result["return_20"] = close.pct_change(20, fill_method=None)
+
+    # Historical volatility
+    result["volatility_10"] = (
+        one_period_return.rolling(10, min_periods=10).std(ddof=0)
+    )
+    result["volatility_20"] = (
+        one_period_return.rolling(20, min_periods=20).std(ddof=0)
+    )
+
+    # Exponential moving averages
+    for period in (10, 20, 50):
+        ema = close.ewm(
+            span=period,
+            adjust=False,
+            min_periods=period,
+        ).mean()
+
+        result[f"ema_{period}"] = ema
+        result[f"close_to_ema_{period}"] = close / ema - 1
+
+    result["ema_spread_10_20"] = (
+        result["ema_10"] / result["ema_20"] - 1
+    )
+
+    # True range and ATR
+    previous_close = close.shift(1)
+
+    true_range = pd.concat(
+        [
+            high - low,
+            (high - previous_close).abs(),
+            (low - previous_close).abs(),
+        ],
+        axis=1,
+    ).max(axis=1)
+
+    result["atr_14"] = true_range.rolling(
+        14, min_periods=14
+    ).mean()
+
+    result["atr_pct"] = result["atr_14"] / close
+
+    # RSI
+    change = close.diff()
+    gains = change.clip(lower=0)
+    losses = -change.clip(upper=0)
+
+    average_gain = gains.ewm(
+        alpha=1 / 14,
+        adjust=False,
+        min_periods=14,
+    ).mean()
+
+    average_loss = losses.ewm(
+        alpha=1 / 14,
+        adjust=False,
+        min_periods=14,
+    ).mean()
+
+    relative_strength = average_gain / average_loss
+    rsi = 100 - (100 / (1 + relative_strength))
+
+    rsi = rsi.mask(
+        (average_loss == 0) & (average_gain > 0), 100
+    )
+    rsi = rsi.mask(
+        (average_gain == 0) & (average_loss > 0), 0
+    )
+    rsi = rsi.mask(
+        (average_gain == 0) & (average_loss == 0), 50
+    )
+
+    result["rsi_14"] = rsi
+
+    # Volume activity
+    result["volume_sma_20"] = volume.rolling(
+        20, min_periods=20
+    ).mean()
+
+    result["volume_ratio_20"] = (
+        volume / result["volume_sma_20"]
+    )
+
+    # Candle structure
+    result["candle_range_pct"] = (high - low) / close
+    result["candle_body_pct"] = (close - open_price) / open_price
+
+    upper_wick = high - pd.concat(
+        [open_price, close], axis=1
+    ).max(axis=1)
+
+    lower_wick = pd.concat(
+        [open_price, close], axis=1
+    ).min(axis=1) - low
+
+    result["upper_wick_pct"] = upper_wick / close
+    result["lower_wick_pct"] = lower_wick / close
+
+    return result

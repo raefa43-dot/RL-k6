@@ -1,0 +1,217 @@
+import pandas as pd
+
+from config.markets import SYMBOLS
+from config.settings import TIMEFRAMES, HISTORY_CANDLES
+
+from data.downloader import fetch_candles
+from data.download_quality import validate_download_quality
+from data.storage import load_candles, save_candles
+
+
+MAX_INCREMENTAL_BATCHES = 5
+
+
+def _validate_overlap(local_data, downloaded_data):
+    """Reject changed OHLCV values in the overlap candle."""
+
+    columns = ("open", "high", "low", "close", "volume")
+    local_row = local_data.iloc[-1]
+    downloaded_row = downloaded_data.iloc[0]
+
+    for column in columns:
+        try:
+            old_value = float(local_row[column])
+            new_value = float(downloaded_row[column])
+        except (TypeError, ValueError, KeyError) as exc:
+            raise ValueError(
+                f"Invalid overlap value in {column}: {exc}"
+            ) from exc
+
+        import math
+
+        if not math.isfinite(old_value) or not math.isfinite(new_value):
+            raise ValueError(f"Non-finite overlap value in {column}")
+
+        if not math.isclose(
+            old_value, new_value,
+            rel_tol=1e-10, abs_tol=1e-12,
+        ):
+            raise ValueError(
+                f"Incremental overlap mismatch in {column}: "
+                f"stored={old_value}, received={new_value}"
+            )
+
+
+def _fetch_incremental_batches(
+    exchange, symbol, timeframe, local_data, limit
+):
+    """Fetch bounded incremental batches, preserving overlap checks."""
+
+    cursor = int(local_data["timestamp"].iloc[-1])
+    reference = local_data.iloc[[-1]].copy()
+    new_frames = []
+    last_batch_size = 0
+    batches_used = 0
+    no_more_data = False
+
+    for _ in range(MAX_INCREMENTAL_BATCHES):
+        df, report = fetch_candles(
+            exchange,
+            symbol,
+            timeframe,
+            limit=limit,
+            since=cursor,
+        )
+
+        if df.empty:
+            no_more_data = True
+            break
+
+        validate_download_quality(report, actual_rows=len(df))
+
+        first_timestamp = int(df["timestamp"].iloc[0])
+        if first_timestamp != cursor:
+            raise ValueError(
+                "Incremental update overlap mismatch: "
+                f"expected={cursor}, received={first_timestamp}"
+            )
+
+        _validate_overlap(reference, df)
+
+        batches_used += 1
+        last_batch_size = len(df)
+
+        if len(df) == 1:
+            no_more_data = True
+            break
+
+        new_frames.append(df.iloc[1:].copy())
+        reference = df.iloc[[-1]].copy()
+        cursor = int(df["timestamp"].iloc[-1])
+
+        if len(df) < limit:
+            break
+
+    if not new_frames:
+        return None, 0, True, batches_used
+
+    combined = pd.concat(
+        [local_data.iloc[[-1]].copy(), *new_frames],
+        ignore_index=True,
+    )
+
+    catch_up_complete = no_more_data or last_batch_size < limit
+
+    return (
+        combined,
+        sum(len(frame) for frame in new_frames),
+        catch_up_complete,
+        batches_used,
+    )
+
+
+def update_market_data(
+    exchange,
+    symbols=None,
+    timeframes=None,
+    limit=100,
+):
+    symbols = symbols or SYMBOLS
+    timeframes = timeframes or TIMEFRAMES
+
+    if isinstance(limit, bool) or not isinstance(limit, int) or limit < 2:
+        raise ValueError("limit must be an integer >= 2")
+
+    limit = min(limit, HISTORY_CANDLES)
+    results = []
+
+    for symbol in symbols:
+        for timeframe in timeframes:
+            print(f"Updating {symbol} | {timeframe}")
+
+            try:
+                try:
+                    local_data = load_candles(symbol, timeframe)
+
+                    if local_data.empty:
+                        raise ValueError("Local candle storage is empty")
+
+                    last_timestamp = int(
+                        local_data["timestamp"].iloc[-1]
+                    )
+
+                except FileNotFoundError:
+                    local_data = None
+                    last_timestamp = None
+
+                if last_timestamp is not None:
+                    df, new_candles, complete, batches = (
+                        _fetch_incremental_batches(
+                            exchange,
+                            symbol,
+                            timeframe,
+                            local_data,
+                            limit,
+                        )
+                    )
+
+                    if df is None:
+                        results.append({
+                            "symbol": symbol,
+                            "timeframe": timeframe,
+                            "status": "NO_NEW_DATA",
+                            "downloaded": 0,
+                            "stored": len(local_data),
+                            "catch_up_complete": True,
+                            "batches": batches,
+                            "gaps": 0,
+                            "duplicates": 0,
+                        })
+                        continue
+
+                else:
+                    df, validation = fetch_candles(
+                        exchange,
+                        symbol,
+                        timeframe,
+                        limit=limit,
+                        since=None,
+                    )
+
+                    if df.empty:
+                        raise RuntimeError(
+                            "Empty response: no local history exists"
+                        )
+
+                    validate_download_quality(
+                        validation,
+                        actual_rows=len(df),
+                    )
+
+                    new_candles = len(df)
+                    complete = len(df) < limit
+                    batches = 1
+
+                storage = save_candles(df, symbol, timeframe)
+
+                results.append({
+                    "symbol": symbol,
+                    "timeframe": timeframe,
+                    "status": "SUCCESS" if complete else "PARTIAL",
+                    "downloaded": new_candles,
+                    "stored": storage["rows"],
+                    "catch_up_complete": complete,
+                    "batches": batches,
+                    "gaps": 0,
+                    "duplicates": 0,
+                })
+
+            except Exception as exc:
+                results.append({
+                    "symbol": symbol,
+                    "timeframe": timeframe,
+                    "status": "FAILED",
+                    "error": f"{type(exc).__name__}: {exc}",
+                })
+
+    return results

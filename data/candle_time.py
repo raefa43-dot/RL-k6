@@ -1,0 +1,42 @@
+import math
+import time
+
+import pandas as pd
+
+from .candle_validator import TIMEFRAME_MS
+
+
+def filter_closed_candles(df, timeframe, now_ms=None):
+    """
+    Return a copy containing only candles whose closing time has passed.
+
+    Candle timestamps represent the candle opening time.
+    A candle is closed when timestamp + timeframe duration <= now_ms.
+    """
+    if timeframe not in TIMEFRAME_MS:
+        raise ValueError(f"Unsupported timeframe: {timeframe}")
+
+    if not isinstance(df, pd.DataFrame):
+        raise TypeError("df must be a pandas DataFrame")
+
+    if "timestamp" not in df.columns:
+        raise ValueError("DataFrame must contain a timestamp column")
+
+    if now_ms is None:
+        now_ms = time.time() * 1000
+
+    if isinstance(now_ms, bool) or not isinstance(now_ms, (int, float)):
+        raise TypeError("now_ms must be a finite number")
+
+    if not math.isfinite(now_ms):
+        raise ValueError("now_ms must be a finite number")
+
+    timestamps = pd.to_numeric(df["timestamp"], errors="coerce")
+
+    if timestamps.isna().any() or not timestamps.map(math.isfinite).all():
+        raise ValueError("timestamps must contain finite numeric values")
+
+    interval_ms = TIMEFRAME_MS[timeframe]
+    closed_mask = timestamps + interval_ms <= now_ms
+
+    return df.loc[closed_mask].copy()

@@ -1,0 +1,127 @@
+import unittest
+
+import numpy as np
+import pandas as pd
+
+from engines.features import build_features
+
+
+class FeatureEngineTests(unittest.TestCase):
+
+    def setUp(self):
+        self.start = 1764576000000
+        self.interval = 15 * 60 * 1000
+
+        rows = []
+        for i in range(100):
+            close = 100 + i * 0.2 + np.sin(i / 4)
+
+            rows.append({
+                "timestamp": self.start + i * self.interval,
+                "open": close - 0.3,
+                "high": close + 0.8,
+                "low": close - 0.7,
+                "close": close,
+                "volume": 100 + i,
+            })
+
+        self.df = pd.DataFrame(rows)
+
+    def test_expected_features_are_created(self):
+        result = build_features(self.df, "15m")
+
+        expected = {
+            "return_1",
+            "return_5",
+            "return_20",
+            "volatility_10",
+            "volatility_20",
+            "ema_10",
+            "ema_20",
+            "ema_50",
+            "atr_14",
+            "atr_pct",
+            "rsi_14",
+            "volume_sma_20",
+            "volume_ratio_20",
+            "candle_range_pct",
+            "candle_body_pct",
+            "upper_wick_pct",
+            "lower_wick_pct",
+        }
+
+        self.assertTrue(expected.issubset(result.columns))
+
+    def test_timestamp_and_input_rows_are_preserved(self):
+        result = build_features(self.df, "15m")
+
+        self.assertEqual(len(result), len(self.df))
+        self.assertEqual(
+            result["timestamp"].tolist(),
+            self.df["timestamp"].tolist(),
+        )
+
+    def test_warmup_values_remain_nan(self):
+        result = build_features(self.df, "15m")
+
+        self.assertTrue(result["return_1"].iloc[0] != result["return_1"].iloc[0])
+        self.assertTrue(result["return_20"].iloc[:20].isna().all())
+        self.assertTrue(result["ema_50"].iloc[:49].isna().all())
+        self.assertTrue(result["atr_14"].iloc[:13].isna().all())
+
+    def test_features_are_deterministic(self):
+        first = build_features(self.df, "15m")
+        second = build_features(self.df, "15m")
+
+        pd.testing.assert_frame_equal(first, second)
+
+    def test_future_rows_do_not_change_past_features(self):
+        original = build_features(self.df, "15m")
+
+        changed = self.df.copy()
+        changed.loc[90:, "close"] *= 1.5
+        changed.loc[90:, "high"] *= 1.5
+        changed.loc[90:, "open"] *= 1.5
+
+        modified = build_features(changed, "15m")
+
+        pd.testing.assert_frame_equal(
+            original.iloc[:90].reset_index(drop=True),
+            modified.iloc[:90].reset_index(drop=True),
+        )
+
+    def test_unsorted_timestamps_are_rejected(self):
+        invalid = self.df.iloc[::-1].reset_index(drop=True)
+
+        with self.assertRaises(ValueError):
+            build_features(invalid, "15m")
+
+    def test_duplicate_timestamps_are_rejected(self):
+        invalid = pd.concat(
+            [self.df, self.df.iloc[[10]]],
+            ignore_index=True,
+        )
+
+        with self.assertRaises(ValueError):
+            build_features(invalid, "15m")
+
+    def test_missing_intervals_are_rejected(self):
+        invalid = self.df.drop(index=10).reset_index(drop=True)
+
+        with self.assertRaisesRegex(ValueError, "missing candle"):
+            build_features(invalid, "15m")
+
+    def test_invalid_timeframe_is_rejected(self):
+        with self.assertRaises(ValueError):
+            build_features(self.df, "5m")
+
+    def test_invalid_prices_are_rejected(self):
+        invalid = self.df.copy()
+        invalid.loc[10, "low"] = invalid.loc[10, "high"] + 1
+
+        with self.assertRaises(ValueError):
+            build_features(invalid, "15m")
+
+
+if __name__ == "__main__":
+    unittest.main()

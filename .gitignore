@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local market data
+storage/
+data/candles/
+
+# Generated reports and logs
+reports/*
+!reports/.gitkeep
+*.log
+
+# Backups
+backups/
+*.bak
+*.backup
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary source snapshots
+*.before_*
