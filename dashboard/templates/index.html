@@ -59,8 +59,14 @@
             <div class="timeframe-control"><label for="timeframe">الفاصل</label><select id="timeframe"><option value="15m">15m</option><option value="30m">30m</option><option value="1h">1h</option><option value="4h">4h</option></select></div>
           </div>
           <div class="quote-line"><div class="quote-main"><b id="selected-price">—</b><span id="selected-regime" class="regime-chip">بانتظار البيانات</span></div><span class="quote-caption">آخر سعر إغلاق متاح</span></div>
+          <div class="chart-tools" aria-label="مؤشرات الرسم">
+            <label><input id="show-ema20" type="checkbox" checked> EMA 20</label>
+            <label><input id="show-sma50" type="checkbox"> SMA 50</label>
+            <label><input id="show-bbands" type="checkbox"> Bollinger</label>
+          </div>
           <div class="chart-stage"><div class="chart-axis-label">PRICE · USDT</div><canvas id="price-chart" role="img" aria-label="مخطط الشموع اليابانية لآخر الشموع المغلقة"></canvas><div id="chart-empty" class="chart-empty" hidden><b>لا توجد شموع متاحة</b><span>بانتظار بيانات OHLC المغلقة من محرك السوق</span></div></div>
-          <div class="chart-legend"><span><i class="legend-up"></i> صاعد</span><span><i class="legend-down"></i> هابط</span><span class="legend-note">شموع مغلقة فقط</span></div>
+          <div class="chart-legend"><span><i class="legend-up"></i> صاعد</span><span><i class="legend-down"></i> هابط</span><span class="legend-note">اضغط على أي شمعة لعرض بياناتها · شموع مغلقة فقط</span></div>
+          <div class="selected-candle" id="selected-candle"><b>بيانات الشمعة المحددة</b><span>اضغط على شمعة داخل الرسم لعرض الافتتاح والأعلى والأدنى والإغلاق والحجم.</span></div>
           <div class="indicator-row">
             <div><span>الاتجاه</span><b id="metric-trend">—</b></div>
             <div><span>قوة الاتجاه</span><b id="metric-strength">—</b></div>
