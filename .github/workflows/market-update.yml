@@ -16,6 +16,8 @@ jobs:
   update-market:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      RUNNER_EXIT_CODE: "1"
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -32,7 +34,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.14"
           cache: pip
           cache-dependency-path: source/requirements.txt
 
@@ -61,6 +63,7 @@ jobs:
           echo "RUNNER_EXIT_CODE=$result" >> "$GITHUB_ENV"
 
       - name: Persist candle history and dashboard snapshot
+        if: always()
         run: |
           rm -rf market-data-store/storage
           if [ -d source/storage ]; then
@@ -86,6 +89,6 @@ jobs:
         if: always()
         run: |
           if [ "${RUNNER_EXIT_CODE:-1}" != "0" ]; then
-            echo "Market runner reported an error: ${RUNNER_EXIT_CODE:-unknown}"
+            echo "Market runner did not complete successfully (exit code: ${RUNNER_EXIT_CODE:-not-run})."
             exit 1
           fi
