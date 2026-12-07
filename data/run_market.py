@@ -100,12 +100,18 @@ def main():
 
             try:
                 result = _market_result(symbol, timeframe)
-                result["status"] = "ok"
-                if update_status:
-                    result["data_update_status"] = update_status.get("status")
-                    result["catch_up_complete"] = update_status.get(
-                        "catch_up_complete"
-                    )
+                update_state = update_status.get("status") if update_status else "UNKNOWN"
+                result["data_update_status"] = update_state
+                result["catch_up_complete"] = (
+                    update_status.get("catch_up_complete")
+                    if update_status else None
+                )
+                if update_state == "FAILED":
+                    result["status"] = "stale"
+                elif update_state == "PARTIAL":
+                    result["status"] = "catching_up"
+                else:
+                    result["status"] = "ok"
                 market_results.append(result)
             except Exception as exc:
                 market_results.append({
