@@ -73,7 +73,8 @@ def parse_task(comment):
     except json.JSONDecodeError: return None
     if not isinstance(payload, dict): return None
     task_id, task = payload.get("task_id"), payload.get("task")
-    if not isinstance(task_id, str) or not (1 <= len(task_id) <= 80) or task not in TASKS: return None
+    if not isinstance(task_id, str) or not (1 <= len(task_id) <= 80): return None
+    if not isinstance(task, str) or task not in TASKS: return None
     return task_id, task
 
 def post_result(token, issue, task_id, source_id, result, branch):
