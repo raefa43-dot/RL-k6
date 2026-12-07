@@ -75,8 +75,10 @@ def _market_result(symbol, timeframe):
 
 
 NEWS_FEEDS = (
-    ("CoinDesk", "https://www.coindesk.com/arc/outboundfeeds/rss/?outputType=xml"),
-    ("Cointelegraph", "https://cointelegraph.com/rss"),
+    (
+        "أخبار العملات الرقمية بالعربية",
+        "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9+OR+%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86+when%3A2d&hl=ar&gl=EG&ceid=EG%3Aar",
+    ),
 )
 
 
