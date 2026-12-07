@@ -3,7 +3,7 @@
   "schema_version": 1,
   "status": "ok",
   "source": "binance_spot_public_market_data",
-  "generated_at": "2026-12-07T02:20:02.054202+00:00",
+  "generated_at": "2026-12-07T04:04:43.355231+00:00",
   "live_orders": false,
   "paper_trading": false,
   "total_symbols": 10,
@@ -32,8 +32,8 @@
       "symbol": "BTC/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
@@ -43,8 +43,8 @@
       "symbol": "BTC/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
@@ -54,8 +54,8 @@
       "symbol": "BTC/USDT",
       "timeframe": "1h",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3001,
+      "downloaded": 2,
+      "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
@@ -64,39 +64,6 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "ZEC/USDT",
-      "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "ZEC/USDT",
-      "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "ZEC/USDT",
-      "timeframe": "1h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -107,40 +74,40 @@
     },
     {
       "symbol": "ZEC/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "QNT/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "QNT/USDT",
+      "symbol": "ZEC/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "QNT/USDT",
+      "symbol": "ZEC/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "ZEC/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -151,40 +118,40 @@
     },
     {
       "symbol": "QNT/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "BNB/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "BNB/USDT",
+      "symbol": "QNT/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "BNB/USDT",
+      "symbol": "QNT/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "QNT/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -195,40 +162,40 @@
     },
     {
       "symbol": "BNB/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "SOL/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "SOL/USDT",
+      "symbol": "BNB/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "SOL/USDT",
+      "symbol": "BNB/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "BNB/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -239,40 +206,40 @@
     },
     {
       "symbol": "SOL/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "PROM/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "PROM/USDT",
+      "symbol": "SOL/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "PROM/USDT",
+      "symbol": "SOL/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "SOL/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -283,40 +250,40 @@
     },
     {
       "symbol": "PROM/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "LINK/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "LINK/USDT",
+      "symbol": "PROM/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "LINK/USDT",
+      "symbol": "PROM/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "PROM/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -327,40 +294,40 @@
     },
     {
       "symbol": "LINK/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "NEAR/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "NEAR/USDT",
+      "symbol": "LINK/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "NEAR/USDT",
+      "symbol": "LINK/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "LINK/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -371,40 +338,40 @@
     },
     {
       "symbol": "NEAR/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "LTC/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "LTC/USDT",
+      "symbol": "NEAR/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "LTC/USDT",
+      "symbol": "NEAR/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "NEAR/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -415,40 +382,40 @@
     },
     {
       "symbol": "LTC/USDT",
-      "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
-      "catch_up_complete": true,
-      "batches": 1,
-      "gaps": 0,
-      "duplicates": 0
-    },
-    {
-      "symbol": "RENDER/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 2,
-      "stored": 3005,
+      "downloaded": 7,
+      "stored": 3012,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "RENDER/USDT",
+      "symbol": "LTC/USDT",
       "timeframe": "30m",
       "status": "SUCCESS",
-      "downloaded": 1,
-      "stored": 3002,
+      "downloaded": 4,
+      "stored": 3006,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
       "duplicates": 0
     },
     {
-      "symbol": "RENDER/USDT",
+      "symbol": "LTC/USDT",
       "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "LTC/USDT",
+      "timeframe": "4h",
       "status": "SUCCESS",
       "downloaded": 1,
       "stored": 3001,
@@ -459,10 +426,43 @@
     },
     {
       "symbol": "RENDER/USDT",
+      "timeframe": "15m",
+      "status": "SUCCESS",
+      "downloaded": 7,
+      "stored": 3012,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "RENDER/USDT",
+      "timeframe": "30m",
+      "status": "SUCCESS",
+      "downloaded": 4,
+      "stored": 3006,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "RENDER/USDT",
+      "timeframe": "1h",
+      "status": "SUCCESS",
+      "downloaded": 2,
+      "stored": 3003,
+      "catch_up_complete": true,
+      "batches": 1,
+      "gaps": 0,
+      "duplicates": 0
+    },
+    {
+      "symbol": "RENDER/USDT",
       "timeframe": "4h",
-      "status": "NO_NEW_DATA",
-      "downloaded": 0,
-      "stored": 3000,
+      "status": "SUCCESS",
+      "downloaded": 1,
+      "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
       "gaps": 0,
@@ -473,73 +473,17 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 47001.6,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 47201.6,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.21657877933306657,
-      "rsi_14": 62.78717501448946,
-      "atr_pct": 0.008384836139316855,
-      "closed_candles": 3005,
+      "trend_strength": 0.9755398680001227,
+      "rsi_14": 61.93504373018728,
+      "atr_pct": 0.008673147278300488,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 43308.3,
-          "high": 43536.0,
-          "low": 43145.41,
-          "close": 43290.01,
-          "volume": 352.86438
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 43292.6,
-          "high": 43412.0,
-          "low": 43098.03,
-          "close": 43214.33,
-          "volume": 361.46368
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 43214.32,
-          "high": 43308.16,
-          "low": 43075.98,
-          "close": 43229.5,
-          "volume": 364.25203
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 43229.49,
-          "high": 43560.61,
-          "low": 43161.51,
-          "close": 43419.15,
-          "volume": 525.05368
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 43419.15,
-          "high": 43699.58,
-          "low": 43293.38,
-          "close": 43661.72,
-          "volume": 485.39385
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 43661.72,
-          "high": 43952.0,
-          "low": 43524.88,
-          "close": 43727.59,
-          "volume": 567.9156
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 43727.59,
-          "high": 43850.0,
-          "low": 43545.25,
-          "close": 43668.17,
-          "volume": 357.10335
-        },
         {
           "timestamp": 1796508000000,
           "open": 43668.17,
@@ -1443,6 +1387,62 @@
           "low": 46600.0,
           "close": 47001.6,
           "volume": 891.4837
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 47001.6,
+          "high": 47149.57,
+          "low": 46769.33,
+          "close": 47066.65,
+          "volume": 391.81749
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 47066.66,
+          "high": 47125.5,
+          "low": 46852.89,
+          "close": 46999.27,
+          "volume": 470.35414
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 46999.28,
+          "high": 47331.99,
+          "low": 46914.66,
+          "close": 47248.42,
+          "volume": 477.51691
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 47248.43,
+          "high": 47509.5,
+          "low": 46903.73,
+          "close": 46994.36,
+          "volume": 795.53458
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 46996.57,
+          "high": 47153.29,
+          "low": 46757.99,
+          "close": 46877.22,
+          "volume": 362.06046
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 46877.22,
+          "high": 47126.34,
+          "low": 46829.99,
+          "close": 47087.69,
+          "volume": 408.90718
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 47087.69,
+          "high": 47240.0,
+          "low": 47052.61,
+          "close": 47201.6,
+          "volume": 344.38058
         }
       ],
       "data_update_status": "SUCCESS",
@@ -1452,49 +1452,17 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 46600.0,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 47201.6,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.2442605267727094,
-      "rsi_14": 57.79983120426156,
-      "atr_pct": 0.010048359901900667,
-      "closed_candles": 3002,
+      "trend_strength": 0.5171714271866191,
+      "rsi_14": 62.06594641505047,
+      "atr_pct": 0.010896361866667965,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 51889.41,
-          "high": 52327.05,
-          "low": 51575.77,
-          "close": 51849.31,
-          "volume": 1340.80559
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 51849.3,
-          "high": 52194.0,
-          "low": 51048.01,
-          "close": 51492.97,
-          "volume": 2051.38699
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 51492.97,
-          "high": 51735.68,
-          "low": 50800.0,
-          "close": 50896.04,
-          "volume": 2481.24431
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 50896.04,
-          "high": 51464.01,
-          "low": 50738.63,
-          "close": 51145.5,
-          "volume": 1325.68736
-        },
         {
           "timestamp": 1796400000000,
           "open": 51145.16,
@@ -2422,6 +2390,38 @@
           "low": 46086.97,
           "close": 46600.0,
           "volume": 635.04143
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 46600.0,
+          "high": 47383.54,
+          "low": 46600.0,
+          "close": 47066.65,
+          "volume": 1283.30119
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 47066.66,
+          "high": 47331.99,
+          "low": 46852.89,
+          "close": 47248.42,
+          "volume": 947.87105
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 47248.43,
+          "high": 47509.5,
+          "low": 46757.99,
+          "close": 46877.22,
+          "volume": 1157.59504
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 46877.22,
+          "high": 47240.0,
+          "low": 46829.99,
+          "close": 47201.6,
+          "volume": 753.28776
         }
       ],
       "data_update_status": "SUCCESS",
@@ -2431,33 +2431,17 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 46600.0,
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 47201.6,
       "market_regime": "UPTREND",
       "trend_regime": "UPTREND",
       "volatility_regime": "NORMAL",
-      "trend_strength": 1.0250675413783514,
-      "rsi_14": 58.51485521097462,
-      "atr_pct": 0.018732587369711843,
-      "closed_candles": 3001,
+      "trend_strength": 1.1107112645763584,
+      "rsi_14": 62.39978879897349,
+      "atr_pct": 0.015382302415898748,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 59711.38,
-          "high": 60122.85,
-          "low": 59599.26,
-          "close": 59792.58,
-          "volume": 897.64585
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 59792.58,
-          "high": 59974.41,
-          "low": 59501.23,
-          "close": 59860.18,
-          "volume": 680.39922
-        },
         {
           "timestamp": 1796184000000,
           "open": 59860.18,
@@ -3401,6 +3385,22 @@
           "low": 45867.57,
           "close": 46600.0,
           "volume": 1493.03566
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 46600.0,
+          "high": 47383.54,
+          "low": 46600.0,
+          "close": 47248.42,
+          "volume": 2231.17224
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 47248.43,
+          "high": 47509.5,
+          "low": 46757.99,
+          "close": 47201.6,
+          "volume": 1910.8828
         }
       ],
       "data_update_status": "SUCCESS",
@@ -3410,25 +3410,17 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 46428.74,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 47201.6,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 4.225531512970821,
-      "rsi_14": 40.16530826743642,
-      "atr_pct": 0.053002761405358596,
-      "closed_candles": 3000,
+      "trend_strength": 3.509346720637265,
+      "rsi_14": 43.60272279232831,
+      "atr_pct": 0.050307692354254335,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 64882.88,
-          "high": 65200.0,
-          "low": 64385.99,
-          "close": 65056.52,
-          "volume": 3318.6107
-        },
         {
           "timestamp": 1794888000000,
           "open": 65056.53,
@@ -4380,82 +4372,34 @@
           "low": 45552.11,
           "close": 46428.74,
           "volume": 5547.24747
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 46428.48,
+          "high": 47509.5,
+          "low": 45867.57,
+          "close": 47201.6,
+          "volume": 7034.2293
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "ZEC/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 814.22,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 803.28,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.9663927484386868,
-      "rsi_14": 46.551258806747015,
-      "atr_pct": 0.014309049502240533,
-      "closed_candles": 3005,
+      "trend_strength": 0.9953969268708667,
+      "rsi_14": 42.02149531818725,
+      "atr_pct": 0.012980707669981668,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 837.02,
-          "high": 840.84,
-          "low": 831.01,
-          "close": 831.27,
-          "volume": 2837.495
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 831.33,
-          "high": 833.14,
-          "low": 823.05,
-          "close": 823.86,
-          "volume": 1959.194
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 824.07,
-          "high": 832.02,
-          "low": 821.28,
-          "close": 828.58,
-          "volume": 1524.911
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 828.59,
-          "high": 837.85,
-          "low": 824.18,
-          "close": 831.48,
-          "volume": 1937.331
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 831.36,
-          "high": 848.26,
-          "low": 829.13,
-          "close": 846.33,
-          "volume": 2383.127
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 846.15,
-          "high": 868.02,
-          "low": 844.72,
-          "close": 862.07,
-          "volume": 3997.287
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 862.12,
-          "high": 867.01,
-          "low": 849.12,
-          "close": 853.15,
-          "volume": 1799.817
-        },
         {
           "timestamp": 1796508000000,
           "open": 853.07,
@@ -5359,6 +5303,62 @@
           "low": 804.0,
           "close": 814.22,
           "volume": 3189.082
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 814.39,
+          "high": 819.71,
+          "low": 809.63,
+          "close": 811.44,
+          "volume": 1890.98
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 811.56,
+          "high": 811.57,
+          "low": 803.3,
+          "close": 805.68,
+          "volume": 1433.711
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 805.76,
+          "high": 810.68,
+          "low": 801.65,
+          "close": 805.93,
+          "volume": 2078.254
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 805.96,
+          "high": 813.6,
+          "low": 798.21,
+          "close": 803.03,
+          "volume": 2359.57
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 803.02,
+          "high": 805.67,
+          "low": 793.76,
+          "close": 796.55,
+          "volume": 3136.481
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 796.79,
+          "high": 803.96,
+          "low": 794.16,
+          "close": 802.26,
+          "volume": 1289.516
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 802.27,
+          "high": 805.38,
+          "low": 800.82,
+          "close": 803.28,
+          "volume": 866.317
         }
       ],
       "data_update_status": "SUCCESS",
@@ -5368,49 +5368,17 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 806.52,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 803.28,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.5742935634676831,
-      "rsi_14": 41.75001865550432,
-      "atr_pct": 0.01800858715752332,
-      "closed_candles": 3002,
+      "trend_strength": 0.7430840399766566,
+      "rsi_14": 42.3421628459071,
+      "atr_pct": 0.018769473729139115,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 916.0,
-          "high": 931.53,
-          "low": 911.0,
-          "close": 926.89,
-          "volume": 4902.633
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 926.52,
-          "high": 936.61,
-          "low": 896.18,
-          "close": 907.38,
-          "volume": 13387.762
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 907.47,
-          "high": 911.56,
-          "low": 897.01,
-          "close": 900.85,
-          "volume": 5274.996
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 900.85,
-          "high": 909.21,
-          "low": 891.0,
-          "close": 894.62,
-          "volume": 4932.481
-        },
         {
           "timestamp": 1796400000000,
           "open": 894.62,
@@ -6338,6 +6306,38 @@
           "low": 798.51,
           "close": 806.52,
           "volume": 3515.829
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 806.4,
+          "high": 819.97,
+          "low": 804.0,
+          "close": 811.44,
+          "volume": 5080.062
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 811.56,
+          "high": 811.57,
+          "low": 801.65,
+          "close": 805.93,
+          "volume": 3511.965
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 805.96,
+          "high": 813.6,
+          "low": 793.76,
+          "close": 796.55,
+          "volume": 5496.051
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 796.79,
+          "high": 805.38,
+          "low": 794.16,
+          "close": 803.28,
+          "volume": 2155.833
         }
       ],
       "data_update_status": "SUCCESS",
@@ -6347,33 +6347,17 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 806.52,
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 803.28,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.2606955070332427,
-      "rsi_14": 43.22045010603039,
-      "atr_pct": 0.031762563677457264,
-      "closed_candles": 3001,
+      "trend_strength": 0.4375625699735309,
+      "rsi_14": 42.06018378392234,
+      "atr_pct": 0.028131091097927042,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 805.52,
-          "high": 816.9,
-          "low": 804.16,
-          "close": 806.93,
-          "volume": 6296.281
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 807.02,
-          "high": 810.74,
-          "low": 789.51,
-          "close": 797.19,
-          "volume": 8021.062
-        },
         {
           "timestamp": 1796184000000,
           "open": 797.17,
@@ -7317,6 +7301,22 @@
           "low": 798.51,
           "close": 806.52,
           "volume": 8342.461
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 806.4,
+          "high": 819.97,
+          "low": 801.65,
+          "close": 805.93,
+          "volume": 8592.027
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 805.96,
+          "high": 813.6,
+          "low": 793.76,
+          "close": 803.28,
+          "volume": 7651.884
         }
       ],
       "data_update_status": "SUCCESS",
@@ -7326,25 +7326,17 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 818.18,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 803.28,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "HIGH",
-      "trend_strength": 0.24249230663957208,
-      "rsi_14": 47.77509611884933,
-      "atr_pct": 0.08281796181769294,
-      "closed_candles": 3000,
+      "trend_strength": 0.35791135464474205,
+      "rsi_14": 45.52025251988428,
+      "atr_pct": 0.08006548152574447,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 904.72,
-          "high": 926.32,
-          "low": 896.84,
-          "close": 922.86,
-          "volume": 23973.694
-        },
         {
           "timestamp": 1794888000000,
           "open": 922.86,
@@ -8296,82 +8288,34 @@
           "low": 807.86,
           "close": 818.18,
           "volume": 30746.122
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 818.17,
+          "high": 823.75,
+          "low": 793.76,
+          "close": 803.28,
+          "volume": 29524.502
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "QNT/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 120.83,
-      "market_regime": "RANGE",
-      "trend_regime": "RANGE",
-      "volatility_regime": "NORMAL",
-      "trend_strength": 0.09566044252182529,
-      "rsi_14": 55.75809021964773,
-      "atr_pct": 0.01021506011988509,
-      "closed_candles": 3005,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 122.27,
+      "market_regime": "LOW_VOLATILITY",
+      "trend_regime": "UPTREND",
+      "volatility_regime": "LOW",
+      "trend_strength": 1.0752247648580593,
+      "rsi_14": 62.65480349294417,
+      "atr_pct": 0.008534975288880604,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 112.72,
-          "high": 113.14,
-          "low": 112.29,
-          "close": 112.73,
-          "volume": 916.573
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 112.68,
-          "high": 113.0,
-          "low": 112.5,
-          "close": 112.53,
-          "volume": 332.251
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 112.51,
-          "high": 112.51,
-          "low": 111.76,
-          "close": 112.11,
-          "volume": 189.424
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 112.1,
-          "high": 113.01,
-          "low": 111.93,
-          "close": 112.44,
-          "volume": 424.942
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 112.28,
-          "high": 113.79,
-          "low": 112.25,
-          "close": 113.66,
-          "volume": 297.548
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 113.61,
-          "high": 114.21,
-          "low": 113.28,
-          "close": 113.41,
-          "volume": 904.147
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 113.34,
-          "high": 113.6,
-          "low": 112.82,
-          "close": 112.93,
-          "volume": 332.064
-        },
         {
           "timestamp": 1796508000000,
           "open": 113.06,
@@ -9275,6 +9219,62 @@
           "low": 119.47,
           "close": 120.83,
           "volume": 272.952
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 120.93,
+          "high": 121.81,
+          "low": 120.74,
+          "close": 121.1,
+          "volume": 551.364
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 121.07,
+          "high": 121.54,
+          "low": 120.65,
+          "close": 121.27,
+          "volume": 169.685
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 121.15,
+          "high": 121.94,
+          "low": 120.78,
+          "close": 121.67,
+          "volume": 382.438
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 121.72,
+          "high": 122.79,
+          "low": 121.66,
+          "close": 121.77,
+          "volume": 325.113
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 121.78,
+          "high": 122.84,
+          "low": 121.78,
+          "close": 121.95,
+          "volume": 1095.688
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 122.1,
+          "high": 122.59,
+          "low": 121.58,
+          "close": 122.2,
+          "volume": 157.059
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 122.25,
+          "high": 122.96,
+          "low": 121.94,
+          "close": 122.27,
+          "volume": 411.663
         }
       ],
       "data_update_status": "SUCCESS",
@@ -9284,49 +9284,17 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 119.52,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 122.27,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.5984284669925162,
-      "rsi_14": 54.64802886984598,
-      "atr_pct": 0.01507219353604895,
-      "closed_candles": 3002,
+      "trend_strength": 0.8740020677769478,
+      "rsi_14": 64.57922307347737,
+      "atr_pct": 0.01341878045075885,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 133.26,
-          "high": 134.08,
-          "low": 132.82,
-          "close": 133.44,
-          "volume": 1372.7
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 133.46,
-          "high": 133.95,
-          "low": 131.1,
-          "close": 131.65,
-          "volume": 1172.192
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 131.63,
-          "high": 131.8,
-          "low": 129.87,
-          "close": 130.39,
-          "volume": 1498.171
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 130.38,
-          "high": 131.23,
-          "low": 129.54,
-          "close": 130.24,
-          "volume": 1348.322
-        },
         {
           "timestamp": 1796400000000,
           "open": 130.15,
@@ -10254,6 +10222,38 @@
           "low": 118.68,
           "close": 119.52,
           "volume": 799.727
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 119.49,
+          "high": 121.81,
+          "low": 119.47,
+          "close": 121.1,
+          "volume": 824.316
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 121.07,
+          "high": 121.94,
+          "low": 120.65,
+          "close": 121.67,
+          "volume": 552.123
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 121.72,
+          "high": 122.84,
+          "low": 121.66,
+          "close": 121.95,
+          "volume": 1420.801
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 122.1,
+          "high": 122.96,
+          "low": 121.58,
+          "close": 122.27,
+          "volume": 568.722
         }
       ],
       "data_update_status": "SUCCESS",
@@ -10263,33 +10263,17 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 119.52,
-      "market_regime": "HIGH_VOLATILITY",
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 122.27,
+      "market_regime": "UPTREND",
       "trend_regime": "UPTREND",
-      "volatility_regime": "HIGH",
-      "trend_strength": 1.1432889802081658,
-      "rsi_14": 56.86554784470242,
-      "atr_pct": 0.022554503729202514,
-      "closed_candles": 3001,
+      "volatility_regime": "NORMAL",
+      "trend_strength": 1.28801239365942,
+      "rsi_14": 63.1680163117099,
+      "atr_pct": 0.019821472385470072,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 142.17,
-          "high": 143.48,
-          "low": 142.04,
-          "close": 142.9,
-          "volume": 583.438
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 142.91,
-          "high": 143.26,
-          "low": 141.65,
-          "close": 142.92,
-          "volume": 883.551
-        },
         {
           "timestamp": 1796184000000,
           "open": 142.92,
@@ -11233,6 +11217,22 @@
           "low": 118.68,
           "close": 119.52,
           "volume": 1221.209
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 119.49,
+          "high": 121.94,
+          "low": 119.47,
+          "close": 121.67,
+          "volume": 1376.439
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 121.72,
+          "high": 122.96,
+          "low": 121.58,
+          "close": 122.27,
+          "volume": 1989.523
         }
       ],
       "data_update_status": "SUCCESS",
@@ -11242,25 +11242,17 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 120.08,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 122.27,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 2.3267018052380855,
-      "rsi_14": 44.09482713557837,
-      "atr_pct": 0.052887360807081,
-      "closed_candles": 3000,
+      "trend_strength": 1.7300073021502411,
+      "rsi_14": 47.57622226737336,
+      "atr_pct": 0.05105796305600019,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 154.0,
-          "high": 154.35,
-          "low": 151.82,
-          "close": 153.93,
-          "volume": 3941.087
-        },
         {
           "timestamp": 1794888000000,
           "open": 153.86,
@@ -12212,82 +12204,34 @@
           "low": 118.04,
           "close": 120.08,
           "volume": 10246.586
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 120.0,
+          "high": 122.96,
+          "low": 118.68,
+          "close": 122.27,
+          "volume": 6039.322
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "BNB/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 463.2,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 460.31,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.07526741771080424,
-      "rsi_14": 61.298602579796395,
-      "atr_pct": 0.006578460399703919,
-      "closed_candles": 3005,
+      "trend_strength": 0.18628840323169546,
+      "rsi_14": 51.811883431518055,
+      "atr_pct": 0.007304083893773432,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 424.3,
-          "high": 425.66,
-          "low": 422.92,
-          "close": 424.41,
-          "volume": 1526.423
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 424.41,
-          "high": 425.64,
-          "low": 422.7,
-          "close": 424.17,
-          "volume": 1559.204
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 424.12,
-          "high": 425.1,
-          "low": 423.37,
-          "close": 424.53,
-          "volume": 961.803
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 424.53,
-          "high": 427.77,
-          "low": 423.91,
-          "close": 427.36,
-          "volume": 1722.408
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 427.35,
-          "high": 429.57,
-          "low": 426.64,
-          "close": 429.06,
-          "volume": 1287.686
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 429.01,
-          "high": 430.89,
-          "low": 428.23,
-          "close": 429.35,
-          "volume": 1701.344
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 429.32,
-          "high": 430.17,
-          "low": 427.46,
-          "close": 428.28,
-          "volume": 1457.623
-        },
         {
           "timestamp": 1796508000000,
           "open": 428.29,
@@ -13191,6 +13135,62 @@
           "low": 459.98,
           "close": 463.2,
           "volume": 3030.405
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 463.2,
+          "high": 465.11,
+          "low": 461.58,
+          "close": 462.97,
+          "volume": 1830.686
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 462.98,
+          "high": 463.09,
+          "low": 460.51,
+          "close": 461.3,
+          "volume": 3563.91
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 461.3,
+          "high": 464.0,
+          "low": 460.28,
+          "close": 462.98,
+          "volume": 4010.411
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 462.98,
+          "high": 465.65,
+          "low": 460.17,
+          "close": 460.58,
+          "volume": 3879.416
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 460.58,
+          "high": 462.2,
+          "low": 458.29,
+          "close": 459.17,
+          "volume": 2439.304
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 459.17,
+          "high": 460.35,
+          "low": 458.12,
+          "close": 459.83,
+          "volume": 2412.46
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 459.83,
+          "high": 461.03,
+          "low": 459.37,
+          "close": 460.31,
+          "volume": 1862.58
         }
       ],
       "data_update_status": "SUCCESS",
@@ -13200,49 +13200,17 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 459.99,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 460.31,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.303888139653229,
-      "rsi_14": 58.09625827405212,
-      "atr_pct": 0.007487740416717129,
-      "closed_candles": 3002,
+      "trend_strength": 0.32178834027309444,
+      "rsi_14": 55.92375423269424,
+      "atr_pct": 0.008474102856149732,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 507.43,
-          "high": 510.05,
-          "low": 505.99,
-          "close": 507.91,
-          "volume": 4084.845
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 507.9,
-          "high": 510.59,
-          "low": 500.56,
-          "close": 503.76,
-          "volume": 6391.829
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 503.76,
-          "high": 504.74,
-          "low": 497.5,
-          "close": 498.42,
-          "volume": 7522.242
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 498.41,
-          "high": 501.19,
-          "low": 496.99,
-          "close": 498.31,
-          "volume": 5795.126
-        },
         {
           "timestamp": 1796400000000,
           "open": 498.3,
@@ -14170,6 +14138,38 @@
           "low": 456.01,
           "close": 459.99,
           "volume": 2526.865
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 460.0,
+          "high": 465.71,
+          "low": 459.98,
+          "close": 462.97,
+          "volume": 4861.091
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 462.98,
+          "high": 464.0,
+          "low": 460.28,
+          "close": 462.98,
+          "volume": 7574.321
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 462.98,
+          "high": 465.65,
+          "low": 458.29,
+          "close": 459.17,
+          "volume": 6318.72
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 459.17,
+          "high": 461.03,
+          "low": 458.12,
+          "close": 460.31,
+          "volume": 4275.04
         }
       ],
       "data_update_status": "SUCCESS",
@@ -14179,33 +14179,17 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 459.99,
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 460.31,
       "market_regime": "UPTREND",
       "trend_regime": "UPTREND",
       "volatility_regime": "NORMAL",
-      "trend_strength": 1.1920378834102954,
-      "rsi_14": 59.92465188817475,
-      "atr_pct": 0.01496305820312865,
-      "closed_candles": 3001,
+      "trend_strength": 1.0124496570508035,
+      "rsi_14": 58.84852487503468,
+      "atr_pct": 0.012092782193366583,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 565.27,
-          "high": 569.08,
-          "low": 563.83,
-          "close": 566.7,
-          "volume": 8808.747
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 566.71,
-          "high": 567.25,
-          "low": 562.86,
-          "close": 565.47,
-          "volume": 4988.175
-        },
         {
           "timestamp": 1796184000000,
           "open": 565.47,
@@ -15149,6 +15133,22 @@
           "low": 455.26,
           "close": 459.99,
           "volume": 5217.644
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 460.0,
+          "high": 465.71,
+          "low": 459.98,
+          "close": 462.98,
+          "volume": 12435.412
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 462.98,
+          "high": 465.65,
+          "low": 458.12,
+          "close": 460.31,
+          "volume": 10593.76
         }
       ],
       "data_update_status": "SUCCESS",
@@ -15158,25 +15158,17 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 458.57,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 460.31,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 4.022722868304801,
-      "rsi_14": 42.793231394669284,
-      "atr_pct": 0.04751416671079974,
-      "closed_candles": 3000,
+      "trend_strength": 3.345786678234662,
+      "rsi_14": 43.61211747597893,
+      "atr_pct": 0.045692809504154046,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 591.24,
-          "high": 595.06,
-          "low": 589.37,
-          "close": 594.48,
-          "volume": 13070.975
-        },
         {
           "timestamp": 1794888000000,
           "open": 594.49,
@@ -16128,82 +16120,34 @@
           "low": 453.2,
           "close": 458.57,
           "volume": 19998.791
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 458.58,
+          "high": 465.71,
+          "low": 455.26,
+          "close": 460.31,
+          "volume": 32036.576
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "SOL/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 61.56,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 61.43,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.3532138100731277,
-      "rsi_14": 55.52937887748909,
-      "atr_pct": 0.007924904854729423,
-      "closed_candles": 3005,
+      "trend_strength": 0.12302179849852558,
+      "rsi_14": 51.83766612316799,
+      "atr_pct": 0.00903467361224158,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 56.47,
-          "high": 56.71,
-          "low": 56.29,
-          "close": 56.54,
-          "volume": 29578.973
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 56.54,
-          "high": 56.66,
-          "low": 56.18,
-          "close": 56.2,
-          "volume": 28445.201
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 56.2,
-          "high": 56.64,
-          "low": 56.11,
-          "close": 56.56,
-          "volume": 25322.442
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 56.57,
-          "high": 57.0,
-          "low": 56.47,
-          "close": 56.71,
-          "volume": 71502.963
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 56.71,
-          "high": 57.17,
-          "low": 56.62,
-          "close": 57.0,
-          "volume": 35657.471
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 56.99,
-          "high": 57.4,
-          "low": 56.85,
-          "close": 57.31,
-          "volume": 52478.429
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 57.3,
-          "high": 57.42,
-          "low": 57.06,
-          "close": 57.25,
-          "volume": 44154.346
-        },
         {
           "timestamp": 1796508000000,
           "open": 57.25,
@@ -17107,6 +17051,62 @@
           "low": 61.08,
           "close": 61.56,
           "volume": 110345.214
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 61.57,
+          "high": 62.12,
+          "low": 61.38,
+          "close": 61.8,
+          "volume": 57894.806
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 61.81,
+          "high": 61.81,
+          "low": 61.36,
+          "close": 61.48,
+          "volume": 62400.239
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 61.48,
+          "high": 61.88,
+          "low": 61.31,
+          "close": 61.72,
+          "volume": 50368.174
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 61.72,
+          "high": 62.4,
+          "low": 61.4,
+          "close": 61.45,
+          "volume": 90994.449
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 61.46,
+          "high": 61.64,
+          "low": 61.19,
+          "close": 61.31,
+          "volume": 31589.166
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 61.3,
+          "high": 61.47,
+          "low": 61.13,
+          "close": 61.37,
+          "volume": 30047.647
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 61.38,
+          "high": 61.59,
+          "low": 61.35,
+          "close": 61.43,
+          "volume": 23267.369
         }
       ],
       "data_update_status": "SUCCESS",
@@ -17116,49 +17116,17 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 61.08,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 61.43,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.08481430157355517,
-      "rsi_14": 50.563596538162685,
-      "atr_pct": 0.008969501356534767,
-      "closed_candles": 3002,
+      "trend_strength": 0.08370630359744523,
+      "rsi_14": 53.1815099298598,
+      "atr_pct": 0.010697425641264167,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 65.97,
-          "high": 66.13,
-          "low": 65.32,
-          "close": 65.65,
-          "volume": 221662.536
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 65.65,
-          "high": 66.14,
-          "low": 64.5,
-          "close": 64.87,
-          "volume": 342762.438
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 64.87,
-          "high": 64.95,
-          "low": 64.2,
-          "close": 64.29,
-          "volume": 174693.753
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 64.28,
-          "high": 64.75,
-          "low": 64.03,
-          "close": 64.31,
-          "volume": 141853.698
-        },
         {
           "timestamp": 1796400000000,
           "open": 64.3,
@@ -18086,6 +18054,38 @@
           "low": 60.5,
           "close": 61.08,
           "volume": 58029.681
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 61.08,
+          "high": 62.12,
+          "low": 61.08,
+          "close": 61.8,
+          "volume": 168240.02
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 61.81,
+          "high": 61.88,
+          "low": 61.31,
+          "close": 61.72,
+          "volume": 112768.413
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 61.72,
+          "high": 62.4,
+          "low": 61.19,
+          "close": 61.31,
+          "volume": 122583.615
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 61.3,
+          "high": 61.59,
+          "low": 61.13,
+          "close": 61.43,
+          "volume": 53315.016
         }
       ],
       "data_update_status": "SUCCESS",
@@ -18095,33 +18095,17 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 61.08,
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 61.43,
       "market_regime": "UPTREND",
       "trend_regime": "UPTREND",
       "volatility_regime": "NORMAL",
-      "trend_strength": 1.1880041030354025,
-      "rsi_14": 54.80503454729778,
-      "atr_pct": 0.017190569744597255,
-      "closed_candles": 3001,
+      "trend_strength": 1.0771229921476169,
+      "rsi_14": 56.24628841626985,
+      "atr_pct": 0.015069416990302552,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 72.21,
-          "high": 72.73,
-          "low": 72.12,
-          "close": 72.34,
-          "volume": 60755.162
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 72.34,
-          "high": 72.63,
-          "low": 71.93,
-          "close": 72.45,
-          "volume": 58054.608
-        },
         {
           "timestamp": 1796184000000,
           "open": 72.45,
@@ -19065,6 +19049,22 @@
           "low": 60.33,
           "close": 61.08,
           "volume": 128161.39
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 61.08,
+          "high": 62.12,
+          "low": 61.08,
+          "close": 61.72,
+          "volume": 281008.433
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 61.72,
+          "high": 62.4,
+          "low": 61.13,
+          "close": 61.43,
+          "volume": 175898.631
         }
       ],
       "data_update_status": "SUCCESS",
@@ -19074,25 +19074,17 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 61.2,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 61.43,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 1.7600036901616547,
-      "rsi_14": 45.700354876483196,
-      "atr_pct": 0.04954481792717084,
-      "closed_candles": 3000,
+      "trend_strength": 1.4440551472578569,
+      "rsi_14": 46.405278007043215,
+      "atr_pct": 0.04856863793865256,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 71.58,
-          "high": 72.84,
-          "low": 71.32,
-          "close": 72.83,
-          "volume": 497072.354
-        },
         {
           "timestamp": 1794888000000,
           "open": 72.84,
@@ -20044,82 +20036,34 @@
           "low": 60.4,
           "close": 61.2,
           "volume": 636794.034
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 61.2,
+          "high": 62.4,
+          "low": 60.33,
+          "close": 61.43,
+          "volume": 717428.35
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "PROM/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 4.691,
-      "market_regime": "RANGE",
-      "trend_regime": "RANGE",
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 4.884,
+      "market_regime": "UPTREND",
+      "trend_regime": "UPTREND",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.26688711348878325,
-      "rsi_14": 63.16620192070215,
-      "atr_pct": 0.010232359837987632,
-      "closed_candles": 3005,
+      "trend_strength": 2.285171565085599,
+      "rsi_14": 70.86719750660626,
+      "atr_pct": 0.015400140400140398,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 3.943,
-          "high": 3.955,
-          "low": 3.943,
-          "close": 3.946,
-          "volume": 637.59
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 3.935,
-          "high": 3.938,
-          "low": 3.919,
-          "close": 3.924,
-          "volume": 2832.21
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 3.915,
-          "high": 3.934,
-          "low": 3.904,
-          "close": 3.905,
-          "volume": 3018.49
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 3.904,
-          "high": 3.907,
-          "low": 3.885,
-          "close": 3.899,
-          "volume": 3124.24
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 3.905,
-          "high": 3.938,
-          "low": 3.905,
-          "close": 3.937,
-          "volume": 819.82
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 3.937,
-          "high": 3.962,
-          "low": 3.934,
-          "close": 3.941,
-          "volume": 1569.74
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 3.94,
-          "high": 3.959,
-          "low": 3.931,
-          "close": 3.943,
-          "volume": 692.19
-        },
         {
           "timestamp": 1796508000000,
           "open": 3.942,
@@ -21023,6 +20967,62 @@
           "low": 4.628,
           "close": 4.691,
           "volume": 9422.62
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 4.693,
+          "high": 4.742,
+          "low": 4.688,
+          "close": 4.742,
+          "volume": 5101.69
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 4.736,
+          "high": 4.8,
+          "low": 4.697,
+          "close": 4.794,
+          "volume": 7594.44
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 4.794,
+          "high": 4.885,
+          "low": 4.789,
+          "close": 4.875,
+          "volume": 10447.79
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 4.873,
+          "high": 4.97,
+          "low": 4.856,
+          "close": 4.896,
+          "volume": 22564.29
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 4.898,
+          "high": 4.953,
+          "low": 4.808,
+          "close": 4.826,
+          "volume": 19146.34
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 4.828,
+          "high": 4.861,
+          "low": 4.806,
+          "close": 4.845,
+          "volume": 3732.53
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 4.844,
+          "high": 4.906,
+          "low": 4.84,
+          "close": 4.884,
+          "volume": 6432.29
         }
       ],
       "data_update_status": "SUCCESS",
@@ -21032,49 +21032,17 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 4.652,
-      "market_regime": "LOW_VOLATILITY",
-      "trend_regime": "RANGE",
-      "volatility_regime": "LOW",
-      "trend_strength": 0.4375340747463592,
-      "rsi_14": 60.15416354738149,
-      "atr_pct": 0.011930352536543396,
-      "closed_candles": 3002,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 4.884,
+      "market_regime": "UPTREND",
+      "trend_regime": "UPTREND",
+      "volatility_regime": "NORMAL",
+      "trend_strength": 1.391721679700482,
+      "rsi_14": 70.8003531388795,
+      "atr_pct": 0.016277641277641256,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 3.716,
-          "high": 3.721,
-          "low": 3.679,
-          "close": 3.688,
-          "volume": 11406.57
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 3.681,
-          "high": 3.7,
-          "low": 3.61,
-          "close": 3.64,
-          "volume": 17279.35
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 3.635,
-          "high": 3.722,
-          "low": 3.635,
-          "close": 3.68,
-          "volume": 14696.7
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 3.68,
-          "high": 3.91,
-          "low": 3.676,
-          "close": 3.878,
-          "volume": 40188.78
-        },
         {
           "timestamp": 1796400000000,
           "open": 3.876,
@@ -22002,6 +21970,38 @@
           "low": 4.541,
           "close": 4.652,
           "volume": 7633.06
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 4.648,
+          "high": 4.742,
+          "low": 4.628,
+          "close": 4.742,
+          "volume": 14524.31
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 4.736,
+          "high": 4.885,
+          "low": 4.697,
+          "close": 4.875,
+          "volume": 18042.23
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 4.873,
+          "high": 4.97,
+          "low": 4.808,
+          "close": 4.826,
+          "volume": 41710.63
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 4.828,
+          "high": 4.906,
+          "low": 4.806,
+          "close": 4.884,
+          "volume": 10164.82
         }
       ],
       "data_update_status": "SUCCESS",
@@ -22011,33 +22011,17 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 4.652,
-      "market_regime": "UPTREND",
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 4.884,
+      "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "UPTREND",
-      "volatility_regime": "NORMAL",
-      "trend_strength": 2.325705209106019,
-      "rsi_14": 65.76432690470479,
-      "atr_pct": 0.022678417884780717,
-      "closed_candles": 3001,
+      "volatility_regime": "HIGH",
+      "trend_strength": 2.8591215168002067,
+      "rsi_14": 74.31003390326912,
+      "atr_pct": 0.024570024570024537,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 4.386,
-          "high": 4.401,
-          "low": 4.369,
-          "close": 4.388,
-          "volume": 3886.22
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 4.388,
-          "high": 4.395,
-          "low": 4.355,
-          "close": 4.356,
-          "volume": 4980.82
-        },
         {
           "timestamp": 1796184000000,
           "open": 4.355,
@@ -22981,6 +22965,22 @@
           "low": 4.507,
           "close": 4.652,
           "volume": 24795.45
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 4.648,
+          "high": 4.885,
+          "low": 4.628,
+          "close": 4.875,
+          "volume": 32566.54
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 4.873,
+          "high": 4.97,
+          "low": 4.806,
+          "close": 4.884,
+          "volume": 51875.45
         }
       ],
       "data_update_status": "SUCCESS",
@@ -22990,25 +22990,17 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 4.629,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 4.884,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "UPTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 1.8936851892397175,
-      "rsi_14": 66.1716686320858,
-      "atr_pct": 0.056167638798876644,
-      "closed_candles": 3000,
+      "trend_strength": 2.3624122400562353,
+      "rsi_14": 71.75614916865574,
+      "atr_pct": 0.05623318123318122,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 5.32,
-          "high": 5.42,
-          "low": 5.313,
-          "close": 5.382,
-          "volume": 28343.26
-        },
         {
           "timestamp": 1794888000000,
           "open": 5.384,
@@ -23960,82 +23952,34 @@
           "low": 4.57,
           "close": 4.629,
           "volume": 47839.14
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 4.625,
+          "high": 4.97,
+          "low": 4.507,
+          "close": 4.884,
+          "volume": 128737.9
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "LINK/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 7.627,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 7.618,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.13986088623603873,
-      "rsi_14": 62.08573885693459,
-      "atr_pct": 0.006321526906291557,
-      "closed_candles": 3005,
+      "trend_strength": 0.7230653633530837,
+      "rsi_14": 57.48719444110098,
+      "atr_pct": 0.006835314855792672,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 7.243,
-          "high": 7.275,
-          "low": 7.217,
-          "close": 7.254,
-          "volume": 21697.02
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 7.254,
-          "high": 7.289,
-          "low": 7.247,
-          "close": 7.248,
-          "volume": 19021.77
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 7.247,
-          "high": 7.268,
-          "low": 7.236,
-          "close": 7.259,
-          "volume": 25538.73
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 7.259,
-          "high": 7.306,
-          "low": 7.25,
-          "close": 7.29,
-          "volume": 21589.8
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 7.289,
-          "high": 7.348,
-          "low": 7.277,
-          "close": 7.34,
-          "volume": 27860.58
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 7.338,
-          "high": 7.394,
-          "low": 7.335,
-          "close": 7.377,
-          "volume": 56889.43
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 7.377,
-          "high": 7.385,
-          "low": 7.331,
-          "close": 7.349,
-          "volume": 26374.0
-        },
         {
           "timestamp": 1796508000000,
           "open": 7.35,
@@ -24939,6 +24883,62 @@
           "low": 7.567,
           "close": 7.627,
           "volume": 51453.0
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 7.627,
+          "high": 7.653,
+          "low": 7.599,
+          "close": 7.62,
+          "volume": 16895.75
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 7.622,
+          "high": 7.622,
+          "low": 7.587,
+          "close": 7.601,
+          "volume": 13508.66
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 7.602,
+          "high": 7.658,
+          "low": 7.588,
+          "close": 7.644,
+          "volume": 22431.33
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 7.644,
+          "high": 7.69,
+          "low": 7.6,
+          "close": 7.612,
+          "volume": 20662.54
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 7.613,
+          "high": 7.639,
+          "low": 7.589,
+          "close": 7.606,
+          "volume": 8710.26
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 7.606,
+          "high": 7.629,
+          "low": 7.592,
+          "close": 7.614,
+          "volume": 13533.44
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 7.616,
+          "high": 7.638,
+          "low": 7.613,
+          "close": 7.618,
+          "volume": 12150.78
         }
       ],
       "data_update_status": "SUCCESS",
@@ -24948,49 +24948,17 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 7.567,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 7.618,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.09632915257837041,
-      "rsi_14": 54.53632352566544,
-      "atr_pct": 0.00803300043421624,
-      "closed_candles": 3002,
+      "trend_strength": 0.48852702010516696,
+      "rsi_14": 57.98707421071377,
+      "atr_pct": 0.008691820125267228,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 8.513,
-          "high": 8.563,
-          "low": 8.492,
-          "close": 8.526,
-          "volume": 51805.52
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 8.525,
-          "high": 8.562,
-          "low": 8.398,
-          "close": 8.434,
-          "volume": 81989.88
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 8.434,
-          "high": 8.445,
-          "low": 8.33,
-          "close": 8.344,
-          "volume": 80258.12
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 8.343,
-          "high": 8.377,
-          "low": 8.313,
-          "close": 8.315,
-          "volume": 47273.69
-        },
         {
           "timestamp": 1796400000000,
           "open": 8.314,
@@ -25918,6 +25886,38 @@
           "low": 7.513,
           "close": 7.567,
           "volume": 19585.85
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 7.567,
+          "high": 7.666,
+          "low": 7.567,
+          "close": 7.62,
+          "volume": 68348.75
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 7.622,
+          "high": 7.658,
+          "low": 7.587,
+          "close": 7.644,
+          "volume": 35939.99
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 7.644,
+          "high": 7.69,
+          "low": 7.589,
+          "close": 7.606,
+          "volume": 29372.8
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 7.606,
+          "high": 7.638,
+          "low": 7.592,
+          "close": 7.618,
+          "volume": 25684.22
         }
       ],
       "data_update_status": "SUCCESS",
@@ -25927,33 +25927,17 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 7.567,
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 7.618,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.6492347797531366,
-      "rsi_14": 54.26096153207891,
-      "atr_pct": 0.015348600124601186,
-      "closed_candles": 3001,
+      "trend_strength": 0.8534525639618569,
+      "rsi_14": 56.64228358356876,
+      "atr_pct": 0.012592356449011738,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 8.917,
-          "high": 8.959,
-          "low": 8.895,
-          "close": 8.93,
-          "volume": 97998.69
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 8.929,
-          "high": 8.945,
-          "low": 8.872,
-          "close": 8.912,
-          "volume": 57912.69
-        },
         {
           "timestamp": 1796184000000,
           "open": 8.911,
@@ -26897,6 +26881,22 @@
           "low": 7.472,
           "close": 7.567,
           "volume": 45546.54
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 7.567,
+          "high": 7.666,
+          "low": 7.567,
+          "close": 7.644,
+          "volume": 104288.74
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 7.644,
+          "high": 7.69,
+          "low": 7.589,
+          "close": 7.618,
+          "volume": 55057.02
         }
       ],
       "data_update_status": "SUCCESS",
@@ -26906,25 +26906,17 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 7.548,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 7.618,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 2.834911145364749,
-      "rsi_14": 40.06035234053872,
-      "atr_pct": 0.04820576879400409,
-      "closed_candles": 3000,
+      "trend_strength": 2.4389622227446806,
+      "rsi_14": 42.166761691498166,
+      "atr_pct": 0.04787533285826802,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 9.142,
-          "high": 9.226,
-          "low": 9.065,
-          "close": 9.203,
-          "volume": 167434.7
-        },
         {
           "timestamp": 1794888000000,
           "open": 9.204,
@@ -27876,82 +27868,34 @@
           "low": 7.436,
           "close": 7.548,
           "volume": 212118.67
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 7.549,
+          "high": 7.69,
+          "low": 7.472,
+          "close": 7.618,
+          "volume": 259365.84
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "NEAR/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 2.858,
-      "market_regime": "LOW_VOLATILITY",
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 2.811,
+      "market_regime": "DOWNTREND",
       "trend_regime": "DOWNTREND",
-      "volatility_regime": "LOW",
-      "trend_strength": 1.3171015150874146,
-      "rsi_14": 40.53920010423546,
-      "atr_pct": 0.01029691092672197,
-      "closed_candles": 3005,
+      "volatility_regime": "NORMAL",
+      "trend_strength": 1.221409945266761,
+      "rsi_14": 35.10191872837095,
+      "atr_pct": 0.010824820856837902,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 2.79,
-          "high": 2.801,
-          "low": 2.766,
-          "close": 2.767,
-          "volume": 295681.0
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 2.768,
-          "high": 2.774,
-          "low": 2.749,
-          "close": 2.75,
-          "volume": 211212.3
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 2.749,
-          "high": 2.763,
-          "low": 2.744,
-          "close": 2.756,
-          "volume": 175424.1
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 2.755,
-          "high": 2.78,
-          "low": 2.747,
-          "close": 2.769,
-          "volume": 398922.5
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 2.768,
-          "high": 2.847,
-          "low": 2.764,
-          "close": 2.837,
-          "volume": 364841.2
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 2.837,
-          "high": 2.888,
-          "low": 2.826,
-          "close": 2.86,
-          "volume": 791224.8
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 2.86,
-          "high": 2.868,
-          "low": 2.834,
-          "close": 2.855,
-          "volume": 326649.9
-        },
         {
           "timestamp": 1796508000000,
           "open": 2.855,
@@ -28855,6 +28799,62 @@
           "low": 2.834,
           "close": 2.858,
           "volume": 473485.7
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 2.859,
+          "high": 2.87,
+          "low": 2.844,
+          "close": 2.85,
+          "volume": 362089.3
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 2.85,
+          "high": 2.852,
+          "low": 2.829,
+          "close": 2.83,
+          "volume": 124210.1
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 2.829,
+          "high": 2.852,
+          "low": 2.824,
+          "close": 2.844,
+          "volume": 266261.4
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 2.845,
+          "high": 2.86,
+          "low": 2.81,
+          "close": 2.815,
+          "volume": 339671.0
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 2.816,
+          "high": 2.827,
+          "low": 2.793,
+          "close": 2.805,
+          "volume": 307305.8
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 2.805,
+          "high": 2.815,
+          "low": 2.797,
+          "close": 2.803,
+          "volume": 174838.5
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 2.803,
+          "high": 2.819,
+          "low": 2.802,
+          "close": 2.811,
+          "volume": 118531.3
         }
       ],
       "data_update_status": "SUCCESS",
@@ -28864,49 +28864,17 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 2.835,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 2.811,
       "market_regime": "LOW_VOLATILITY",
-      "trend_regime": "RANGE",
+      "trend_regime": "DOWNTREND",
       "volatility_regime": "LOW",
-      "trend_strength": 0.8823271767283367,
-      "rsi_14": 33.10088993923881,
-      "atr_pct": 0.011539430587049641,
-      "closed_candles": 3002,
+      "trend_strength": 1.1246741749331262,
+      "rsi_14": 32.39914320458723,
+      "atr_pct": 0.012654368043909126,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 3.331,
-          "high": 3.367,
-          "low": 3.315,
-          "close": 3.335,
-          "volume": 806971.5
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 3.334,
-          "high": 3.375,
-          "low": 3.269,
-          "close": 3.29,
-          "volume": 1110121.3
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 3.291,
-          "high": 3.293,
-          "low": 3.225,
-          "close": 3.231,
-          "volume": 1210646.5
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 3.23,
-          "high": 3.264,
-          "low": 3.212,
-          "close": 3.224,
-          "volume": 652453.4
-        },
         {
           "timestamp": 1796400000000,
           "open": 3.223,
@@ -29834,6 +29802,38 @@
           "low": 2.802,
           "close": 2.835,
           "volume": 431599.8
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 2.835,
+          "high": 2.879,
+          "low": 2.834,
+          "close": 2.85,
+          "volume": 835575.0
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 2.85,
+          "high": 2.852,
+          "low": 2.824,
+          "close": 2.844,
+          "volume": 390471.5
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 2.845,
+          "high": 2.86,
+          "low": 2.793,
+          "close": 2.805,
+          "volume": 646976.8
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 2.805,
+          "high": 2.819,
+          "low": 2.797,
+          "close": 2.811,
+          "volume": 293369.8
         }
       ],
       "data_update_status": "SUCCESS",
@@ -29843,33 +29843,17 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 2.835,
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 2.811,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.003830264104729265,
-      "rsi_14": 42.13643029297667,
-      "atr_pct": 0.021466364323507188,
-      "closed_candles": 3001,
+      "trend_strength": 0.47151494268935384,
+      "rsi_14": 39.89710729836935,
+      "atr_pct": 0.019591401128220762,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 3.104,
-          "high": 3.139,
-          "low": 3.098,
-          "close": 3.112,
-          "volume": 567624.4
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 3.111,
-          "high": 3.114,
-          "low": 3.078,
-          "close": 3.104,
-          "volume": 821667.6
-        },
         {
           "timestamp": 1796184000000,
           "open": 3.104,
@@ -30813,6 +30797,22 @@
           "low": 2.802,
           "close": 2.835,
           "volume": 1000461.5
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 2.835,
+          "high": 2.879,
+          "low": 2.824,
+          "close": 2.844,
+          "volume": 1226046.5
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 2.845,
+          "high": 2.86,
+          "low": 2.793,
+          "close": 2.811,
+          "volume": 940346.6
         }
       ],
       "data_update_status": "SUCCESS",
@@ -30822,25 +30822,17 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 2.884,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 2.811,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 1.1728394391390151,
-      "rsi_14": 45.47288444851605,
-      "atr_pct": 0.06602932435109966,
-      "closed_candles": 3000,
+      "trend_strength": 1.2577701930436125,
+      "rsi_14": 42.66309046222404,
+      "atr_pct": 0.06728667988006301,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 3.161,
-          "high": 3.286,
-          "low": 3.118,
-          "close": 3.28,
-          "volume": 3081070.4
-        },
         {
           "timestamp": 1794888000000,
           "open": 3.28,
@@ -31792,82 +31784,34 @@
           "low": 2.877,
           "close": 2.884,
           "volume": 3126968.8
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 2.883,
+          "high": 2.904,
+          "low": 2.793,
+          "close": 2.811,
+          "volume": 3949044.4
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "LTC/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 35.35,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 35.19,
       "market_regime": "UPTREND",
       "trend_regime": "UPTREND",
       "volatility_regime": "NORMAL",
-      "trend_strength": 1.3489044243236055,
-      "rsi_14": 64.57294214944815,
-      "atr_pct": 0.008971509395837594,
-      "closed_candles": 3005,
+      "trend_strength": 1.0978077895567686,
+      "rsi_14": 57.96471024833931,
+      "atr_pct": 0.009255876263548932,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 32.43,
-          "high": 32.52,
-          "low": 32.31,
-          "close": 32.39,
-          "volume": 4885.867
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 32.39,
-          "high": 32.65,
-          "low": 32.36,
-          "close": 32.46,
-          "volume": 12780.137
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 32.46,
-          "high": 32.58,
-          "low": 32.33,
-          "close": 32.44,
-          "volume": 5310.254
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 32.43,
-          "high": 32.62,
-          "low": 32.36,
-          "close": 32.61,
-          "volume": 7076.576
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 32.6,
-          "high": 32.74,
-          "low": 32.55,
-          "close": 32.74,
-          "volume": 4678.177
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 32.74,
-          "high": 32.87,
-          "low": 32.66,
-          "close": 32.83,
-          "volume": 5304.08
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 32.82,
-          "high": 32.96,
-          "low": 32.77,
-          "close": 32.91,
-          "volume": 4626.956
-        },
         {
           "timestamp": 1796508000000,
           "open": 32.91,
@@ -32771,6 +32715,62 @@
           "low": 34.98,
           "close": 35.35,
           "volume": 7289.956
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 35.35,
+          "high": 35.55,
+          "low": 35.26,
+          "close": 35.33,
+          "volume": 7362.607
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 35.32,
+          "high": 35.36,
+          "low": 35.1,
+          "close": 35.28,
+          "volume": 4738.866
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 35.29,
+          "high": 35.5,
+          "low": 35.21,
+          "close": 35.42,
+          "volume": 5373.026
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 35.41,
+          "high": 35.73,
+          "low": 35.29,
+          "close": 35.38,
+          "volume": 6741.44
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 35.39,
+          "high": 35.46,
+          "low": 35.08,
+          "close": 35.13,
+          "volume": 5888.121
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 35.13,
+          "high": 35.27,
+          "low": 35.04,
+          "close": 35.17,
+          "volume": 3069.699
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 35.16,
+          "high": 35.33,
+          "low": 35.11,
+          "close": 35.19,
+          "volume": 7399.016
         }
       ],
       "data_update_status": "SUCCESS",
@@ -32780,49 +32780,17 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 34.98,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 35.19,
       "market_regime": "UPTREND",
       "trend_regime": "UPTREND",
       "volatility_regime": "NORMAL",
-      "trend_strength": 1.2114915883889281,
-      "rsi_14": 64.85209795077344,
-      "atr_pct": 0.011659723923874928,
-      "closed_candles": 3002,
+      "trend_strength": 1.17314541661462,
+      "rsi_14": 63.82216888201266,
+      "atr_pct": 0.012259976454349899,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 39.24,
-          "high": 39.5,
-          "low": 39.19,
-          "close": 39.39,
-          "volume": 11211.353
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 39.39,
-          "high": 39.6,
-          "low": 38.92,
-          "close": 39.04,
-          "volume": 16477.737
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 39.05,
-          "high": 39.14,
-          "low": 38.4,
-          "close": 38.5,
-          "volume": 18586.327
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 38.5,
-          "high": 38.99,
-          "low": 38.44,
-          "close": 38.72,
-          "volume": 12650.613
-        },
         {
           "timestamp": 1796400000000,
           "open": 38.71,
@@ -33750,6 +33718,38 @@
           "low": 34.66,
           "close": 34.98,
           "volume": 13839.948
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 34.98,
+          "high": 35.55,
+          "low": 34.98,
+          "close": 35.33,
+          "volume": 14652.563
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 35.32,
+          "high": 35.5,
+          "low": 35.1,
+          "close": 35.42,
+          "volume": 10111.892
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 35.41,
+          "high": 35.73,
+          "low": 35.08,
+          "close": 35.13,
+          "volume": 12629.561
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 35.13,
+          "high": 35.33,
+          "low": 35.04,
+          "close": 35.19,
+          "volume": 10468.715
         }
       ],
       "data_update_status": "SUCCESS",
@@ -33759,33 +33759,17 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 34.98,
-      "market_regime": "HIGH_VOLATILITY",
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 35.19,
+      "market_regime": "UPTREND",
       "trend_regime": "UPTREND",
-      "volatility_regime": "HIGH",
-      "trend_strength": 2.0558073842533853,
-      "rsi_14": 63.463175837111365,
-      "atr_pct": 0.01856162705219313,
-      "closed_candles": 3001,
+      "volatility_regime": "NORMAL",
+      "trend_strength": 2.1675794543625564,
+      "rsi_14": 63.53981847244617,
+      "atr_pct": 0.01672553079202699,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 42.86,
-          "high": 43.18,
-          "low": 42.8,
-          "close": 43.09,
-          "volume": 6540.275
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 43.08,
-          "high": 43.29,
-          "low": 42.94,
-          "close": 43.19,
-          "volume": 7182.36
-        },
         {
           "timestamp": 1796184000000,
           "open": 43.19,
@@ -34729,6 +34713,22 @@
           "low": 34.66,
           "close": 34.98,
           "volume": 32344.779
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 34.98,
+          "high": 35.55,
+          "low": 34.98,
+          "close": 35.42,
+          "volume": 24764.455
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 35.41,
+          "high": 35.73,
+          "low": 35.04,
+          "close": 35.19,
+          "volume": 23098.276
         }
       ],
       "data_update_status": "SUCCESS",
@@ -34738,25 +34738,17 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 34.72,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 35.19,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 3.210932876934158,
-      "rsi_14": 40.83656395052075,
-      "atr_pct": 0.04754361421988149,
-      "closed_candles": 3000,
+      "trend_strength": 2.6150628854861213,
+      "rsi_14": 43.91243383582018,
+      "atr_pct": 0.04670563877725002,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 44.5,
-          "high": 45.1,
-          "low": 44.32,
-          "close": 44.98,
-          "volume": 33011.334
-        },
         {
           "timestamp": 1794888000000,
           "open": 44.98,
@@ -35708,82 +35700,34 @@
           "low": 33.89,
           "close": 34.72,
           "volume": 111256.313
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 34.72,
+          "high": 35.73,
+          "low": 34.66,
+          "close": 35.19,
+          "volume": 134122.203
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     },
     {
       "symbol": "RENDER/USDT",
       "timeframe": "15m",
-      "timestamp": 1796608800000,
-      "candle_close_time": "2026-12-07T02:15:00+00:00",
-      "close": 1.065,
+      "timestamp": 1796615100000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 1.068,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.26350025310902625,
-      "rsi_14": 54.44547861528573,
-      "atr_pct": 0.007109322602280386,
-      "closed_candles": 3005,
+      "trend_strength": 0.38838666711470193,
+      "rsi_14": 55.964829157406406,
+      "atr_pct": 0.007356875334403446,
+      "closed_candles": 3012,
       "candles": [
-        {
-          "timestamp": 1796501700000,
-          "open": 0.998,
-          "high": 1.002,
-          "low": 0.994,
-          "close": 0.998,
-          "volume": 17987.12
-        },
-        {
-          "timestamp": 1796502600000,
-          "open": 0.997,
-          "high": 1.002,
-          "low": 0.995,
-          "close": 0.995,
-          "volume": 23074.83
-        },
-        {
-          "timestamp": 1796503500000,
-          "open": 0.996,
-          "high": 0.997,
-          "low": 0.991,
-          "close": 0.993,
-          "volume": 44569.55
-        },
-        {
-          "timestamp": 1796504400000,
-          "open": 0.994,
-          "high": 0.999,
-          "low": 0.992,
-          "close": 0.998,
-          "volume": 44645.96
-        },
-        {
-          "timestamp": 1796505300000,
-          "open": 0.997,
-          "high": 1.013,
-          "low": 0.995,
-          "close": 1.011,
-          "volume": 40477.18
-        },
-        {
-          "timestamp": 1796506200000,
-          "open": 1.011,
-          "high": 1.019,
-          "low": 1.01,
-          "close": 1.018,
-          "volume": 37550.9
-        },
-        {
-          "timestamp": 1796507100000,
-          "open": 1.017,
-          "high": 1.017,
-          "low": 1.012,
-          "close": 1.013,
-          "volume": 34006.19
-        },
         {
           "timestamp": 1796508000000,
           "open": 1.012,
@@ -36687,6 +36631,62 @@
           "low": 1.061,
           "close": 1.065,
           "volume": 55876.51
+        },
+        {
+          "timestamp": 1796609700000,
+          "open": 1.065,
+          "high": 1.069,
+          "low": 1.062,
+          "close": 1.065,
+          "volume": 26924.56
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 1.065,
+          "high": 1.065,
+          "low": 1.061,
+          "close": 1.062,
+          "volume": 14128.6
+        },
+        {
+          "timestamp": 1796611500000,
+          "open": 1.062,
+          "high": 1.07,
+          "low": 1.061,
+          "close": 1.069,
+          "volume": 25409.55
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 1.07,
+          "high": 1.077,
+          "low": 1.065,
+          "close": 1.068,
+          "volume": 18853.83
+        },
+        {
+          "timestamp": 1796613300000,
+          "open": 1.069,
+          "high": 1.073,
+          "low": 1.064,
+          "close": 1.066,
+          "volume": 6254.38
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 1.066,
+          "high": 1.07,
+          "low": 1.065,
+          "close": 1.065,
+          "volume": 9167.68
+        },
+        {
+          "timestamp": 1796615100000,
+          "open": 1.066,
+          "high": 1.072,
+          "low": 1.065,
+          "close": 1.068,
+          "volume": 15910.78
         }
       ],
       "data_update_status": "SUCCESS",
@@ -36696,49 +36696,17 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "30m",
-      "timestamp": 1796607000000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 1.059,
+      "timestamp": 1796614200000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 1.068,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.06296597867342041,
-      "rsi_14": 50.54608526777404,
-      "atr_pct": 0.008835828949143427,
-      "closed_candles": 3002,
+      "trend_strength": 0.1701222007636304,
+      "rsi_14": 55.93604000830089,
+      "atr_pct": 0.009095773140716985,
+      "closed_candles": 3006,
       "candles": [
-        {
-          "timestamp": 1796392800000,
-          "open": 1.204,
-          "high": 1.211,
-          "low": 1.202,
-          "close": 1.203,
-          "volume": 22518.18
-        },
-        {
-          "timestamp": 1796394600000,
-          "open": 1.203,
-          "high": 1.209,
-          "low": 1.184,
-          "close": 1.192,
-          "volume": 78750.72
-        },
-        {
-          "timestamp": 1796396400000,
-          "open": 1.191,
-          "high": 1.195,
-          "low": 1.17,
-          "close": 1.173,
-          "volume": 120220.95
-        },
-        {
-          "timestamp": 1796398200000,
-          "open": 1.174,
-          "high": 1.183,
-          "low": 1.17,
-          "close": 1.172,
-          "volume": 113126.84
-        },
         {
           "timestamp": 1796400000000,
           "open": 1.171,
@@ -37666,6 +37634,38 @@
           "low": 1.053,
           "close": 1.059,
           "volume": 23194.27
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 1.061,
+          "high": 1.071,
+          "low": 1.061,
+          "close": 1.065,
+          "volume": 82801.07
+        },
+        {
+          "timestamp": 1796610600000,
+          "open": 1.065,
+          "high": 1.07,
+          "low": 1.061,
+          "close": 1.069,
+          "volume": 39538.15
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 1.07,
+          "high": 1.077,
+          "low": 1.064,
+          "close": 1.066,
+          "volume": 25108.21
+        },
+        {
+          "timestamp": 1796614200000,
+          "open": 1.066,
+          "high": 1.072,
+          "low": 1.065,
+          "close": 1.068,
+          "volume": 25078.46
         }
       ],
       "data_update_status": "SUCCESS",
@@ -37675,33 +37675,17 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "1h",
-      "timestamp": 1796605200000,
-      "candle_close_time": "2026-12-07T02:00:00+00:00",
-      "close": 1.059,
+      "timestamp": 1796612400000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 1.068,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.697038443089872,
-      "rsi_14": 52.91994388276166,
-      "atr_pct": 0.015580736543909356,
-      "closed_candles": 3001,
+      "trend_strength": 0.7500580400260407,
+      "rsi_14": 55.849467493214036,
+      "atr_pct": 0.013376136971642584,
+      "closed_candles": 3003,
       "candles": [
-        {
-          "timestamp": 1796176800000,
-          "open": 1.279,
-          "high": 1.284,
-          "low": 1.277,
-          "close": 1.278,
-          "volume": 35274.85
-        },
-        {
-          "timestamp": 1796180400000,
-          "open": 1.278,
-          "high": 1.282,
-          "low": 1.27,
-          "close": 1.28,
-          "volume": 37456.53
-        },
         {
           "timestamp": 1796184000000,
           "open": 1.28,
@@ -38645,6 +38629,22 @@
           "low": 1.047,
           "close": 1.059,
           "volume": 56228.21
+        },
+        {
+          "timestamp": 1796608800000,
+          "open": 1.061,
+          "high": 1.071,
+          "low": 1.061,
+          "close": 1.069,
+          "volume": 122339.22
+        },
+        {
+          "timestamp": 1796612400000,
+          "open": 1.07,
+          "high": 1.077,
+          "low": 1.064,
+          "close": 1.068,
+          "volume": 50186.67
         }
       ],
       "data_update_status": "SUCCESS",
@@ -38654,25 +38654,17 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "4h",
-      "timestamp": 1796587200000,
-      "candle_close_time": "2026-12-07T00:00:00+00:00",
-      "close": 1.059,
+      "timestamp": 1796601600000,
+      "candle_close_time": "2026-12-07T04:00:00+00:00",
+      "close": 1.068,
       "market_regime": "HIGH_VOLATILITY",
       "trend_regime": "DOWNTREND",
       "volatility_regime": "HIGH",
-      "trend_strength": 3.559583602358604,
-      "rsi_14": 39.647888001973925,
-      "atr_pct": 0.0531498718467557,
-      "closed_candles": 3000,
+      "trend_strength": 3.129222766785167,
+      "rsi_14": 41.50159372345682,
+      "atr_pct": 0.051565008025682174,
+      "closed_candles": 3001,
       "candles": [
-        {
-          "timestamp": 1794873600000,
-          "open": 1.379,
-          "high": 1.394,
-          "low": 1.36,
-          "close": 1.393,
-          "volume": 248037.27
-        },
         {
           "timestamp": 1794888000000,
           "open": 1.392,
@@ -39624,9 +39616,17 @@
           "low": 1.046,
           "close": 1.059,
           "volume": 284961.06
+        },
+        {
+          "timestamp": 1796601600000,
+          "open": 1.058,
+          "high": 1.077,
+          "low": 1.047,
+          "close": 1.068,
+          "volume": 324417.69
         }
       ],
-      "data_update_status": "NO_NEW_DATA",
+      "data_update_status": "SUCCESS",
       "catch_up_complete": true,
       "status": "ok"
     }
@@ -39636,9 +39636,39 @@
     "items": [
       {
         "source": "أخبار العملات الرقمية بالعربية",
+        "title": "الدولار الأمريكي عند أعلى مستوياته، والأسواقترقب قرارات أسعار الفائدة لدى البنوك المركزية العالمية - IDNFinancials",
+        "url": "https://news.google.com/rss/articles/CBMijwZBVV95cUxPUElyWHlHWE9MSDBTdWZ2WVBaWnhoV0FyZ3lkNEFTczl1UFUtSXZBeDFSOEFMU3hzdE54amZWZDJzU2ZGOVFNanhyUDR6RkJGRmYxVEpOYm01ZE4wek51VGZBYTBjM29HdnlsZjg2NlhZMFBrM1pKTXplSjhQS0t1cFhqY09DSWFsZFY3bnJVc2VpWFR0S3ViSVBZblV4MDFGMDd4TnpRNnlCZUdCR2JybmdtdnZOUEFWSmpmbEJKTUNYQmVJclYxUUtNdl9VX2ZJWEJTUkUtQzJXbkF0QUx5emdNcDJhNllkeUZtV3Y5Z0NFNjZnY0dSNnJwRDM3V003ZVg3eUVLNDFTWnplejdOUGhSMUFlRDlXa21HZ0pWX19neUFPZzE3Q3IzZmctY25UcThiSnJtdGZwUDRpZ0pNeUI4QktqT1NVZDlMN25NUHk3dHZmWGNUNDdxNl9vdW41MzdUUEx5R0pNbm54T3dHa0NmRm5HbnJPZjdyR21qb29CN2NYY0liOGh1WDRTYXBXbHU0V1hrdkF5MGxxMXh2NnlQaXhLMDFVc2VBUkJqSHZDSHJ2SEF2RkRscFpmR3RyWXEwMlJQaTdqdW1oUHZkSDBGWFFPVkJBQjJBb2g0N2IxVmVjYTJsRUU1R1FzUEdXdnN2bHk2aEdzWW5jNXJobGswelowcU1SazFTR2EwbmVfUGFSUDNMSmthUHV2cFlQOTJoc0s3RXhhU0d1Sm9wNnZiMXN0NXdrYTRoYkhEeEtJZWxRUk9pNVFrWXJYdEdPWXRGYTVUNjdYdVFpQkNVbDBtY1A1dHd3OUtCS2NKSDFEV05IRzNHNEk0cHBQWnBFZ2xMM2FyNkF6VTJHQTJuWTg5XzBIWXZrNzhjck1XamFzYmlCbU83NjVUSjEyRUxfX3lwVnNkaU1PODJvMnZUUTZfa0c4ZVRxT0x1cDdrOTRhVEw5Z3F4WG9EZ2c3NXVZbTRNcm1tZEdVQTByOHF1X05ySEFPNWNEaXphOE9BdmtVVUF5LUh2R2lQaU1wY3c?oc=5",
+        "published_at": "2026-12-07T04:00:00+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "لغز المحافظ \"الخاملة\" وانخفاض ثروة مبتكر البيتكوين بمقدار 90 مليار دولار. - Vietnam.vn",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOaDAxaHl6SlNka1FBSGZ2RzhkUGwweW9TcjNnUHlNS0hnMzM3MXRtWjlaXzJzUXhwMFowcEUwSE5hT0lJcW9JSUtrY0JVeVhxSmxBQ2pXU2JFa3dBYUZjSE5kNThkZWFqdjV6eU5QX20yRFVMTW5OLU9TMlRyTFM5QXFFb2FUOFNHaTg4ZzRBQnhFZkc3Ni1hSUY5RzRKM3M?oc=5",
+        "published_at": "2026-12-07T03:17:02+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "بيتكوين تلملم جراحها.. صعود قوي بعد انهيار إلى قاع 3 سنوات - إرم بزنس",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5QSVNMQTFFNTRVaVJpRmtXTmFYYV9mcFJscHRoR1B5Q2c4bFZSemw0cmRjX1Nvb3FJdzQ5MlBrY0VKXzFlY1Q1bkFHQjZzX1JvdzVIcDRMZGJsTC1KbGtFNQ?oc=5",
+        "published_at": "2026-12-07T03:15:15+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
         "title": "المركزي الأوروبي يتجه «مضطراً» لرفع الفائدة في اجتماعه المقبل - صحيفة الخليج",
         "url": "https://news.google.com/rss/articles/CBMipAVBVV95cUxQWFNGOUlvbnh3VmFweDZqeHJmZXhyTnpvSFd4ckh4QjRzaUtJN25uRlVLZTFuZDJuWFJXUjdZdTlfczlLRGpXQ05UUk9VdnRUakdwWG9xb3h0TkoySnJwNHh6NGFBbUJnbFVBQ0JPVTAtdFhWOUtFeFBScGJrUDNoZEJxeXpTcjFMQktoclVFQ2hDa2NyYk03eVlPNjBHTFd5S2VjVmtqQThCUl9iNkl0ZzZuSWVBcjA5UGdSWjBzSFVSblJlM1M4eTI4b2djWWNuUFprZE1WdnN1cXM2ZURhNmlucTl0cTdMLUhXVVpXNnVDa2hlWjRLSHdwYTMzS2lmb1lfWFZ3YTBiZkVNUUxRQmZPSDMzQ0V3YzNza3B6cE1qOTZrMWdVTVFjS0xNVjdSLXRpemYwV1RTdUR2aWp3bFJLRG5iTjRIWlo5MVFKWkFyNWVHTThkUzE4ZEtDWWFjUlpmZklEMmZlSk13TkZVUXlMQmZmV0ZTVTg4UjIybUdHQ1ViQ0JlUHplNVBraE1yYkQwbDBwdWN4alF5ZjRZVTJWYl9oNDZadldTUUxMakpxd0l5MnZZYk5aOTdwM0JuN2N3eTRObWhCS3ZwclVCbElXZ2M4TFhKa1hKRTJpLXUxQmZxTkI2NHdIU0drQXVsTTdmc3JVcko1WmNReVJoa25lY01FX01Gb1FMQWdrcS02QWZrRkVmZHJVX2lyZW1iNHdTY09fZ0xES0Q5SXAzbE16T2FWcklUU0ttR1RGTVNuemJVME1WS0FWRExkZjhyVC1ld3BIUGh2LXRaYWVFbUpyRks2Vy1GOGgyZDBESkFzbDJkWUFjZ2F0dXM5SzVUVFc0elQzV3lXTmZwT2doSVNCeUt4aVBxUTFHVVpFWHhFd3pn?oc=5",
-        "published_at": "2026-12-07T01:24:19+00:00"
+        "published_at": "2026-12-07T02:33:21+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "ارتفع سعر البيتكوين بأكثر من 8% بعد أن طمأنت شركتا أنثروبيك وأوبن إيه آي بشأن مخاطر العملات المشفرة. - Vietnam.vn",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOenprVGM2TGZ0ZnYwU0I2elczRlNJa1gxRG1NSGE2RVZIbzBDVHdfbVEwWTF3YVNmRnJ0QmdxVVZyQm9odmpWM3FCQVNrSERZTGFQc1hCekVvWEw1d0R6bUhra2c1anczQ2VtTTZHdXlmektzY3lPVmJxT3I3MHY1eFNldEYxel92OXh4YmM0QnREMThLMUFiUE1oNDRmaHV4Y3M4?oc=5",
+        "published_at": "2026-12-07T01:34:53+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "تسخير بيتكوين والذكاء الاصطناعي يمنح ميزة، بحسب أنتوني بومبليانو - Traders Union",
+        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxORkpZU2JheDkyMHlNSDlNNEZPZ01DU2tOc01Ld0RWUjVWWmVlQ1BQV2ItVFA2VGpWYzlCSlNxTEhHUlZDamtQUDFMWjhvdjl4MnlPSkN4S2tTc0RLbF93SDl1dDFFdDgzYlQwVDRXNnlQY1dFaG9Bb1BQWFliQ0hzM2R6ZTN1bndKNzBvVUtMSmY4S1RLR1E?oc=5",
+        "published_at": "2026-12-07T00:50:21+00:00"
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
@@ -39648,39 +39678,21 @@
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
-        "title": "سوق العملات المشفرة يتراجع 20% في أسبوع رغم انتعاش البيتكوين الأحد - Bitcoin News",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNM3hqNDhCblE5S1FENi1DTlZTdHVoNDBCVThCVlRIRzYwbUhlcTI0dTdnQkhJLW1pSWM1c3JqbW0wUEtQTXl4R0JPTjZTZjZ3SklUTnh0OEViWTFteHZoYlM2UEFGcTJ5UW1IVkU2WkhZSk9GWWNsbXlaYXlXNkVxeUhZU0JHREE5UzFVNHBIOWtKVGxONmhxQktVVW8wSnIzZ04zbzA2aFEtZEgxLWRCRg?oc=5",
-        "published_at": "2026-12-07T00:25:25+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
-        "title": "سايلور يلمح لشراء جديد للبيتكوين ويوضح موقفه من تجميد العملات - Bitcoin News",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbkdKLVJxcjVBVEpwQnU0NmJKMUhTcEhYZkhxemZPVzIxQzZQOGtkUjRIOFFlTDN2dkdNX0JRUGZNUHc4Z2x0Q3RhRWtoUXVhUDJmb3paaHR5djRfLUxGUmx2YWllS2RmZlJqZVFaY1JDd3hPNUtJcXpVN1hORmxlUDUtYjNBRXRtYnF6SVc1X05LN3ktSEFqZU5YZEV0a185S0l0UGhFWkZQQkI3cV82NXc4U282UEo4?oc=5",
-        "published_at": "2026-12-07T00:12:17+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
         "title": "لماذا هوت البيتكوين؟ - Argaam",
         "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50OEdNYVVTMzVkMnB1Vi1FaWR2STdCZmFTb0dWMGE0bXZUb09pSlpxTzItaWJjb1Y0ZDlTU0pxcGdnelM0WC16LThOWHZ0amVCamRxR3ktd2pTSDVRdlh2MkN1SkEtTWtRMFE?oc=5",
         "published_at": "2026-12-07T00:01:33+00:00"
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
-        "title": "حوت بيتكوين من عصر ساتوشي ينقل 14,050 بيتكوين بقيمة 648 مليون دولار - Bitcoin News",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNeU5ZSjlBVjA0Y1dUZExPZjlaYzFNZVFTeUVxTGUzVndJZnZyMFVYejNJSkJkMXpMMTBuVXhEU25yLVVUelVOTGcxb053MjJ0U1Z6WEdsNG8wWWxhT0RKMjJKWDJUcnRINGdwQjBlN253d2FNS2pSeE9LRDZxTE1KVmxnSC1rLW9jNTNueGtJYnFvZml6c1ZzckpWZl9QR25iUkhrdDBWNFF1aWM?oc=5",
-        "published_at": "2026-12-06T22:51:21+00:00"
+        "title": "سوق العملات المشفرة يتراجع 20% في أسبوع رغم انتعاش البيتكوين الأحد - Cryptonews.net",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBCSkxFSVhXWnJaWHBOYzBob1JfTXd2ODFMLVpSekdxTFBqc1VqM0Y1YUgxaC1VU0JFX1BYU3ZwZGhzZFIxSmRKTVhvMXFYQXhreHczaUwwb0x6Uldx?oc=5",
+        "published_at": "2026-12-06T22:38:29+00:00"
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
         "title": "كيوساكي يعلن خروجه الكامل من سوق العملات المشفرة عازياً القرار إلى مخاطر الذكاء الاصطناعي - https://emirates24.net/",
         "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GVk5MM2U4VEd2QmIxV0ptUkg1WEFIdVhFUGdTSHpSckVOVzYwcWoyS0xIX2tKY3dXeFdKNUl5MzduN0NNVzJIRUpTbHUyTzUyZC1YUUt5RUE0VGhWYlE?oc=5",
         "published_at": "2026-12-06T22:02:07+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
-        "title": "البيتكوين يهبط إلى ما دون 50 ألف دولار للمرة الأولى منذ 2024 - Babnet",
-        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9xZHJfenhNWXNzczdQYmlTOF8xNGx6Q1NVWEdBS1JDT2dURXFSVHhPZmF5Y3NEOW9tcFRENGc4RDMxQ2ZjeHNjaDJ2SG5hNTJQSEZoakZnTlNxUjBu?oc=5",
-        "published_at": "2026-12-06T21:55:59+00:00"
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
@@ -39693,24 +39705,12 @@
         "title": "سعر عملة Huss: سعر عملة HUSS المباشر لليوم | القيمة السوقية لعملة HUSS وتحليل مُخطَّط الأسعار | منصَّة Bybit - Bybit",
         "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1LTVVHaWRYUVM3MFN6MGJuWmpDX1hVaXRBMnh4X1FKMEVJM2J2cS03Vi1lTnkwckpudWNpdWx4NGYzV0NNcnE1VXBaWVlOS3RNNG5r?oc=5",
         "published_at": "2026-12-06T21:52:12+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
-        "title": "البيتكوين تهبط بأكثر من 13% مع تصاعد المخاوف بشأن أنظمة التشفير - Argaam",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55M3B2aXZRUVUxSE9Ec2l3NGJ6Wi0zekJwQU1RTTJWQXFvTVBlVW40aXpWNDZLdFJCQkFJdnRKUHRtMGpaV01nQU83c0xHMkM3ZXZtdnlzZFdzTXhDOFVzSlFBRXVra2RZamc?oc=5",
-        "published_at": "2026-12-06T21:23:46+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
-        "title": "سايلور يلمح لشراء جديد للبيتكوين ويوضح موقفه من تجميد العملات - Cryptonews.net",
-        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Wb1FOaURlQk1OTXJmR3hnNXJ4VkxVYjlkb3hCUXpWUHZOTVJlZGZycTJLUzJEOXpVb2ZYeklyUGw1TjEzclVrZXhjZTVKQ2s2czdhVjUzRS1LRkNl?oc=5",
-        "published_at": "2026-12-06T21:01:58+00:00"
       }
     ],
     "sources": [
       "أخبار العملات الرقمية بالعربية"
     ],
     "failed_sources": [],
-    "fetched_at": "2026-12-07T02:20:02.053979+00:00"
+    "fetched_at": "2026-12-07T04:04:43.355127+00:00"
   }
 }
