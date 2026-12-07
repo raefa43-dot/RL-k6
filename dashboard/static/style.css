@@ -142,3 +142,13 @@ footer{display:flex;justify-content:space-between;gap:12px;padding:15px 2px 5px;
 .news-track a.news-neutral{color:#c6d1d4}
 .news-track a.news-urgent:before{color:#ff5968}
 .news-track a.news-positive:before{color:#4bd6a0}
+
+
+/* Technical chart controls and selected candle readout */
+.chart-tools{display:flex;align-items:center;gap:15px;flex-wrap:wrap;padding:8px 2px;color:#a9bac4;font-size:9px;border-bottom:1px solid var(--line)}
+.chart-tools label{display:flex;align-items:center;gap:5px;cursor:pointer;direction:ltr}
+.chart-tools input{accent-color:#16b8a2;width:13px;height:13px;margin:0}
+.selected-candle{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 3px;margin-top:5px;border-top:1px solid var(--line);color:#9fb0ba;font-size:9px}
+.selected-candle>b{color:#e7eff2;font-size:9px}
+.selected-candle span{white-space:nowrap}
+@media(max-width:780px){.chart-tools{gap:11px;padding:7px 1px;font-size:8px}.selected-candle{gap:8px;padding:8px 1px;font-size:8px}.selected-candle>b{width:100%}}
