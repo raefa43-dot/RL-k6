@@ -166,6 +166,26 @@ def build_features(df, timeframe):
 
     result["rsi_14"] = rsi
 
+    # Chart overlays and momentum indicators
+    result["sma_20"] = close.rolling(20, min_periods=20).mean()
+    result["sma_50"] = close.rolling(50, min_periods=50).mean()
+
+    bb_std = close.rolling(20, min_periods=20).std(ddof=0)
+    result["bb_middle"] = result["sma_20"]
+    result["bb_upper"] = result["bb_middle"] + 2.0 * bb_std
+    result["bb_lower"] = result["bb_middle"] - 2.0 * bb_std
+
+    macd_fast = close.ewm(span=12, adjust=False, min_periods=12).mean()
+    macd_slow = close.ewm(span=26, adjust=False, min_periods=26).mean()
+    result["macd"] = macd_fast - macd_slow
+    result["macd_signal"] = result["macd"].ewm(
+        span=9, adjust=False, min_periods=9
+    ).mean()
+    result["macd_histogram"] = result["macd"] - result["macd_signal"]
+
+    result["support_20"] = low.rolling(20, min_periods=20).min()
+    result["resistance_20"] = high.rolling(20, min_periods=20).max()
+
     # Volume activity
     result["volume_sma_20"] = volume.rolling(
         20, min_periods=20

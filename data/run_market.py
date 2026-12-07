@@ -58,6 +58,20 @@ def _market_result(symbol, timeframe):
         "trend_strength": _json_value(last["trend_strength"]),
         "rsi_14": _json_value(last["rsi_14"]),
         "atr_pct": _json_value(last["atr_pct"]),
+        "ema_10": _json_value(last["ema_10"]),
+        "ema_20": _json_value(last["ema_20"]),
+        "ema_50": _json_value(last["ema_50"]),
+        "sma_20": _json_value(last["sma_20"]),
+        "sma_50": _json_value(last["sma_50"]),
+        "macd": _json_value(last["macd"]),
+        "macd_signal": _json_value(last["macd_signal"]),
+        "macd_histogram": _json_value(last["macd_histogram"]),
+        "bb_upper": _json_value(last["bb_upper"]),
+        "bb_middle": _json_value(last["bb_middle"]),
+        "bb_lower": _json_value(last["bb_lower"]),
+        "support_20": _json_value(last["support_20"]),
+        "resistance_20": _json_value(last["resistance_20"]),
+        "volume_ratio_20": _json_value(last["volume_ratio_20"]),
         "closed_candles": int(len(candles)),
         "candles": [
             {
@@ -67,8 +81,13 @@ def _market_result(symbol, timeframe):
                 "low": _json_value(row["low"]),
                 "close": _json_value(row["close"]),
                 "volume": _json_value(row["volume"]),
+                "ema_20": _json_value(row["ema_20"]),
+                "sma_50": _json_value(row["sma_50"]),
+                "bb_upper": _json_value(row["bb_upper"]),
+                "bb_middle": _json_value(row["bb_middle"]),
+                "bb_lower": _json_value(row["bb_lower"]),
             }
-            for _, row in candles.tail(120).iterrows()
+            for _, row in classified.tail(120).iterrows()
         ],
     }
 

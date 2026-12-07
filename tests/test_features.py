@@ -39,6 +39,16 @@ class FeatureEngineTests(unittest.TestCase):
             "ema_10",
             "ema_20",
             "ema_50",
+            "sma_20",
+            "sma_50",
+            "bb_upper",
+            "bb_middle",
+            "bb_lower",
+            "macd",
+            "macd_signal",
+            "macd_histogram",
+            "support_20",
+            "resistance_20",
             "atr_14",
             "atr_pct",
             "rsi_14",
@@ -67,6 +77,10 @@ class FeatureEngineTests(unittest.TestCase):
         self.assertTrue(result["return_1"].iloc[0] != result["return_1"].iloc[0])
         self.assertTrue(result["return_20"].iloc[:20].isna().all())
         self.assertTrue(result["ema_50"].iloc[:49].isna().all())
+        self.assertTrue(result["sma_50"].iloc[:49].isna().all())
+        self.assertTrue(result["bb_upper"].iloc[:19].isna().all())
+        self.assertTrue(result["support_20"].iloc[:19].isna().all())
+        self.assertTrue(result["macd_signal"].iloc[:33].isna().all())
         self.assertTrue(result["atr_14"].iloc[:13].isna().all())
 
     def test_features_are_deterministic(self):
