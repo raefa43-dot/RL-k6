@@ -150,7 +150,11 @@ def main():
     print(f"Market snapshot written: {output}")
     print(f"Market results: {success_count}/{expected_count} successful")
 
-    if success_count == 0:
+    computed_count = sum(
+        item["status"] in {"ok", "stale", "catching_up"}
+        for item in market_results
+    )
+    if computed_count == 0:
         raise RuntimeError("No market results could be generated")
 
 
