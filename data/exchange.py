@@ -9,13 +9,18 @@ def create_exchange():
     if EXCHANGE_ID != "binance":
         raise ValueError(f"Unsupported exchange: {EXCHANGE_ID}")
 
-    return ccxt.binance({
+    exchange = ccxt.binance({
         "enableRateLimit": True,
         "timeout": 30000,
         "options": {
             "defaultType": MARKET_TYPE,
         },
     })
+
+    # Binance's documented market-data-only host serves public Spot endpoints
+    # without authentication. RL-k6 uses public candles/market metadata only.
+    exchange.urls["api"]["public"] = "https://data-api.binance.vision/api/v3"
+    return exchange
 
 
 def load_spot_markets(exchange):
