@@ -125,7 +125,6 @@ tbody tr:hover{background:#202e37}
 .ticker-window{width:100%;overflow:hidden;white-space:nowrap}
 .ticker-window #news-headlines{width:max-content;display:flex;align-items:center}
 .news-track{display:flex;align-items:center;gap:36px;width:max-content;white-space:nowrap;animation:rl-news-scroll 95s linear infinite}
-.news-track:hover{animation-play-state:paused}
 .news-track a{font-size:9px;color:#c6d1d4;text-decoration:none;flex:0 0 auto}
 .news-track a:before{content:"◆";color:var(--accent);font-size:6px;margin-left:9px}
 .news-track a:hover{color:var(--accent)}
