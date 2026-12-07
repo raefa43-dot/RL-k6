@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - "dashboard/templates/index.html"
+      - "dashboard/templates/research.html"
       - "dashboard/static/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
@@ -25,8 +26,10 @@ jobs:
         run: |
           mkdir -p site/static
           cp dashboard/templates/index.html site/index.html
+          cp dashboard/templates/research.html site/research.html
           cp dashboard/static/style.css site/static/style.css
           cp dashboard/static/app.js site/static/app.js
+          cp dashboard/static/research.js site/static/research.js
           touch site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
