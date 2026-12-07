@@ -59,9 +59,11 @@ def run_task(root, name):
         output, code = (p.stdout or "") + (p.stderr or ""), p.returncode
         status = "success" if code == 0 else "failed"
     except subprocess.TimeoutExpired as exc:
-        output = (exc.stdout or "") + (exc.stderr or "")
-        if isinstance(output, bytes): output = output.decode("utf-8", errors="replace")
-        output, code, status = output + "\nTASK TIMED OUT", 124, "timeout"
+        stdout = exc.stdout or ""
+        stderr = exc.stderr or ""
+        if isinstance(stdout, bytes): stdout = stdout.decode("utf-8", errors="replace")
+        if isinstance(stderr, bytes): stderr = stderr.decode("utf-8", errors="replace")
+        output, code, status = stdout + stderr + "\nTASK TIMED OUT", 124, "timeout"
     return {"task": name, "description": description, "status": status, "exit_code": code,
             "duration_seconds": round(time.time()-started, 2), "output": output[-12000:]}
 
