@@ -66,13 +66,13 @@ class EmptyResponseTests(unittest.TestCase):
         mock_save.assert_not_called()
 
     @patch("data.pipeline.save_candles")
-    @patch("data.pipeline.fetch_candles")
+    @patch("data.pipeline.fetch_historical_candles")
     @patch("data.pipeline.load_candles")
-    def test_empty_response_without_local_history_fails(
-        self, mock_load, mock_fetch, mock_save
+    def test_empty_historical_response_without_local_history_fails(
+        self, mock_load, mock_historical, mock_save
     ):
         mock_load.side_effect = FileNotFoundError()
-        mock_fetch.return_value = (
+        mock_historical.return_value = (
             pd.DataFrame(),
             {"valid_rows": 0},
         )
@@ -84,7 +84,7 @@ class EmptyResponseTests(unittest.TestCase):
         )
 
         self.assertEqual(results[0]["status"], "FAILED")
-        self.assertIn("no local history", results[0]["error"])
+        self.assertIn("no closed candle history", results[0]["error"])
         mock_save.assert_not_called()
 
 
