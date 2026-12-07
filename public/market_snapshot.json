@@ -3,7 +3,7 @@
   "schema_version": 1,
   "status": "ok",
   "source": "binance_spot_public_market_data",
-  "generated_at": "2026-12-07T01:48:28.138972+00:00",
+  "generated_at": "2026-12-07T01:59:56.125382+00:00",
   "live_orders": false,
   "paper_trading": false,
   "total_symbols": 10,
@@ -31,8 +31,8 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -42,8 +42,8 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -75,8 +75,8 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -86,8 +86,8 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -119,8 +119,8 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -130,8 +130,8 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -163,8 +163,8 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -174,8 +174,8 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -207,8 +207,8 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -218,8 +218,8 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -251,8 +251,8 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -262,8 +262,8 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -295,8 +295,8 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -306,8 +306,8 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -339,8 +339,8 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -350,8 +350,8 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -383,8 +383,8 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -394,8 +394,8 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -427,8 +427,8 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 3,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3003,
       "catch_up_complete": true,
       "batches": 1,
@@ -438,8 +438,8 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3001,
       "catch_up_complete": true,
       "batches": 1,
@@ -1445,7 +1445,7 @@
           "volume": 277.67963
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -2424,7 +2424,7 @@
           "volume": 857.99423
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -5361,7 +5361,7 @@
           "volume": 2344.511
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -6340,7 +6340,7 @@
           "volume": 4826.632
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -9277,7 +9277,7 @@
           "volume": 345.146
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -10256,7 +10256,7 @@
           "volume": 421.482
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -13193,7 +13193,7 @@
           "volume": 1068.038
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -14172,7 +14172,7 @@
           "volume": 2690.779
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -17109,7 +17109,7 @@
           "volume": 23294.8
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -18088,7 +18088,7 @@
           "volume": 70131.709
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -21025,7 +21025,7 @@
           "volume": 5678.84
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -22004,7 +22004,7 @@
           "volume": 17162.39
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -24941,7 +24941,7 @@
           "volume": 7329.02
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -25920,7 +25920,7 @@
           "volume": 25960.69
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -28857,7 +28857,7 @@
           "volume": 232579.9
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -29836,7 +29836,7 @@
           "volume": 568861.7
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -32773,7 +32773,7 @@
           "volume": 8662.774
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -33752,7 +33752,7 @@
           "volume": 18504.831
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -36689,7 +36689,7 @@
           "volume": 12680.98
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -37668,7 +37668,7 @@
           "volume": 33033.94
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -39635,83 +39635,82 @@
     "status": "ok",
     "items": [
       {
-        "source": "Cointelegraph",
-        "title": "NSA mulls restrictions on AI-powered cryptography research: Reuters",
-        "url": "https://cointelegraph.com/news/nsa-mulls-restrictions-on-ai-powered-cryptography-research-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-07T00:57:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "المركزي الأوروبي يتجه «مضطراً» لرفع الفائدة في اجتماعه المقبل - صحيفة الخليج",
+        "url": "https://news.google.com/rss/articles/CBMipAVBVV95cUxQWFNGOUlvbnh3VmFweDZqeHJmZXhyTnpvSFd4ckh4QjRzaUtJN25uRlVLZTFuZDJuWFJXUjdZdTlfczlLRGpXQ05UUk9VdnRUakdwWG9xb3h0TkoySnJwNHh6NGFBbUJnbFVBQ0JPVTAtdFhWOUtFeFBScGJrUDNoZEJxeXpTcjFMQktoclVFQ2hDa2NyYk03eVlPNjBHTFd5S2VjVmtqQThCUl9iNkl0ZzZuSWVBcjA5UGdSWjBzSFVSblJlM1M4eTI4b2djWWNuUFprZE1WdnN1cXM2ZURhNmlucTl0cTdMLUhXVVpXNnVDa2hlWjRLSHdwYTMzS2lmb1lfWFZ3YTBiZkVNUUxRQmZPSDMzQ0V3YzNza3B6cE1qOTZrMWdVTVFjS0xNVjdSLXRpemYwV1RTdUR2aWp3bFJLRG5iTjRIWlo5MVFKWkFyNWVHTThkUzE4ZEtDWWFjUlpmZklEMmZlSk13TkZVUXlMQmZmV0ZTVTg4UjIybUdHQ1ViQ0JlUHplNVBraE1yYkQwbDBwdWN4alF5ZjRZVTJWYl9oNDZadldTUUxMakpxd0l5MnZZYk5aOTdwM0JuN2N3eTRObWhCS3ZwclVCbElXZ2M4TFhKa1hKRTJpLXUxQmZxTkI2NHdIU0drQXVsTTdmc3JVcko1WmNReVJoa25lY01FX01Gb1FMQWdrcS02QWZrRkVmZHJVX2lyZW1iNHdTY09fZ0xES0Q5SXAzbE16T2FWcklUU0ttR1RGTVNuemJVME1WS0FWRExkZjhyVC1ld3BIUGh2LXRaYWVFbUpyRks2Vy1GOGgyZDBESkFzbDJkWUFjZ2F0dXM5SzVUVFc0elQzV3lXTmZwT2doSVNCeUt4aVBxUTFHVVpFWHhFd3pn?oc=5",
+        "published_at": "2026-12-07T01:24:19+00:00"
       },
       {
-        "source": "Cointelegraph",
-        "title": "Cryptography behind Tornado Cash can ‘no longer be trusted,’ EF says",
-        "url": "https://cointelegraph.com/news/cryptography-behind-tornado-cash-can-no-longer-be-trusted-ef-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-06T23:49:31+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "بيتكوين يرتفع إلى 46,564.20 دولار بعد مخاوف اختراق التشفير - Investing.com",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5tZ1NnMll5NFNPMWNEZ3lOcHlWNVN5UmNqQ2laSGI5MjZSdmQ3eWt5NVhOSWZ4S0FDTjJzNkUtZUpBSWFZYi1GeEZJREtlWVQ2MEVjTFFnWVFrelZUNkRqWXJsQmtXb1VlZmdPYmQweWRPWGs?oc=5",
+        "published_at": "2026-12-07T00:26:00+00:00"
       },
       {
-        "source": "Cointelegraph",
-        "title": "Crypto fights back! Did AI find a secret NSA backdoor? Hodler’s Digest",
-        "url": "https://cointelegraph.com/magazine/crypto-fights-back-did-ai-find-a-secret-nsa-backdoor-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-06T23:18:18+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "سوق العملات المشفرة يتراجع 20% في أسبوع رغم انتعاش البيتكوين الأحد - Bitcoin News",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNM3hqNDhCblE5S1FENi1DTlZTdHVoNDBCVThCVlRIRzYwbUhlcTI0dTdnQkhJLW1pSWM1c3JqbW0wUEtQTXl4R0JPTjZTZjZ3SklUTnh0OEViWTFteHZoYlM2UEFGcTJ5UW1IVkU2WkhZSk9GWWNsbXlaYXlXNkVxeUhZU0JHREE5UzFVNHBIOWtKVGxONmhxQktVVW8wSnIzZ04zbzA2aFEtZEgxLWRCRg?oc=5",
+        "published_at": "2026-12-07T00:25:25+00:00"
       },
       {
-        "source": "CoinDesk",
-        "title": "Unpacking the way AI threats to cryptography were disclosed: State of Crypto",
-        "url": "https://www.coindesk.com/policy/2026/12/06/unpacking-the-way-ai-threats-to-cryptography-were-disclosed-state-of-crypto",
-        "published_at": "2026-12-06T19:30:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "سايلور يلمح لشراء جديد للبيتكوين ويوضح موقفه من تجميد العملات - Bitcoin News",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbkdKLVJxcjVBVEpwQnU0NmJKMUhTcEhYZkhxemZPVzIxQzZQOGtkUjRIOFFlTDN2dkdNX0JRUGZNUHc4Z2x0Q3RhRWtoUXVhUDJmb3paaHR5djRfLUxGUmx2YWllS2RmZlJqZVFaY1JDd3hPNUtJcXpVN1hORmxlUDUtYjNBRXRtYnF6SVc1X05LN3ktSEFqZU5YZEV0a185S0l0UGhFWkZQQkI3cV82NXc4U282UEo4?oc=5",
+        "published_at": "2026-12-07T00:12:17+00:00"
       },
       {
-        "source": "CoinDesk",
-        "title": "Peak fear: Bitcoin VIX surged way past its peak during the FTX collapse",
-        "url": "https://www.coindesk.com/markets/2026/12/06/peak-fear-bitcoin-vix-surged-way-past-its-peak-during-the-ftx-collapse-this-week",
-        "published_at": "2026-12-06T16:31:23+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "لماذا هوت البيتكوين؟ - Argaam",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE50OEdNYVVTMzVkMnB1Vi1FaWR2STdCZmFTb0dWMGE0bXZUb09pSlpxTzItaWJjb1Y0ZDlTU0pxcGdnelM0WC16LThOWHZ0amVCamRxR3ktd2pTSDVRdlh2MkN1SkEtTWtRMFE?oc=5",
+        "published_at": "2026-12-07T00:01:33+00:00"
       },
       {
-        "source": "Cointelegraph",
-        "title": "Here’s what happened in crypto today",
-        "url": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-06T14:20:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "حوت بيتكوين من عصر ساتوشي ينقل 14,050 بيتكوين بقيمة 648 مليون دولار - Bitcoin News",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNeU5ZSjlBVjA0Y1dUZExPZjlaYzFNZVFTeUVxTGUzVndJZnZyMFVYejNJSkJkMXpMMTBuVXhEU25yLVVUelVOTGcxb053MjJ0U1Z6WEdsNG8wWWxhT0RKMjJKWDJUcnRINGdwQjBlN253d2FNS2pSeE9LRDZxTE1KVmxnSC1rLW9jNTNueGtJYnFvZml6c1ZzckpWZl9QR25iUkhrdDBWNFF1aWM?oc=5",
+        "published_at": "2026-12-06T22:51:21+00:00"
       },
       {
-        "source": "Cointelegraph",
-        "title": "Payward wins conditional OCC approval for US national trust bank",
-        "url": "https://cointelegraph.com/news/payward-wins-conditional-occ-approval-for-us-national-trust-bank?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-06T14:08:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "كيوساكي يعلن خروجه الكامل من سوق العملات المشفرة عازياً القرار إلى مخاطر الذكاء الاصطناعي - https://emirates24.net/",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5GVk5MM2U4VEd2QmIxV0ptUkg1WEFIdVhFUGdTSHpSckVOVzYwcWoyS0xIX2tKY3dXeFdKNUl5MzduN0NNVzJIRUpTbHUyTzUyZC1YUUt5RUE0VGhWYlE?oc=5",
+        "published_at": "2026-12-06T22:02:07+00:00"
       },
       {
-        "source": "Cointelegraph",
-        "title": "France’s DeFi liability proposal could leave platforms paying",
-        "url": "https://cointelegraph.com/opinion/frances-defi-liability-proposal-could-leave-platforms-paying?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-06T14:00:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "البيتكوين تهبط بأكثر من 13% مع تصاعد المخاوف بشأن أنظمة التشفير - Argaam",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE55M3B2aXZRUVUxSE9Ec2l3NGJ6Wi0zekJwQU1RTTJWQXFvTVBlVW40aXpWNDZLdFJCQkFJdnRKUHRtMGpaV01nQU83c0xHMkM3ZXZtdnlzZFdzTXhDOFVzSlFBRXVra2RZamc?oc=5",
+        "published_at": "2026-12-06T21:23:46+00:00"
       },
       {
-        "source": "Cointelegraph",
-        "title": "Meta has cut 1.5M teen accounts following Australia social media ban: Reuters",
-        "url": "https://cointelegraph.com/news/meta-has-cut-15m-teen-accounts-following-australia-social-media-ban-reuters?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-06T10:40:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "يشير تشارلز هوسكينسون إلى أن مؤيدي بيتكوين لم يقدموا حتى الآن بدائل لمشكلة مفاتيح P2PK الخاصة بساتوشي - Traders Union",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPRkNoa2VfcUtSbVpTOU1VNFVva3ZqT2hDRHl3RjktREM5c0dITGFQTW93bFBfNkpqcUI3TnliaXhmN3VHU1V5aU14NDJOWkRodzFxdUtiQUstZW5GTUJjM1l0NjlEZDUyWi1oZnZhR0VOMmd2SWRMU2N0bG9aSlV1cy03WEM4dUNOWWEtZEd1YUo4X0tPRnFQSg?oc=5",
+        "published_at": "2026-12-06T21:15:23+00:00"
       },
       {
-        "source": "Cointelegraph",
-        "title": "OpenAI, Anthropic say cryptography has weaknesses but faces no immediate threat",
-        "url": "https://cointelegraph.com/news/openai-anthropic-say-cryptography-has-weaknesses-but-faces-no-immediate-threat?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-        "published_at": "2026-12-06T07:40:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "سايلور يلمح لشراء جديد للبيتكوين ويوضح موقفه من تجميد العملات - Cryptonews.net",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Wb1FOaURlQk1OTXJmR3hnNXJ4VkxVYjlkb3hCUXpWUHZOTVJlZGZycTJLUzJEOXpVb2ZYeklyUGw1TjEzclVrZXhjZTVKQ2s2czdhVjUzRS1LRkNl?oc=5",
+        "published_at": "2026-12-06T21:01:58+00:00"
       },
       {
-        "source": "CoinDesk",
-        "title": "Bitcoin rebounds as OpenAI, Anthropic downplay encryption threat",
-        "url": "https://www.coindesk.com/markets/2026/12/05/bitcoin-rebounds-to-usd44-600-as-openai-anthropic-downplay-encryption-threat",
-        "published_at": "2026-12-05T17:56:00+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "خطة الدفاع الكمومي عن البيتكوين تتبلور مع تجارب تحويل لكبار المُعدّنين - Bitcoin News",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQWVBDUmJGQUhYc25RNjZxVUNBc2s0RVN1SU0wNWE3ck9wNFZEYzhIN0tPRzRuZkJqand1cHRaRGl0aXR2Z05DeHo1bjlwelNENGk0a0FlcXIwNmFGQnN0V3Z1cm5jNVF0dldpTzRjbzNtdHBobERjX3lKRWxzUjFGbjRrQzZqeFJ5X1V0bUJpZjQ2OE4wRTZCR2FKVVExcWswS3d2UFNzRk9PbVBRWXR2X05JRG1yZHZXN1c3d0JvRnZQX0JJUU9UMA?oc=5",
+        "published_at": "2026-12-06T20:42:18+00:00"
       },
       {
-        "source": "CoinDesk",
-        "title": "Iran restricts bank withdrawals at 8 crypto exchanges as rial weakens against dollar",
-        "url": "https://www.coindesk.com/business/2026/12/05/iran-restricts-bank-withdrawals-at-8-crypto-exchanges-as-rial-weakens-against-dollar",
-        "published_at": "2026-12-05T16:10:48+00:00"
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "من كامل محفظته.. كيف تغير موقف «روبرت كيوساكي» من العملات المشفرة في أسابيع - بوابة التكنولوجيا المالية",
+        "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTFB5YkU5b2xNNU93ZDRHUllXTFVHTXF1YWF3RDBPb0xaTWtrZkxjTlptY0lwQ01iNzBsTndOdWd3WG91QUZH?oc=5",
+        "published_at": "2026-12-06T20:35:33+00:00"
       }
     ],
     "sources": [
-      "CoinDesk",
-      "Cointelegraph"
+      "أخبار العملات الرقمية بالعربية"
     ],
     "failed_sources": [],
-    "fetched_at": "2026-12-07T01:48:28.138879+00:00"
+    "fetched_at": "2026-12-07T01:59:56.125225+00:00"
   }
 }
