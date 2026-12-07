@@ -193,6 +193,7 @@ def update_market_data(
 
                     validate_download_quality(
                         validation,
+                        require_complete=True,
                         actual_rows=len(df),
                     )
 
