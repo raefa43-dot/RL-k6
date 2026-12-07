@@ -8,8 +8,8 @@
 </head>
 <body>
 <header class="masthead">
-  <a class="wordmark" href="#overview"><span class="mark">RL<span>6</span></span><span><b>RL-k6</b><small>QUANT RESEARCH TERMINAL</small></span></a>
-  <nav class="main-nav" aria-label="التنقل"><a class="active" href="#market">الأسواق</a><a href="#current">السوق الحالي</a><a href="#forecast">التنبؤات</a><a href="#comparison">القوة النسبية</a></nav>
+  <a class="wordmark" href="./research.html" aria-label="فتح صفحة RL-k6 للتحليلات"><span class="mark">RL<span>6</span></span><span><b>RL-k6</b><small>QUANT RESEARCH TERMINAL</small></span></a>
+  <nav class="main-nav" aria-label="التنقل"><a class="active" href="#market">الأسواق</a><a href="./research.html">التحليلات</a></nav>
   <div class="mast-actions"><span class="venue"><i></i> BINANCE SPOT</span><span class="connection"><i></i><span id="data-health">بانتظار البيانات</span></span><button id="refresh" aria-label="تحديث البيانات" title="تحديث البيانات">↻</button></div>
 </header>
 <div class="market-tape" aria-label="شريط السوق"><div class="tape-label">MARKET WATCH</div><div class="tape-items"><span>BTC / USDT <b>SPOT</b></span><span>ETH / USDT <b>SPOT</b></span><span>SOL / USDT <b>SPOT</b></span><span>BNB / USDT <b>SPOT</b></span><span class="tape-status">PUBLIC MARKET DATA · READ ONLY</span></div></div>
@@ -49,21 +49,6 @@
       </section>
       <section class="sync-module"><span>آخر مزامنة</span><b id="updated-at">لم يصل تحديث بعد</b></section>
     </aside>
-  </section>
-  <section class="lower-workspace">
-    <section class="market-table-panel" id="current">
-      <div class="section-heading"><div><small>LIVE MARKET SCAN</small><h2>السوق الحالي</h2></div><span id="market-status">جارٍ التحميل</span></div>
-      <div class="table-scroll"><table><thead><tr><th>الأصل</th><th>حالة السوق</th><th>الاتجاه</th><th>التذبذب</th><th>آخر سعر</th><th>RSI</th></tr></thead><tbody id="market-rows"><tr><td colspan="6">جارٍ تحميل البيانات...</td></tr></tbody></table></div>
-    </section>
-    <section class="research-panel" id="forecast">
-      <div class="section-heading"><div><small>20-CANDLE PROBABILISTIC MODEL</small><h2>التنبؤات</h2></div><span class="research-symbol">⌁</span></div>
-      <div class="research-empty"><b>لا توجد نتيجة منشورة في لقطة البيانات</b><p>تظهر احتمالات الاتجاه للأفق القادم عند توفر مخرجات محرك التنبؤ.</p></div>
-      <small class="disclaimer">التنبؤ احتمالي وليس يقيناً أو ضماناً للنتائج.</small>
-    </section>
-    <section class="research-panel" id="comparison">
-      <div class="section-heading"><div><small>BTC RELATIVE STRENGTH</small><h2>القوة النسبية مقابل BTC</h2></div><span class="research-symbol">⇄</span></div>
-      <div class="research-empty"><b>لا توجد نتيجة مقارنة منشورة</b><p>ستظهر مقارنة الأداء والارتباط عند توفر مخرجات محرك القوة النسبية.</p></div>
-    </section>
   </section>
   <footer><b>RL-k6</b><span>QUANTITATIVE RESEARCH</span><span class="footer-sep">·</span><span>بيانات عامة فقط — لا تنفيذ صفقات</span><span class="footer-spacer"></span><span id="stat-symbols">—</span><span>أصول</span><span id="stat-frames">—</span><span>أطر زمنية</span><span id="stat-results">—</span><span>نتائج</span></footer>
 </main>
