@@ -1,13 +1,109 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>RL-k6 | مختبر التحليل الكمي</title><link rel="stylesheet" href="./static/style.css"></head>
-<body><div class="app">
-<aside class="right-nav"><a class="brand" href="#overview"><span class="brand-mark">RL</span><span><b>RL-k6</b><small>QUANT LAB</small></span></a><div class="nav-caption">مساحة العمل</div><nav>
-<a class="nav-link active" href="#overview">⌂ <span>الرئيسية</span></a><a class="nav-link" href="#market">◉ <span>السوق الحالي</span></a><a class="nav-link" href="#forecast">⌁ <span>التنبؤات</span></a><a class="nav-link" href="#btc">↗ <span>مقارنة BTC</span></a><a class="nav-link" href="#engines">⚙ <span>المحركات</span></a><a class="nav-link" href="#reports">▤ <span>التقارير</span></a><a class="nav-link" href="#settings">☷ <span>الإعدادات</span></a></nav><div class="nav-foot"><i></i> بحث وتحليل فقط<br><small>التداول الحقيقي معطّل</small></div></aside>
-<main class="workspace" id="overview"><header class="topbar"><div><div class="eyebrow">منصة البحث الكمي · Binance Spot</div><h1>لوحة الأسواق</h1></div><div class="top-actions"><span class="live-state"><i></i> بيانات السوق</span><button id="refresh" class="refresh">تحديث ↻</button></div></header>
-<section class="stats"><article class="stat"><small>أزواج المتابعة</small><b id="stat-symbols">—</b><span>قائمة البحث</span></article><article class="stat"><small>الفواصل الزمنية</small><b id="stat-frames">—</b><span>15m · 30m · 1h · 4h</span></article><article class="stat"><small>نتائج التحليل</small><b id="stat-results">—</b><span>آخر تشغيل آلي</span></article><article class="stat"><small>التداول الحقيقي</small><b class="disabled">معطّل</b><span>لا يتم إرسال أوامر</span></article></section>
-<div class="news-strip"><strong>أخبار السوق</strong><div id="news-headlines" class="news-headlines"><span>جارٍ تحميل الأخبار...</span></div><time id="updated-at">بانتظار البيانات</time></div>
-<section class="terminal-layout"><aside class="coin-panel panel"><div class="panel-title"><div><h2>قائمة العملات</h2><small>اختر العملة لعرض بياناتها</small></div><span id="coin-count">—</span></div><div id="coin-list" class="coin-list"><p class="placeholder">جارٍ تحميل العملات...</p></div></aside>
-<section class="center-column"><article class="panel chart-panel" id="market"><div class="panel-title chart-heading"><div><small class="eyebrow">نظرة السوق</small><h2 id="selected-symbol">BTC/USDT</h2></div><label class="timeframe-control">الفاصل<select id="timeframe"><option value="15m">15 دقيقة</option><option value="30m">30 دقيقة</option><option value="1h">ساعة</option><option value="4h">4 ساعات</option></select></label></div><div class="price-line"><b id="selected-price">—</b><span id="selected-regime" class="tag">بانتظار البيانات</span></div><div class="chart-placeholder"><canvas id="price-chart" role="img" aria-label="رسم الشموع اليابانية لآخر الشموع المغلقة"></canvas><div id="chart-empty" class="chart-empty" hidden><b>لا توجد شموع متاحة لهذا الزوج والفاصل.</b><p>سيتم عرض الشموع بعد وصول بيانات OHLC المغلقة من محرك السوق.</p></div></div><div class="metric-row"><div><small>حالة الاتجاه</small><b id="metric-trend">—</b></div><div><small>قوة الاتجاه</small><b id="metric-strength">—</b></div><div><small>RSI 14</small><b id="metric-rsi">—</b></div><div><small>ATR %</small><b id="metric-atr">—</b></div></div><div class="close-time">إغلاق آخر شمعة مستخدمة: <b id="candle-time">—</b></div></article>
-<article class="panel market-panel"><div class="panel-title"><div><h2>السوق الحالي</h2><small>بيانات حقيقية من آخر تشغيل آلي</small></div><span id="market-status" class="tag">تحميل</span></div><div class="table-wrap"><table><thead><tr><th>الزوج</th><th>حالة السوق</th><th>الاتجاه</th><th>التقلب</th><th>السعر</th><th>RSI</th></tr></thead><tbody id="market-rows"><tr><td colspan="6">جارٍ تحميل البيانات...</td></tr></tbody></table></div></article></section>
-<aside class="order-panel panel"><div class="panel-title"><div><h2>دفتر الأوامر</h2><small>Order Book</small></div></div><div class="unavailable"><span>⊘</span><b>غير متصل</b><p>مصدر البيانات الحالي لا يوفّر عمق دفتر الأوامر. لن نعرض أرقاماً تقديرية.</p></div><div class="order-info"><small>مصدر البيانات</small><b>Binance Spot Public</b><small>نوع الاتصال</small><b>بيانات عامة للبحث فقط</b></div></aside></section>
-<section class="lower-grid"><article class="panel" id="forecast"><div class="panel-title"><h2>التنبؤات</h2><span class="tag muted-tag">غير متصل</span></div><p>نتائج التنبؤ الاحتمالي لـ 20 شمعة لم تُنشر في ملف البيانات الحالي.</p></article><article class="panel" id="btc"><div class="panel-title"><h2>مقارنة BTC</h2><span class="tag muted-tag">غير متصل</span></div><p>القوة النسبية والارتباط مع BTC يحتاجان مخرجات محرك مخصصة.</p></article><article class="panel" id="engines"><div class="panel-title"><h2>جودة المحركات</h2><span class="tag muted-tag">قيد الربط</span></div><p>ستظهر مؤشرات الجودة بعد نشر تقارير الاختبار الفعلية.</p></article><article class="panel" id="reports"><div class="panel-title"><h2>البيانات والتقارير</h2><span class="tag" id="data-health">بانتظار البيانات</span></div><p id="data-summary">سيظهر هنا ملخص آخر تحديث وحالة البيانات.</p></article><article class="panel" id="settings"><div class="panel-title"><h2>إعدادات النظام</h2><span class="tag disabled-tag">آمن</span></div><p>بحث وتحليل فقط · التداول الحقيقي معطّل · التداول الورقي معطّل.</p></article></section><footer>RL-k6 QUANT LAB · منصة بحث وتحليل فقط · لا تنفّذ صفقات</footer></main></div><script src="./static/app.js"></script></body></html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>RL-k6 | منصة التحليل الكمي</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-start">
+        <button class="icon-button menu-toggle" id="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="side-drawer">☰</button>
+        <a class="brand" href="#overview" aria-label="RL-k6 الرئيسية">
+          <span class="brand-symbol">RL</span>
+          <span class="brand-copy"><strong>RL-k6</strong><small>QUANT RESEARCH</small></span>
+        </a>
+      </div>
+      <div class="topbar-center">
+        <span class="breadcrumb">مساحة العمل</span><span class="breadcrumb-separator">/</span><strong>نظرة عامة</strong>
+      </div>
+      <div class="topbar-end">
+        <span class="connection"><i></i> بيانات عامة</span>
+        <button id="refresh" class="button button-secondary" type="button">تحديث البيانات <span aria-hidden="true">↻</span></button>
+      </div>
+    </header>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside class="side-drawer" id="side-drawer" aria-label="القائمة الرئيسية">
+      <div class="drawer-heading"><span>القائمة الرئيسية</span><button id="drawer-close" class="icon-button drawer-close" type="button" aria-label="إغلاق القائمة">×</button></div>
+      <nav class="main-nav">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span><span>نظرة عامة</span></a>
+        <a class="nav-link" href="#market"><span class="nav-icon">▥</span><span>تحليل السوق</span></a>
+        <a class="nav-link" href="#forecast"><span class="nav-icon">⌁</span><span>التنبؤات</span></a>
+        <a class="nav-link" href="#comparison"><span class="nav-icon">⇄</span><span>مقارنة BTC</span></a>
+        <a class="nav-link" href="#reports"><span class="nav-icon">▤</span><span>التقارير</span></a>
+        <a class="nav-link" href="#settings"><span class="nav-icon">⚙</span><span>الإعدادات</span></a>
+      </nav>
+      <div class="drawer-bottom">
+        <span class="safe-indicator"><i></i> وضع البحث والتحليل</span>
+        <p>التداول الحقيقي والورقي غير مفعّلين.</p>
+        <small>RL-k6 · Quant Research</small>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <section class="page-heading">
+        <div><p class="eyebrow">BINANCE SPOT · QUANTITATIVE RESEARCH</p><h1>نظرة عامة على السوق</h1><p class="page-description">متابعة حركة السوق وقراءة نتائج محركات التحليل في مكان واحد.</p></div>
+        <div class="heading-meta"><span class="status-dot"></span><span id="market-status">بانتظار البيانات</span></div>
+      </section>
+
+      <section class="summary-section" aria-label="ملخص المنصة">
+        <div class="summary-grid">
+          <article class="summary-card"><span class="summary-label">أزواج المتابعة</span><strong id="stat-symbols">—</strong><small>أزواج ضمن قائمة البحث</small></article>
+          <article class="summary-card"><span class="summary-label">الفواصل الزمنية</span><strong id="stat-frames">—</strong><small>15m · 30m · 1h · 4h</small></article>
+          <article class="summary-card"><span class="summary-label">نتائج التحليل</span><strong id="stat-results">—</strong><small>نتائج آخر تشغيل آلي</small></article>
+          <article class="summary-card"><span class="summary-label">حالة التداول</span><strong class="safe-text">معطّل</strong><small>لا يتم إرسال أوامر شراء أو بيع</small></article>
+        </div>
+        <details class="summary-details">
+          <summary>تفاصيل تحديث البيانات <span id="updated-at">لم يتم التحديث بعد</span></summary>
+          <div class="details-content" id="data-summary">سيظهر ملخص آخر تحديث وحالة البيانات هنا.</div>
+        </details>
+      </section>
+
+      <section class="news-section" aria-label="آخر أخبار السوق">
+        <div class="section-heading news-section-heading"><div><span class="section-kicker">MARKET NEWS</span><h2>آخر أخبار السوق</h2><p>عناوين متعددة من المصادر الإخبارية — اختر الخبر لقراءة التفاصيل</p></div><span id="news-counter" class="news-total">جارٍ تحميل الأخبار</span></div>
+        <div id="news-headlines" class="news-list"><p class="news-empty">جارٍ تحميل الأخبار...</p></div>
+      </section>
+
+      <section class="market-workspace" id="market">
+        <div class="workspace-heading"><div><span class="section-kicker">MARKET OVERVIEW</span><h2>تحليل السوق</h2></div><div class="market-controls"><label for="symbol-select">زوج التداول</label><select id="symbol-select"><option value="BTC/USDT">BTC/USDT</option></select><label for="timeframe">الفاصل</label><select id="timeframe"><option value="15m">15 دقيقة</option><option value="30m">30 دقيقة</option><option value="1h">ساعة</option><option value="4h">4 ساعات</option></select></div></div>
+        <div class="market-grid">
+          <div class="primary-column">
+            <article class="content-card chart-card">
+              <div class="chart-topline"><div><span class="muted-label">السعر الحالي حسب آخر شمعة مغلقة</span><div class="price-display"><strong id="selected-price">—</strong><span id="selected-symbol">BTC/USDT</span></div></div><span id="selected-regime" class="state-pill">بانتظار البيانات</span></div>
+              <div class="chart-wrap"><canvas id="price-chart" role="img" aria-label="رسم الشموع اليابانية للشموع المغلقة"></canvas><div id="chart-empty" class="chart-empty" hidden><strong>لا توجد شموع متاحة</strong><span>سيظهر الرسم عند توفر بيانات الشموع المغلقة.</span></div></div>
+              <div class="chart-footer"><span>آخر إغلاق شمعة</span><strong id="candle-time">—</strong><span class="chart-legend"><i class="up"></i> صعود <i class="down"></i> هبوط</span></div>
+              <div class="indicator-grid">
+                <div><span>حالة الاتجاه</span><strong id="metric-trend">—</strong></div><div><span>قوة الاتجاه</span><strong id="metric-strength">—</strong></div><div><span>RSI 14</span><strong id="metric-rsi">—</strong></div><div><span>ATR %</span><strong id="metric-atr">—</strong></div>
+              </div>
+            </article>
+
+            <article class="content-card market-table-card">
+              <div class="section-heading"><div><span class="section-kicker">LIVE SNAPSHOT</span><h3>ملخص السوق الحالي</h3></div><span class="subtle-note">حسب الفاصل المختار</span></div>
+              <div class="table-scroll"><table><thead><tr><th>الزوج</th><th>حالة السوق</th><th>الاتجاه</th><th>التقلب</th><th>السعر</th><th>RSI</th></tr></thead><tbody id="market-rows"><tr><td colspan="6">جارٍ تحميل البيانات...</td></tr></tbody></table></div>
+            </article>
+          </div>
+
+          <aside class="secondary-column">
+            <article class="content-card watchlist-card"><div class="section-heading"><div><span class="section-kicker">WATCHLIST</span><h3>قائمة المتابعة</h3></div><span id="coin-count" class="count-label">—</span></div><div id="coin-list" class="coin-list"><p>جارٍ تحميل العملات...</p></div></article>
+            <article class="content-card orderbook-card"><div class="section-heading"><div><span class="section-kicker">MARKET DEPTH</span><h3>دفتر الأوامر</h3></div><span class="unavailable-label">غير متصل</span></div><div class="empty-state"><span class="empty-state-icon">⊘</span><strong>بيانات العمق غير متاحة</strong><p>مصدر البيانات الحالي لا يوفّر دفتر الأوامر. لن نعرض قيماً تقديرية.</p></div><div class="source-note"><span>مصدر البيانات</span><strong>Binance Spot Public</strong></div></article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="more-sections" aria-label="أقسام التحليل الإضافية">
+        <div class="section-heading more-heading"><div><span class="section-kicker">RESEARCH MODULES</span><h2>أقسام التحليل</h2></div><span class="subtle-note">افتح القسم لعرض التفاصيل</span></div>
+        <details class="module-card" id="forecast"><summary><span class="module-icon">⌁</span><span class="module-title"><strong>التنبؤات</strong><small>توقع احتمالي للأفق القادم · 20 شمعة</small></span><span class="module-status">بانتظار الربط</span></summary><div class="module-content"><p>نتائج التنبؤ الاحتمالي غير موجودة في ملف البيانات المنشور حالياً. لن نعرض توقعات أو نسباً غير محسوبة من المحرك.</p></div></details>
+        <details class="module-card" id="comparison"><summary><span class="module-icon">⇄</span><span class="module-title"><strong>مقارنة BTC</strong><small>القوة النسبية والارتباط مع بيتكوين</small></span><span class="module-status">بانتظار الربط</span></summary><div class="module-content"><p>سيظهر أداء كل عملة مقارنة ببيتكوين بعد نشر مخرجات محرك المقارنة.</p></div></details>
+        <details class="module-card" id="reports"><summary><span class="module-icon">▤</span><span class="module-title"><strong>التقارير وجودة المحركات</strong><small>حالة البيانات ونتائج الاختبار والتحقق</small></span><span class="module-status" id="data-health">بانتظار البيانات</span></summary><div class="module-content"><p id="reports-content">سيظهر هنا ملخص التقارير وحالة آخر تشغيل آلي.</p></div></details>
+        <details class="module-card" id="settings"><summary><span class="module-icon">⚙</span><span class="module-title"><strong>إعدادات النظام والسلامة</strong><small>مصدر البيانات وحالة التداول</small></span><span class="module-status safe-module">آمن</span></summary><div class="module-content"><p>المنصة مخصصة للبحث والتحليل فقط. التداول الحقيقي معطّل، والتداول الورقي معطّل. يتم استخدام بيانات السوق العامة دون مفاتيح API خاصة.</p></div></details>
+      </section>
+      <footer class="page-footer">RL-k6 Quant Research · منصة تحليل وبحث فقط · لا تنفّذ صفقات</footer>
+    </main>
+  </div>
+  <script src="./static/app.js"></script>
+</body>
+</html>
