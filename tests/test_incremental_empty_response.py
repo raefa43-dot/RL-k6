@@ -69,7 +69,7 @@ class EmptyResponseTests(unittest.TestCase):
     @patch("data.pipeline.fetch_historical_candles")
     @patch("data.pipeline.load_candles")
     def test_empty_historical_response_without_local_history_fails(
-        self, mock_historical, mock_load, mock_save
+        self, mock_load, mock_historical, mock_save
     ):
         mock_load.side_effect = FileNotFoundError()
         mock_historical.return_value = (
