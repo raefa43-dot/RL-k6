@@ -5,7 +5,7 @@ from config.markets import SYMBOLS
 
 
 def create_exchange():
-    """Create a public Binance client. No API keys or trading methods."""
+    """Create a public Binance Spot client. No API keys or trading methods."""
     if EXCHANGE_ID != "binance":
         raise ValueError(f"Unsupported exchange: {EXCHANGE_ID}")
 
@@ -14,6 +14,10 @@ def create_exchange():
         "timeout": 30000,
         "options": {
             "defaultType": MARKET_TYPE,
+            # RL-k6 is Spot-only: do not request restricted Futures endpoints.
+            "fetchMarkets": {
+                "types": ["spot"],
+            },
         },
     })
 
@@ -24,11 +28,11 @@ def create_exchange():
 
 
 def load_spot_markets(exchange):
-    """Load public market metadata."""
+    """Load public Spot market metadata only."""
     markets = exchange.load_markets()
 
     if not markets:
-        raise RuntimeError("Exchange returned an empty market list")
+        raise RuntimeError("Exchange returned an empty Spot market list")
 
     return markets
 
