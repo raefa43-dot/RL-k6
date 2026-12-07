@@ -115,19 +115,22 @@ class PipelineQualityTests(unittest.TestCase):
         mock_save.assert_not_called()
 
     @patch("data.pipeline.save_candles")
-    @patch("data.pipeline.fetch_candles")
+    @patch("data.pipeline.fetch_historical_candles")
     @patch("data.pipeline.load_candles")
-    def test_missing_local_history_starts_initial_download(
-        self, mock_load, mock_fetch, mock_save
+    def test_missing_local_history_starts_full_historical_download(
+        self, mock_load, mock_history, mock_save
     ):
         mock_load.side_effect = FileNotFoundError()
-
-        mock_fetch.return_value = (
-            candle_frame([1000, 2000, 3000]),
-            valid_report(3),
+        historical_report = valid_report(3000)
+        historical_report.update({
+            "download_complete": True,
+            "batches_used": 3,
+        })
+        mock_history.return_value = (
+            candle_frame(list(range(3000))),
+            historical_report,
         )
-
-        mock_save.return_value = {"rows": 3}
+        mock_save.return_value = {"rows": 3000}
 
         results = update_market_data(
             exchange=None,
@@ -136,7 +139,12 @@ class PipelineQualityTests(unittest.TestCase):
         )
 
         self.assertEqual(results[0]["status"], "SUCCESS")
-        self.assertIsNone(mock_fetch.call_args.kwargs["since"])
+        self.assertEqual(results[0]["downloaded"], 3000)
+        self.assertEqual(results[0]["stored"], 3000)
+        mock_history.assert_called_once_with(
+            None, "BTC/USDT", "15m",
+            target=3000, batch_size=1000,
+        )
         mock_save.assert_called_once()
 
 

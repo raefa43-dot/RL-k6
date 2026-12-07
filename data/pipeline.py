@@ -4,6 +4,7 @@ from config.markets import SYMBOLS
 from config.settings import TIMEFRAMES, HISTORY_CANDLES
 
 from data.downloader import fetch_candles
+from data.history_downloader import fetch_historical_candles
 from data.download_quality import validate_download_quality
 from data.storage import load_candles, save_candles
 
@@ -116,6 +117,12 @@ def update_market_data(
     timeframes=None,
     limit=100,
 ):
+    """Bootstrap missing histories, then perform bounded incremental updates.
+
+    Initial history always targets HISTORY_CANDLES of closed candles.
+    The limit argument controls only the size of incremental API batches.
+    """
+
     symbols = symbols or SYMBOLS
     timeframes = timeframes or TIMEFRAMES
 
@@ -170,27 +177,29 @@ def update_market_data(
                         continue
 
                 else:
-                    df, validation = fetch_candles(
+                    df, validation = fetch_historical_candles(
                         exchange,
                         symbol,
                         timeframe,
-                        limit=limit,
-                        since=None,
+                        target=HISTORY_CANDLES,
+                        batch_size=min(1000, HISTORY_CANDLES),
                     )
 
                     if df.empty:
                         raise RuntimeError(
-                            "Empty response: no local history exists"
+                            "Empty historical response: no closed candle "
+                            "history is available"
                         )
 
                     validate_download_quality(
                         validation,
+                        require_complete=True,
                         actual_rows=len(df),
                     )
 
                     new_candles = len(df)
-                    complete = len(df) < limit
-                    batches = 1
+                    complete = bool(validation.get("download_complete"))
+                    batches = int(validation.get("batches_used", 0))
 
                 storage = save_candles(df, symbol, timeframe)
 

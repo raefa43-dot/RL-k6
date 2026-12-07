@@ -32,6 +32,7 @@ def fetch_historical_candles(
     rows_by_timestamp = {}
     malformed_rows = []
     duplicate_count = 0
+    batches_used = 0
 
     while since <= last_closed_open:
         remaining = target - len(rows_by_timestamp)
@@ -49,6 +50,7 @@ def fetch_historical_candles(
         if not rows:
             break
 
+        batches_used += 1
         new_rows = 0
         progress_timestamps = []
 
@@ -97,5 +99,6 @@ def fetch_historical_candles(
 
     report["target_candles"] = target
     report["download_complete"] = len(df) == target
+    report["batches_used"] = batches_used
 
     return df, report
