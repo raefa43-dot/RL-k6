@@ -8,6 +8,7 @@ API = "https://api.github.com"
 OWNER, REPO, DEFAULT_ISSUE = "raefa43-dot", "RL-k6", 15
 MARKER = "<!-- RLK6_TASK -->"
 STATE_PATH = Path.home() / ".rlk6_bridge_state.json"
+TOKEN_PATH = Path.home() / ".config" / "rlk6" / "bridge_token"
 USER_AGENT = "RL-k6-Termux-Bridge/1.0"
 
 # Fixed allowlist: never execute text supplied in an issue comment.
@@ -93,7 +94,20 @@ def main():
     parser.add_argument("--repo", default=".")
     args = parser.parse_args()
     token = os.environ.get("RLK6_BRIDGE_TOKEN", "").strip()
-    if not token: raise SystemExit("Set RLK6_BRIDGE_TOKEN in your Termux session first.")
+    if not token:
+        try:
+            token = TOKEN_PATH.read_text(encoding="utf-8").strip()
+        except OSError:
+            token = ""
+    if not token:
+        raise SystemExit(f"No token found. Set RLK6_BRIDGE_TOKEN or save it at {TOKEN_PATH}.")
+    if TOKEN_PATH.exists():
+        try:
+            mode = TOKEN_PATH.stat().st_mode & 0o777
+            if mode & 0o077:
+                raise SystemExit(f"Unsafe token-file permissions {mode:o}; run chmod 600 {TOKEN_PATH}")
+        except OSError as exc:
+            raise SystemExit(f"Cannot verify token-file permissions: {exc}")
     root = Path(args.repo).resolve()
     branch = verify_worktree(root)
     print(f"Bridge ready | branch={branch} | issue=#{args.issue}", flush=True)
