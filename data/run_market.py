@@ -11,6 +11,7 @@ from data.pipeline import update_market_data
 from data.storage import load_candles
 from engines.features import build_features
 from engines.market_regime import classify_market
+from engines.market_signal import generate_market_signal
 
 
 def _json_value(value):
@@ -30,7 +31,8 @@ def _market_result(symbol, timeframe):
 
     features = build_features(candles, timeframe)
     classified = classify_market(features)
-    last = classified.iloc[-1]
+    signaled = generate_market_signal(classified)
+    last = signaled.iloc[-1]
 
     interval_close_ms = {
         "15m": 15 * 60 * 1000,
@@ -51,6 +53,11 @@ def _market_result(symbol, timeframe):
         "market_regime": str(last["market_regime"]),
         "trend_regime": str(last["trend_regime"]),
         "volatility_regime": str(last["volatility_regime"]),
+        "signal_status": str(last["signal_status"]),
+        "market_signal": str(last["market_signal"]),
+        "signal_score": _json_value(last["signal_score"]),
+        "signal_strength": str(last["signal_strength"]),
+        "signal_reasons": list(last["signal_reasons"]),
         "trend_strength": _json_value(last["trend_strength"]),
         "rsi_14": _json_value(last["rsi_14"]),
         "atr_pct": _json_value(last["atr_pct"]),
