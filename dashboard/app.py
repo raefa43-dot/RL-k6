@@ -19,6 +19,11 @@ def home():
     return render_template("index.html")
 
 
+@app.get("/research")
+def research():
+    return render_template("research.html")
+
+
 @app.get("/health")
 def health():
     return jsonify({
