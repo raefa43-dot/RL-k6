@@ -94,7 +94,7 @@ class CandleValidatorTests(unittest.TestCase):
         rows = [
             self.candle(interval),
             [interval * 2, True, 102, 98, 101, 10],
-            [interval * 3, interval * 3, 102, 98, 101, 10],
+            [interval * 3, True, 102, 98, 101, 10],
             [interval * 4, 100, 102, 98, 101, False],
         ]
 
