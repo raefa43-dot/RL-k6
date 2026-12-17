@@ -248,6 +248,35 @@ class TimeframeSyncTests(unittest.TestCase):
         )
         self.assertEqual(result["close"], 109)
 
+    def test_boolean_source_values_are_rejected(self):
+        for column in ("timestamp", "open", "high", "low", "close", "volume"):
+            with self.subTest(column=column):
+                invalid = self.df.copy()
+                invalid[column] = invalid[column].astype(object)
+                invalid.loc[3, column] = True
+                with self.assertRaisesRegex(ValueError, "Boolean values"):
+                    aggregate_asof(
+                        invalid, "15m", "4h",
+                        self.start + 9 * 900000,
+                    )
+
+    def test_duplicate_source_columns_are_rejected(self):
+        invalid = self.df.copy()
+        invalid["close_copy"] = invalid["close"]
+        invalid = invalid.rename(columns={"close_copy": "close"})
+        with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            aggregate_asof(
+                invalid, "15m", "4h",
+                self.start + 9 * 900000,
+            )
+
+    def test_non_dataframe_input_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "DataFrame"):
+            aggregate_asof(
+                [], "15m", "4h",
+                self.start + 9 * 900000,
+            )
+
     def test_rejects_negative_source_timestamps(self):
         invalid = self.df.copy()
         invalid.loc[0, "timestamp"] = -900000
