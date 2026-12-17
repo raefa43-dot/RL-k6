@@ -1,33 +1,56 @@
+import pickle
+import tempfile
 import unittest
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
-from engines.forecast_inference import predict_forecast
+from engines.forecast_inference import load_forecast_model, predict_forecast
+from engines.model_trainer import ProbabilisticClassifier
 
 
 class FakeModel:
     feature_columns_ = ["x", "y"]
     classes_ = ["DOWN", "UP"]
 
+    def __init__(self, probabilities=None):
+        self.probabilities = probabilities
+
     def predict_proba(self, features):
-        return np.tile([0.2, 0.8], (len(features), 1))
+        if self.probabilities is None:
+            return np.tile([0.2, 0.8], (len(features), 1))
+        return np.asarray(self.probabilities)
 
 
 class ForecastInferenceTests(unittest.TestCase):
     def setUp(self):
         self.features = pd.DataFrame({"x": [1.0, 2.0], "y": [3.0, 4.0]})
 
-    def test_returns_class_confidence_and_probabilities(self):
+    def test_returns_probabilities_confidence_and_quality_metrics(self):
         metadata = pd.DataFrame(
             {"timestamp": [100, 200], "symbol": ["BTC/USDT", "ETH/USDT"]},
             index=self.features.index,
         )
         result = predict_forecast(FakeModel(), self.features, metadata)
         self.assertEqual(result["forecast"].tolist(), ["UP", "UP"])
+        self.assertEqual(result["forecast_action"].tolist(), ["PREDICT", "PREDICT"])
         np.testing.assert_allclose(result["forecast_confidence"], [0.8, 0.8])
+        np.testing.assert_allclose(result["forecast_margin"], [0.6, 0.6])
         self.assertIn("probability_DOWN", result)
         self.assertIn("probability_UP", result)
         self.assertFalse(result["live_trading"].any())
+
+    def test_abstains_below_confidence_threshold(self):
+        result = predict_forecast(FakeModel([[0.49, 0.51], [0.2, 0.8]]),
+                                  self.features, min_confidence=0.6)
+        self.assertEqual(result["forecast_action"].tolist(), ["ABSTAIN", "PREDICT"])
+        self.assertEqual(result["forecast_status"].tolist(), ["LOW_CONFIDENCE", "OK"])
+
+    def test_rejects_invalid_threshold(self):
+        for value in (-0.1, 1.1, float("nan"), True):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                predict_forecast(FakeModel(), self.features, min_confidence=value)
 
     def test_rejects_feature_schema_mismatch(self):
         with self.assertRaisesRegex(ValueError, "feature columns/order"):
@@ -41,23 +64,49 @@ class ForecastInferenceTests(unittest.TestCase):
             predict_forecast(FakeModel(), duplicated)
 
     def test_rejects_invalid_probability_output(self):
-        class BadModel(FakeModel):
-            def predict_proba(self, features):
-                return np.tile([0.2, 0.2], (len(features), 1))
-        with self.assertRaisesRegex(ValueError, "sum to one"):
-            predict_forecast(BadModel(), self.features)
+        cases = ([[0.2, 0.2], [0.2, 0.8]], [[np.nan, 1.0], [0.2, 0.8]],
+                 [[-0.1, 1.1], [0.2, 0.8]], [[0.2, 0.8]])
+        for probabilities in cases:
+            with self.subTest(probabilities=probabilities), self.assertRaises(ValueError):
+                predict_forecast(FakeModel(probabilities), self.features)
 
-    def test_rejects_non_finite_probability_output(self):
-        class BadModel(FakeModel):
-            def predict_proba(self, features):
-                return np.tile([np.nan, 1.0], (len(features), 1))
-        with self.assertRaisesRegex(ValueError, "finite"):
-            predict_forecast(BadModel(), self.features)
-
-    def test_rejects_misaligned_metadata(self):
-        metadata = pd.DataFrame({"timestamp": [1]}, index=[9])
+    def test_rejects_misaligned_or_reserved_metadata(self):
         with self.assertRaisesRegex(ValueError, "aligned"):
-            predict_forecast(FakeModel(), self.features, metadata)
+            predict_forecast(FakeModel(), self.features,
+                             pd.DataFrame({"timestamp": [1]}, index=[9]))
+        reserved = pd.DataFrame({"forecast": ["OLD", "OLD"]})
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            predict_forecast(FakeModel(), self.features, reserved)
+
+    def test_rejects_invalid_model_schema(self):
+        class MissingSchema:
+            classes_ = np.array(["DOWN", "UP"])
+            def predict_proba(self, features):
+                return np.tile([0.5, 0.5], (len(features), 1))
+        with self.assertRaisesRegex(ValueError, "schema"):
+            predict_forecast(MissingSchema(), self.features)
+
+    def test_load_missing_artifact(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(FileNotFoundError):
+                load_forecast_model(Path(directory) / "missing.pkl")
+
+    def test_load_rejects_wrong_artifact_type(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "wrong.pkl"
+            path.write_bytes(pickle.dumps({"not": "a model"}))
+            with self.assertRaisesRegex(ValueError, "ProbabilisticClassifier"):
+                load_forecast_model(path)
+
+    def test_loads_trained_project_model(self):
+        model = ProbabilisticClassifier(epochs=20).fit(
+            self.features, pd.Series(["DOWN", "UP"]))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "model.pkl"
+            path.write_bytes(pickle.dumps(model))
+            loaded = load_forecast_model(path)
+            self.assertIsInstance(loaded, ProbabilisticClassifier)
+            self.assertEqual(loaded.feature_columns_, ["x", "y"])
 
 
 if __name__ == "__main__":
