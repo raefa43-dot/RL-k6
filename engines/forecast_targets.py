@@ -49,6 +49,15 @@ def build_forecast_targets(
 
     result = features.copy()
 
+    if result["timestamp"].map(
+        lambda value: isinstance(value, (bool, np.bool_))
+    ).any():
+        raise ValueError("timestamps must be non-negative integers")
+    if result["close"].map(
+        lambda value: isinstance(value, (bool, np.bool_))
+    ).any():
+        raise ValueError("close prices must be finite and positive")
+
     timestamps = pd.to_numeric(result["timestamp"], errors="coerce")
     closes = pd.to_numeric(result["close"], errors="coerce")
 
