@@ -49,6 +49,21 @@ def load_forecast_model(path=DEFAULT_MODEL_PATH):
     return model
 
 
+def _probability_column_names(classes):
+    """Return deterministic, collision-free probability column names."""
+    names, used = [], set()
+    for index, label in enumerate(classes):
+        safe_label = re.sub(r"[^A-Za-z0-9_]+", "_", label).strip("_") or f"class_{index}"
+        base = f"probability_{safe_label}"
+        candidate, suffix = base, 2
+        while candidate in used:
+            candidate = f"{base}_{suffix}"
+            suffix += 1
+        used.add(candidate)
+        names.append(candidate)
+    return names
+
+
 def predict_forecast(model, features, metadata=None, min_confidence=DEFAULT_MIN_CONFIDENCE):
     """Predict probabilities and abstain when the winning class is not confident.
 
@@ -74,6 +89,7 @@ def predict_forecast(model, features, metadata=None, min_confidence=DEFAULT_MIN_
             raise ValueError("metadata columns must be unique")
         reserved = {"forecast", "forecast_confidence", "forecast_margin",
                     "forecast_entropy", "forecast_action", "forecast_status", "live_trading"}
+        reserved.update(_probability_column_names(classes))
         if reserved.intersection(metadata.columns):
             raise ValueError("metadata contains reserved inference output columns")
 
@@ -103,8 +119,7 @@ def predict_forecast(model, features, metadata=None, min_confidence=DEFAULT_MIN_
     result["forecast_entropy"] = entropy
     result["forecast_action"] = action
     result["forecast_status"] = np.where(action == "PREDICT", "OK", "LOW_CONFIDENCE")
-    for index, label in enumerate(classes):
-        safe_label = re.sub(r"[^A-Za-z0-9_]+", "_", label).strip("_") or f"class_{index}"
-        result[f"probability_{safe_label}"] = probabilities[:, index]
+    for index, column in enumerate(_probability_column_names(classes)):
+        result[column] = probabilities[:, index]
     result["live_trading"] = False
     return result
