@@ -1,3 +1,5 @@
+import numbers
+
 import numpy as np
 import pandas as pd
 
@@ -24,6 +26,9 @@ def build_features(df, timeframe):
     if not isinstance(df, pd.DataFrame) or df.empty:
         raise ValueError("A non-empty DataFrame is required")
 
+    if df.columns.duplicated().any():
+        raise ValueError("Input columns must be unique")
+
     missing = set(REQUIRED_COLUMNS) - set(df.columns)
     if missing:
         raise ValueError(f"Missing columns: {sorted(missing)}")
@@ -46,10 +51,29 @@ def build_features(df, timeframe):
     if not np.isfinite(values).all():
         raise ValueError("Input contains invalid numeric values")
 
-    timestamps = data["timestamp"].to_numpy(dtype=float)
+    timestamp_values = data["timestamp"].tolist()
+    max_int64 = np.iinfo(np.int64).max
+    invalid_timestamp = False
+    for value in timestamp_values:
+        if isinstance(value, numbers.Integral):
+            if value < 0 or value > max_int64:
+                invalid_timestamp = True
+                break
+        elif isinstance(value, numbers.Real):
+            if (
+                not np.isfinite(value)
+                or value < 0
+                or not float(value).is_integer()
+                or value >= 2**63
+            ):
+                invalid_timestamp = True
+                break
+        else:
+            invalid_timestamp = True
+            break
 
-    if (timestamps < 0).any() or (timestamps % 1 != 0).any():
-        raise ValueError("Timestamps must be non-negative integers")
+    if invalid_timestamp:
+        raise ValueError("Timestamps must be non-negative integers within int64 range")
 
     data["timestamp"] = data["timestamp"].astype("int64")
 
@@ -218,5 +242,9 @@ def build_features(df, timeframe):
 
     result["upper_wick_pct"] = upper_wick / close
     result["lower_wick_pct"] = lower_wick / close
+
+    feature_values = result.drop(columns=["timestamp"]).to_numpy(dtype=float)
+    if np.isinf(feature_values).any():
+        raise ValueError("Feature calculations produced non-finite values")
 
     return result
