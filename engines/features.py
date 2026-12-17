@@ -20,11 +20,14 @@ def build_features(df, timeframe):
     Warm-up values remain NaN.
     """
 
-    if timeframe not in TIMEFRAME_MS:
+    if not isinstance(timeframe, str) or timeframe not in TIMEFRAME_MS:
         raise ValueError(f"Unsupported timeframe: {timeframe}")
 
     if not isinstance(df, pd.DataFrame) or df.empty:
         raise ValueError("A non-empty DataFrame is required")
+
+    if not df.index.is_unique:
+        raise ValueError("Input index must be unique")
 
     if df.columns.duplicated().any():
         raise ValueError("Input columns must be unique")
@@ -219,14 +222,15 @@ def build_features(df, timeframe):
     result["support_20"] = low.rolling(20, min_periods=20).min()
     result["resistance_20"] = high.rolling(20, min_periods=20).max()
 
-    # Volume activity
+    # Volume activity. A zero-volume window has a zero activity ratio.
     result["volume_sma_20"] = volume.rolling(
         20, min_periods=20
     ).mean()
 
+    volume_average = result["volume_sma_20"]
     result["volume_ratio_20"] = (
-        volume / result["volume_sma_20"]
-    )
+        volume / volume_average
+    ).where(volume_average != 0, 0.0)
 
     # Candle structure
     result["candle_range_pct"] = (high - low) / close
