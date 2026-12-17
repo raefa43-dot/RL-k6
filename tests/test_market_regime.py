@@ -92,6 +92,14 @@ class MarketRegimeTests(unittest.TestCase):
             modified.loc[:199, columns].reset_index(drop=True),
         )
 
+    def test_duplicate_feature_columns_are_rejected(self):
+        df = self.make_features()
+        df["atr_pct_duplicate"] = df["atr_pct"]
+        df = df.rename(columns={"atr_pct_duplicate": "atr_pct"})
+
+        with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            classify_market(df)
+
     def test_missing_feature_is_rejected(self):
         df = self.make_features().drop(columns=["atr_pct"])
 
