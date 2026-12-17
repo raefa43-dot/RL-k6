@@ -13,8 +13,7 @@ from data.candle_time import filter_closed_candles
 from data.exchange import create_exchange, load_spot_markets, check_symbols
 from data.pipeline import update_market_data
 from data.storage import load_candles
-from engines.features import build_features
-from engines.market_regime import classify_market
+from engines.market_signal import analyze_market
 
 
 def _json_value(value):
@@ -32,9 +31,11 @@ def _market_result(symbol, timeframe):
     if candles.empty:
         raise ValueError("No closed candles available")
 
-    features = build_features(candles, timeframe)
-    classified = classify_market(features)
+    analysis = analyze_market(candles, timeframe)
+    classified = analysis["enriched"]
     last = classified.iloc[-1]
+    simulation = analysis["backtest"]
+    performance = analysis["performance"]
 
     interval_close_ms = {
         "15m": 15 * 60 * 1000,
@@ -58,6 +59,23 @@ def _market_result(symbol, timeframe):
         "trend_strength": _json_value(last["trend_strength"]),
         "rsi_14": _json_value(last["rsi_14"]),
         "atr_pct": _json_value(last["atr_pct"]),
+        "market_signal": str(last["market_signal"]),
+        "signal_score": _json_value(last["signal_score"]),
+        "signal_strength": str(last["signal_strength"]),
+        "signal_status": str(last["signal_status"]),
+        "signal_reasons": list(last["signal_reasons"]),
+        "backtest_status": analysis["backtest_status"],
+        "backtest": {
+            "final_capital": _json_value(simulation["final_capital"]),
+            "total_return_pct": _json_value(simulation["total_return_pct"]),
+            "trades_count": int(simulation["trades_count"]),
+            "win_rate_pct": _json_value(simulation["win_rate_pct"]),
+            "max_drawdown_pct": _json_value(simulation["max_drawdown_pct"]),
+        },
+        "performance": {
+            key: _json_value(value) if not isinstance(value, (int, float)) or math.isfinite(value) else None
+            for key, value in performance.items()
+        },
         "ema_10": _json_value(last["ema_10"]),
         "ema_20": _json_value(last["ema_20"]),
         "ema_50": _json_value(last["ema_50"]),
