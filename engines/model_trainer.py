@@ -281,6 +281,7 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
         "best_validation_loss": model.best_validation_loss_,
         "validation_metrics": validation_metrics,
         "test_metrics": test_metrics,
+        "metrics": test_metrics,  # backward-compatible alias for existing reports/tests
         "preprocessing_fit_partition": "train",
         "live_trading": False,
     }
