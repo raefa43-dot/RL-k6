@@ -140,7 +140,8 @@ def attach_forecast_predictions(features, model, min_confidence=0.55):
         result[column] = predictions[column]
     return result
 
-def analyze_market(candles, timeframe, now_ms=None, include_backtest=True,\n                   forecast_model=None, forecast_min_confidence=0.55):
+def analyze_market(candles, timeframe, now_ms=None, include_backtest=True,
+                   forecast_model=None, forecast_min_confidence=0.55):
     """Run closed-candle analysis through signal generation and simulation.
 
     Data flow: OHLCV -> features -> regime -> directional signal -> backtest
