@@ -110,5 +110,44 @@ class ComputeResearchTests(unittest.TestCase):
             self.assertEqual(len(rows),1)
             self.assertEqual(rank_experiments(rows,"accuracy")[0]["value"],.5)
 
+
+class ExtendedSubsystemTests(unittest.TestCase):
+    def test_portfolio_manager_caps_positions_and_returns_snapshot(self):
+        from engines.risk_portfolio.portfolio_manager import PortfolioManager
+        portfolio=PortfolioManager(1000,max_positions=1,max_symbol_fraction=.2)
+        portfolio.set_position("BTC/USDT",.01)
+        self.assertEqual(portfolio.snapshot({"BTC/USDT":50000})["exposure"]["gross_exposure"],500)
+        with self.assertRaises(ValueError): portfolio.set_position("ETH/USDT",1)
+        self.assertFalse(portfolio.target_quantity("ETH/USDT",100,95,.01)["live_orders"])
+
+    def test_news_parser_and_filter(self):
+        from engines.news_sentiment.news_engine import parse_rss
+        from engines.news_sentiment.news_filter import filter_news
+        rss='<rss><channel><item><title>Exchange hack exploit</title><link>https://example.com/story</link></item></channel></rss>'
+        parsed=parse_rss(rss,"test")
+        self.assertEqual(len(parsed),1)
+        self.assertEqual(filter_news(parsed)[0]["research_filter"],"hold_for_review")
+
+    def test_optimization_engine_runs_chronological_windows(self):
+        from engines.optimization.optimization_engine import evaluate_walk_forward
+        result=evaluate_walk_forward(list(range(100)),lambda train,val,test:{"score":len(test)},50,20,10,10)
+        self.assertEqual(len(result["windows"]),3)
+        self.assertEqual(result["evaluation"],"chronological_walk_forward")
+
+    def test_monitoring_facades(self):
+        from engines.monitoring.data_monitor import check_market_data
+        from engines.monitoring.model_monitor import monitor_forecast_quality
+        from engines.monitoring.performance_monitor import summarize_equity
+        frame=pd.DataFrame({"timestamp":[1,2],"open":[10,11],"high":[12,13],"low":[9,10],"close":[11,12],"volume":[1,2]})
+        self.assertEqual(check_market_data(frame)["status"],"ok")
+        self.assertEqual(monitor_forecast_quality({"accuracy":.7,"log_loss":.8},{"accuracy":.7,"log_loss":.8})["status"],"stable")
+        self.assertEqual(summarize_equity([100,110,105])["observations"],3)
+
+    def test_gpu_manager_cpu_fallback(self):
+        from engines.gpu_compute.gpu_manager import GPUManager
+        manager=GPUManager()
+        self.assertEqual(manager.map_batches([1,2,3],2,lambda batch:sum(batch)),[3,3])
+
+
 if __name__ == "__main__":
     unittest.main()
