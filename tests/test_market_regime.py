@@ -113,5 +113,19 @@ class MarketRegimeTests(unittest.TestCase):
             classify_market(df)
 
 
+    def test_rejects_fractional_or_negative_timestamps(self):
+        for timestamp in (-1, 1.5):
+            with self.subTest(timestamp=timestamp):
+                df = self.make_features()
+                df.loc[1, "timestamp"] = timestamp
+                with self.assertRaisesRegex(ValueError, "non-negative integers"):
+                    classify_market(df)
+
+    def test_rejects_non_numeric_feature_text(self):
+        df = self.make_features()
+        df.loc[80, "atr_pct"] = "not-a-number"
+        with self.assertRaisesRegex(ValueError, "must be numeric"):
+            classify_market(df)
+
 if __name__ == "__main__":
     unittest.main()
