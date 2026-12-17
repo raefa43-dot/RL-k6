@@ -3,7 +3,7 @@
   "schema_version": 1,
   "status": "ok",
   "source": "binance_spot_public_market_data",
-  "generated_at": "2026-12-17T01:23:03.045625+00:00",
+  "generated_at": "2026-12-17T01:24:18.437080+00:00",
   "live_orders": false,
   "paper_trading": false,
   "total_symbols": 10,
@@ -31,8 +31,8 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -42,8 +42,8 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -53,8 +53,8 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -64,8 +64,8 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -75,8 +75,8 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -86,8 +86,8 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -97,8 +97,8 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -108,8 +108,8 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -119,8 +119,8 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -130,8 +130,8 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -141,8 +141,8 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -152,8 +152,8 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -163,8 +163,8 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -174,8 +174,8 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -185,8 +185,8 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -196,8 +196,8 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -207,8 +207,8 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -218,8 +218,8 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -229,8 +229,8 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -240,8 +240,8 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -251,8 +251,8 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -262,8 +262,8 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -273,8 +273,8 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -284,8 +284,8 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -295,8 +295,8 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -306,8 +306,8 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -317,8 +317,8 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -328,8 +328,8 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -339,8 +339,8 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -350,8 +350,8 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -361,8 +361,8 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -372,8 +372,8 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -383,8 +383,8 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -394,8 +394,8 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -405,8 +405,8 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -416,8 +416,8 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -427,8 +427,8 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "15m",
-      "status": "SUCCESS",
-      "downloaded": 15,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3961,
       "catch_up_complete": true,
       "batches": 1,
@@ -438,8 +438,8 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 7,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3480,
       "catch_up_complete": true,
       "batches": 1,
@@ -449,8 +449,8 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 4,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3240,
       "catch_up_complete": true,
       "batches": 1,
@@ -460,8 +460,8 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "4h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3060,
       "catch_up_complete": true,
       "batches": 1,
@@ -2059,7 +2059,7 @@
           "bb_lower": 43651.025164885774
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -3652,7 +3652,7 @@
           "bb_lower": 42413.09761658624
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -5245,7 +5245,7 @@
           "bb_lower": 42748.041937971095
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -6838,7 +6838,7 @@
           "bb_lower": 42591.86214293064
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -8431,7 +8431,7 @@
           "bb_lower": 621.6795064116785
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -10024,7 +10024,7 @@
           "bb_lower": 591.7158361307984
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -11617,7 +11617,7 @@
           "bb_lower": 593.2473361929198
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -13210,7 +13210,7 @@
           "bb_lower": 569.8237137302483
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -14803,7 +14803,7 @@
           "bb_lower": 109.78516646205615
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -16396,7 +16396,7 @@
           "bb_lower": 108.71053406227314
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -17989,7 +17989,7 @@
           "bb_lower": 109.10880790805264
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -19582,7 +19582,7 @@
           "bb_lower": 109.21736017792428
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -21175,7 +21175,7 @@
           "bb_lower": 425.41859699822083
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -22768,7 +22768,7 @@
           "bb_lower": 414.94199720103154
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -24361,7 +24361,7 @@
           "bb_lower": 417.9342711887338
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -25954,7 +25954,7 @@
           "bb_lower": 417.23023896070197
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -27547,7 +27547,7 @@
           "bb_lower": 53.79991786945228
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -29140,7 +29140,7 @@
           "bb_lower": 53.18038031265733
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -30733,7 +30733,7 @@
           "bb_lower": 53.081200094293344
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -32326,7 +32326,7 @@
           "bb_lower": 53.3816805351181
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -33919,7 +33919,7 @@
           "bb_lower": 4.394691619315271
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -35512,7 +35512,7 @@
           "bb_lower": 4.442018596827138
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -37105,7 +37105,7 @@
           "bb_lower": 4.35899670557628
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -38698,7 +38698,7 @@
           "bb_lower": 4.300194456200634
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -40291,7 +40291,7 @@
           "bb_lower": 6.830726052311379
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -41884,7 +41884,7 @@
           "bb_lower": 6.693272489814949
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -43477,7 +43477,7 @@
           "bb_lower": 6.742252560258237
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -45070,7 +45070,7 @@
           "bb_lower": 6.717012182199656
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -46663,7 +46663,7 @@
           "bb_lower": 2.2074965755441744
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -48256,7 +48256,7 @@
           "bb_lower": 2.1129718315158144
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -49849,7 +49849,7 @@
           "bb_lower": 2.1282059378430174
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -51442,7 +51442,7 @@
           "bb_lower": 2.1222179318961873
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -53035,7 +53035,7 @@
           "bb_lower": 39.742643973821544
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -54628,7 +54628,7 @@
           "bb_lower": 39.78057496461898
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -56221,7 +56221,7 @@
           "bb_lower": 39.52462412636046
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -57814,7 +57814,7 @@
           "bb_lower": 38.33886324364045
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -59407,7 +59407,7 @@
           "bb_lower": 0.9647293564528173
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -61000,7 +61000,7 @@
           "bb_lower": 0.9421471997519588
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -62593,7 +62593,7 @@
           "bb_lower": 0.9509920816155706
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -64186,7 +64186,7 @@
           "bb_lower": 0.9247774596508349
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     }
@@ -64199,18 +64199,6 @@
         "title": "انتقال البيتكوين لما بعد الكم قد يكلف مليارات حتى مع اتفاق العقد - Bitcoin News",
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQOFVVcjhSbmdoUy1jNXBvX1h5Nmk1M1NlNkZjR2wyU3VteFRMcHJKZDQ5RTBlR25WQWktRWU4RVVmQkQ3dHh1LWVsZmo4a0ROeEQ2QTlYMUtydzYyeUZxYUpQMEZUMEJNX1FVczd6VUNfYUx5NkRjNDRvYnV4VVF6dXpLR1hxbTBUeERXNDBYRGtuWEROeHd0bVUweERxWXBPRm9wLTFibmpZeVBscy12b1J2XzVJMnhkc1g2LXB3TQ?oc=5",
         "published_at": "2026-12-17T00:10:42+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
-        "title": "البيتكوين ينخفض إلى نحو 42 ألف دولار مع تصفية رهانات بـ485 مليون دولار - Bitcoin News",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVGlkSmwzY01OS2NMX3p6bEdBRnJ5RWNKbGFjdWhzOWpKbzNjeVdTa0RHcmh3RXV3THlMN21tVmEza3dtdmNYODE0aGhxdmtPTGtBZDREeVJCLTlIdndENnd1cWF1MVRfMmIzUnV3NGFDVXAyek91WkNVV3RpdlhrNE9oMXY4VWdmNlhiTFk5QUFkM3JXcXdLNGkxQk5RZ0R1U3hxWjVqbmZzYU1KVTc5ZFpuRnQwTm5DSG5iOHAxSDhMZw?oc=5",
-        "published_at": "2026-12-16T22:10:56+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
-        "title": "بيتكوين تخسر نحو نصف قيمتها في 2026 - الوكيل الإخباري",
-        "url": "https://news.google.com/rss/articles/CBMi-wJBVV95cUxOT0tkX2VYZWhveVQycG5QNGNodXV6S2NnSUxUa0RBNDQtYXBENnNST3JaWGl6X05vU1BXMC03Z203d3phNTN6VEt0dmJvRDVoblVNUVlyZG5NUzlCWm02WV92OW9XT2hRTWNPNFM3TnlEeXRfVjhGYmczQllodkZieGhzaWVBS2NHZ2tfWERpalRURTZlWXpCcXQ5a2pvQm5iWXVhMXZZLUZvLTg4R0ZUdXB2NW9DbkVsQXNmOGkzTGFNN281UXA5RnBZQUNpbG1HcEUwRXZxTjdPTzAxVmxUTGl5SkJXdVlwdW10a195a2t4ZHJIelphY2N0aWU2QkY2X1dwamNSY2dhdVhpd05OM2ZNMnhPUU0tZkRuWDZJb3F3UkNZWnpRUE52TzNEQTRXLWlEX3lmVnNfX0VUSW9iQ1QtaktVR0dQdXFOaFdOZkxkNmhFd1pxdEI5aENsZXo4dHl4Ri0wS015VUVyUTNKR1Jxc0lMZ29BeThj0gGAA0FVX3lxTE5zTWlZcmh1TXZQWENmMFRvZDBaekNVbnRzUE0xVlpicUJuREFRV0M5M05yZWhKRHowaGYwTzZQcE1MRDMzUk4zOE5ZWnNkWUFidG05b0htLVVFSHdjR3BybkFiWVVVQWFFTVVlS1FZT0tQTUlDSHVLWnR6cE1ZaVlBcGx1TmFNcHhhVTExc21QbmNWdDFHUXlqTFh5c0hlTEUyU19ZWU84UjhZRnRBVjJLajVwckMwU0xmQVNwWUlHaTlGY2NDWnp4WGNpZEJFUEdrNlJ0OTZqVUtJZGZTV3Y4cVc4Y05Lb0FqRVZ1NWJrd2VwR0NQdHFyVGtCVFB4MWszd2tIbS1MRV8ySDVKVXRsbTk1TXI5d0gxZnlDREJCUEJEbDJUZGx6RWQ4WXg0ZE5scktTM0N5dDNNV3hEV0hKQ3RkS05kaUZFY2tvalBUMmNudDZiQzFoY3pzdjVGN2Q2ZVllMGpUQjdYWWVsbkJoOVdfLXB0SFY0dGpDX3FKNQ?oc=5",
-        "published_at": "2026-12-16T22:00:14+00:00"
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
@@ -64244,33 +64232,45 @@
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
-        "title": "يتراجع سعر Ethereum وسط تركّز الاهتمام على السياسة الأمريكية وتساؤلات بشأن شهية المخاطرة العالمية - Traders Union",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQZnV1WlJPYWFZdkx2QTRLdXBnRHEwQ1pMRmlIaWlRdElFNXEzRTJHNEJlTjNTYnM1NzZHOXdKX3hjNTQ3aVJVanY4ZHRWQnhCRWFwa3lFRHpIclJsaTNWa0ppY3V3SzBQaDlhSm1vLVVlMUtSZkQtV21UazlmNEZ0Y1dpMDVsanpid1hSaWxaREExdkVBaWtiVTdOaHVUUzQ?oc=5",
-        "published_at": "2026-12-16T19:21:04+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
-        "title": "بعد عام من التراجع.. ماذا ينتظر بيتكوين في 2027؟ - Lebanonfiles",
-        "url": "https://news.google.com/rss/articles/CBMi8wNBVV95cUxQM0hETmZ6NlEyZ19JS01vMVRiTnBwaWdCa1ItQnVsUUR1RkxWaF85cEo3aGJ6OExDb1dwQWdQa25Qd2NReThPcW0yMldBLUpMcnltSXM5QWZoaW5HYnBmTnNOSmh6RWwzSEw3blpsbXlYM0t2ZkdFQmZ4QzNNNk5PUTlJYXNNR2dfT1NqelNaMGRBQ1lrVExEbUFtTjZmT0xyb2xHeXNUODVIVHZCUkRWWGFmWWNuTEd6UVFjbGxPSGpMN095RENLazV1UWRvUmpXMlVuVXFFQXBHM0Y4bU9CWkFheDB5dlNLUXUzcFRwWXBRVEt0MEtTLXkwNFdmME5FUEZaVDRial9VaFg1cUFCNW1wdEVpZUlLc0ctcFJIdkN4LURydWI5MmJoMXFjMEtVWWlMTDlIQlRHcHdzdXFxcUZURlZSdWtMaVEyMXFBYzRXX0RlYmk1Q0FOMHJERDhOVGpsVFY5Z2NYRWRiRnV1UDdkTExRYVNlakJXM09OQWJaeVlEMUdUeXN6dFdlOXVyeDhGLXJHZ0toZl9tT2Q5YldCaTlFNGhTUE1INHc4enBsUDU3a3hyUUVXdHFsQ1RDOFdSQXVpY3I2LXJZWlVoT0hDSG94b3Q2bllIZ2ZTc24tSjIxeVJwc0pOUFRFeG1IU0g4?oc=5",
-        "published_at": "2026-12-16T19:19:00+00:00"
-      },
-      {
-        "source": "أخبار العملات الرقمية بالعربية",
         "title": "البيتكوين سيفقد نصف قيمته بحلول عام 2026: وهم الملاذ الآمن للثروة يتبدد. - Vietnam.vn",
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNR3Q4V3F0NWtKblZEZENqY0xpeF9QNV93T25fTWRiWi1mQmp5ZU5pc1pVVWwwekQ0TFFUMW5XTzhZZGEtdko5WUpNN096cDctdkRNS1V4RE5QM3o1YmJoRjVzMmlTemxsN01tVl9OcVNhVGIzUnllVzFNN1JzZS15ZXhPV0tsRjZpbkFlQk1FdEVIWTQ?oc=5",
         "published_at": "2026-12-16T18:41:27+00:00"
       },
       {
         "source": "أخبار العملات الرقمية بالعربية",
+        "title": "البيتكوين ينخفض إلى نحو 42 ألف دولار مع تصفية رهانات بـ485 مليون دولار - Cryptonews.net",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4yZldPY0Y1VHR5RXU4V2g3WWd0VnJGYzRlZmd2Ri1jcVpTcTM3Ymw1UzJlSk40VUlNWmV4bVVPYzRVeldRTHRhUnpwd1I1YWhRRzZQdEJEVkpKaUNB?oc=5",
+        "published_at": "2026-12-16T18:25:50+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
         "title": "بيتكوين تقترب من أدنى مستوياتها في عامين مع تجدد مخاوف الذكاء الاصطناعي - Forbes Middle East",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOTG4zTHJxVGt0aDRGWEMwemFVTWpHT2dEOFRKNXpNbzl6cW05MjVOZFoyUGFlMkpPVlE5Q1A5bzBibHhKU2wzX3JpNDUzd1RaZXIzanlYTk5PWmswVUZmTkZYWWlCYXpWdEU1aEtHOF9OMk0zb2Ezb2g5bUJ0VHlxNG4tZnR2VmdmYnZVeW0tanZJSlpoM0lzdlNVQU43N1Uxa3hsVFJLNA?oc=5",
         "published_at": "2026-12-16T18:24:32+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "قراصنة كوريا الشمالية يسرقون 7.4 مليار دولار من العملات المشفرة في 2026 - entARABI",
+        "url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxNYU1uOHAtOXQxeDlESzd1LXZKaHVaMm5zNzZJMjZIQWRiTllZVTZsbTVTRnFJcjZlRXRjQzRhREY0YlN5SngwaVc4cTMyMlJ2UkFDbjRUcFNNUGhTVUwtMkJ3aHQ2bGYwYVlTcVNqdnp2WHhnS21HYndzSXNEd3Z0ZVF4SEszNGVFYXhYcU9DQVM1SFBhUlpGU1dHd3RfVVJCZ2ROWE84WHIwN1ZwOVNFLXVJRXE3UHV1U0ZrVFAyUklWZlZ0TEhacXFzcnJqaUI3TjFXVFl0NjFiOGhORzFFS2pQeUdoel9FN0VCUVB2eDlRc1V6SGxpcDhMdVRsSzJmV0NteFFTRy1YYlJTdXNnRExMTUlwamNnVldJSVFkYVdFVXpxZjk3QUpGWXdOdXlibUtuNWhqM2FBRkN3dS12RENsZGJRVDlU?oc=5",
+        "published_at": "2026-12-16T17:20:22+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "موجات إليوت Elliott Wave - السيناريو الموجي المتوقع للبيتكوين BTCUSD - المتداول العربي",
+        "url": "https://news.google.com/rss/articles/CBMi2wNBVV95cUxOMlZfZy12N1pYeVctM2JpQ0plcm1pMi1BdHAxRk9VVHpKZzk0aXVySFozajNpZEw1WjdXX2tpb2tFLVJLc1NaZkxub2JZQ0w4eU5COGVONjRicnpyYzRqbVpoZnluWExNb1J1RHBpQllFVE53Mi1zaXFUc3VTdWpua3MtTUdydzhwbHNVdTZCRjh0WVV5YTV6T0NUMVVKOHQ2VGhUbjRUMnVLdUgtSlZjc3VqS2JmeVYzUWZTU3Y3bHJtZXVqNWlQdGg4eUJheWZsb2E5ZkttVXFLUWh3dk9PcWkzXzNLT3VqZkZZV0hKbnNEekpDQ1B3WnYzSXVHWFo1dlFDMDBRZmdsY3R3WTdXSi1nYTgzZHFjRXJVWF9pbzhEeFk2Vl9Uc3ZoQ1paZVNaUDdSY2tnbjVXaUxWQ1dYdFhVMGcyaU1ZOVRhaVpqSV9lXzkxOXJlRkZzNEo3S2ozQzJlUmJSaVpvU0Y1YVduZmc5M0dyTUJsSXl6d2R1RGlSbHdkaU1zOW05TGVLdWMxZU8weWl3ZVFIVDQyb3BoYzdYcGliTXZSeGVuWm1vVUxUcHNfVGR0bW5Fa1dCNGVLa3BsQnludHk5bFR3VmlrWjlRV2o1Ym5FekZN?oc=5",
+        "published_at": "2026-12-16T16:41:01+00:00"
+      },
+      {
+        "source": "أخبار العملات الرقمية بالعربية",
+        "title": "تقرير: فك تشفير مفتاح بيتكوين واحد قد يكلف 520 تريليون دولار حتى مع إضعاف الأمان - Cryptonews.net",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE50VVB3V2UxbEVkSF9uSVY2RG1qbUpqNTlJUXhLR1R4SnpvRklPbURha25haW1mUWZyajhSdUxqOTc2elRITDN1LTQ5M1lmMFZpVGI5N3VrT1I2M3Vi?oc=5",
+        "published_at": "2026-12-16T16:40:26+00:00"
       }
     ],
     "sources": [
       "أخبار العملات الرقمية بالعربية"
     ],
     "failed_sources": [],
-    "fetched_at": "2026-12-17T01:23:03.045499+00:00"
+    "fetched_at": "2026-12-17T01:24:18.436991+00:00"
   }
 }
