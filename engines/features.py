@@ -30,6 +30,15 @@ def build_features(df, timeframe):
 
     data = df[REQUIRED_COLUMNS].copy()
 
+    has_boolean_values = any(
+        data[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any()
+        for column in REQUIRED_COLUMNS
+    )
+    if has_boolean_values:
+        raise ValueError("Boolean values are not valid OHLCV inputs")
+
     for column in REQUIRED_COLUMNS:
         data[column] = pd.to_numeric(data[column], errors="coerce")
 
