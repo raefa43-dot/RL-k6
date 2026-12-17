@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from engines.market_signal import analyze_market
+from data.run_market import _market_result
 
 
 def sample_candles(count=180):
@@ -36,6 +37,23 @@ class MarketIntegrationTests(unittest.TestCase):
         self.assertIn("profit_factor", result["performance"])
         self.assertIsNotNone(result["backtest"])
 
+    @patch("data.run_market.analyze_market")
+    @patch("data.run_market.load_candles")
+    def test_market_runner_rejects_bad_ohlcv_before_analysis(
+        self, mock_load, mock_analyze
+    ):
+        candles = sample_candles()
+        candles.loc[candles.index[-1], "volume"] = -1.0
+        mock_load.return_value = candles
+
+        result = _market_result("BTC/USDT", "15m")
+
+        self.assertEqual(result["status"], "invalid_data")
+        self.assertEqual(result["data_quality"]["status"], "degraded")
+        self.assertEqual(
+            result["data_quality"]["quality"]["negative_volume_rows"], 1
+        )
+        mock_analyze.assert_not_called()
     def test_market_analysis_rejects_empty_closed_candles(self):
         with self.assertRaisesRegex(ValueError, "No closed candles"):
             analyze_market(pd.DataFrame(columns=[
