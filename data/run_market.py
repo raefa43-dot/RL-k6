@@ -201,6 +201,37 @@ def main():
         timeframes=TIMEFRAMES,
     )
 
+    # Candle closes are intentionally historical (last fully closed candle).
+    # Fetch the latest traded Spot price separately for dashboard price displays.
+    live_prices = {}
+    live_price_error = None
+    try:
+        tickers = exchange.fetch_tickers(available_symbols)
+        for symbol in available_symbols:
+            ticker = tickers.get(symbol) or {}
+            last_price = ticker.get("last")
+            try:
+                last_price = float(last_price)
+                if not math.isfinite(last_price) or last_price <= 0:
+                    last_price = None
+            except (TypeError, ValueError, OverflowError):
+                last_price = None
+
+            timestamp = ticker.get("timestamp")
+            try:
+                timestamp = int(timestamp) if timestamp is not None else None
+            except (TypeError, ValueError, OverflowError):
+                timestamp = None
+
+            live_prices[symbol] = {
+                "last_price": last_price,
+                "price_timestamp": timestamp,
+                "price_source": "binance_spot_last_trade",
+                "price_status": "ok" if last_price is not None else "unavailable",
+            }
+    except Exception as exc:
+        live_price_error = f"{type(exc).__name__}: {exc}"
+
     updates_by_key = {
         (item["symbol"], item["timeframe"]): item
         for item in update_results
@@ -224,6 +255,14 @@ def main():
                 result = _market_result(symbol, timeframe)
                 update_state = update_status.get("status") if update_status else "UNKNOWN"
                 result["data_update_status"] = update_state
+                result.update(live_prices.get(symbol, {
+                    "last_price": None,
+                    "price_timestamp": None,
+                    "price_source": "binance_spot_last_trade",
+                    "price_status": "unavailable",
+                }))
+                if live_price_error:
+                    result["price_error"] = live_price_error
                 result["catch_up_complete"] = (
                     update_status.get("catch_up_complete")
                     if update_status else None
@@ -252,6 +291,12 @@ def main():
         "schema_version": 1,
         "status": "ok" if success_count == expected_count else "partial",
         "source": "binance_spot_public_market_data",
+        "price_source": "binance_spot_last_trade",
+        "live_price_status": (
+            "ok" if live_prices and all(
+                item.get("last_price") is not None for item in live_prices.values()
+            ) else "partial" if live_prices else "unavailable"
+        ),
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "live_orders": False,
         "paper_trading": False,
