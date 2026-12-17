@@ -47,6 +47,25 @@ class ForecastInferenceTests(unittest.TestCase):
         self.assertEqual(result["forecast_action"].tolist(), ["ABSTAIN", "PREDICT"])
         self.assertEqual(result["forecast_status"].tolist(), ["LOW_CONFIDENCE", "OK"])
 
+    def test_probability_columns_remain_unique_for_normalized_class_names(self):
+        class CollisionModel(FakeModel):
+            classes_ = ["UP-TREND", "UP TREND"]
+            def predict_proba(self, features):
+                return np.tile([0.3, 0.7], (len(features), 1))
+
+        result = predict_forecast(CollisionModel(), self.features)
+        self.assertIn("probability_UP_TREND", result)
+        self.assertIn("probability_UP_TREND_2", result)
+        np.testing.assert_allclose(result["probability_UP_TREND"], [0.3, 0.3])
+        np.testing.assert_allclose(result["probability_UP_TREND_2"], [0.7, 0.7])
+
+    def test_rejects_metadata_that_overwrites_generated_probability_columns(self):
+        metadata = pd.DataFrame(
+            {"probability_UP": [0.1, 0.1]}, index=self.features.index
+        )
+        with self.assertRaisesRegex(ValueError, "reserved"):
+            predict_forecast(FakeModel(), self.features, metadata)
+
     def test_rejects_invalid_threshold(self):
         for value in (-0.1, 1.1, float("nan"), True):
             with self.subTest(value=value), self.assertRaises(ValueError):
