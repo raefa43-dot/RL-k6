@@ -129,6 +129,10 @@ class FeatureEngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_features(self.df, "5m")
 
+    def test_unhashable_timeframe_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported timeframe"):
+            build_features(self.df, ["15m"])
+
     def test_boolean_values_are_rejected_in_all_ohlcv_columns(self):
         for column in ("timestamp", "open", "high", "low", "close", "volume"):
             with self.subTest(column=column):
@@ -144,10 +148,15 @@ class FeatureEngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_features(invalid, "15m")
 
-
     def test_duplicate_input_columns_are_rejected(self):
         invalid = pd.concat([self.df, self.df[["close"]]], axis=1)
         with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            build_features(invalid, "15m")
+
+    def test_duplicate_dataframe_index_is_rejected(self):
+        invalid = self.df.copy()
+        invalid.index = [0] * len(invalid)
+        with self.assertRaisesRegex(ValueError, "index must be unique"):
             build_features(invalid, "15m")
 
     def test_rejects_timestamp_above_int64_range(self):
@@ -176,6 +185,13 @@ class FeatureEngineTests(unittest.TestCase):
         with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
             with self.assertRaisesRegex(ValueError, "non-finite values"):
                 build_features(invalid, "15m")
+
+    def test_zero_volume_window_has_zero_activity_ratio(self):
+        invalid = self.df.copy()
+        invalid["volume"] = 0
+        result = build_features(invalid, "15m")
+        self.assertTrue(result["volume_ratio_20"].iloc[:19].isna().all())
+        self.assertTrue((result["volume_ratio_20"].iloc[19:] == 0).all())
 
 
 if __name__ == "__main__":
