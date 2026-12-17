@@ -104,3 +104,54 @@ def generate_market_signal(features):
     result["signal_strength"] = strength
     result["signal_reasons"] = reasons
     return result
+
+
+def analyze_market(candles, timeframe, now_ms=None, include_backtest=True):
+    """Run closed-candle analysis through signal generation and simulation.
+
+    Data flow: OHLCV -> features -> regime -> directional signal -> backtest
+    -> performance report. Research only; no order is ever submitted.
+    """
+    from data.candle_time import filter_closed_candles
+    from engines.features import build_features
+    from engines.market_regime import classify_market
+
+    closed = filter_closed_candles(candles, timeframe, now_ms=now_ms)
+    if closed.empty:
+        raise ValueError("No closed candles available for market analysis")
+
+    features = build_features(closed, timeframe)
+    regimes = classify_market(features)
+    signals = generate_market_signal(regimes)
+    enriched = regimes.merge(
+        signals[["timestamp", "market_signal", "signal_score",
+                 "signal_strength", "signal_status", "signal_reasons"]],
+        on="timestamp",
+        how="inner",
+        validate="one_to_one",
+    )
+    if len(enriched) != len(closed):
+        raise ValueError("Signal alignment failed against closed OHLCV candles")
+
+    result = {
+        "candles": closed,
+        "features": features,
+        "regimes": regimes,
+        "signals": signals,
+        "enriched": enriched,
+        "backtest": None,
+        "performance": None,
+        "backtest_status": "not_requested",
+    }
+    if include_backtest:
+        from engines.backtester import backtest
+        from engines.performance_report import calculate_performance_report
+
+        simulation = backtest(
+            enriched, timeframe, now_ms=now_ms, signal_column="market_signal"
+        )
+        report = calculate_performance_report(simulation["trades"])
+        result["backtest"] = simulation
+        result["performance"] = report
+        result["backtest_status"] = "ok"
+    return result
