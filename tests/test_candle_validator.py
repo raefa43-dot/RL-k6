@@ -89,6 +89,21 @@ class CandleValidatorTests(unittest.TestCase):
         self.assertEqual(len(df), 1)
 
 
+    def test_boolean_ohlcv_values_are_counted_as_invalid_numeric_rows(self):
+        interval = TIMEFRAME_MS["15m"]
+        rows = [
+            self.candle(interval),
+            [interval * 2, True, 102, 98, 101, 10],
+            [interval * 3, interval * 3, 102, 98, 101, 10],
+            [interval * 4, 100, 102, 98, 101, False],
+        ]
+
+        df, report = validate_ohlcv(rows, "15m")
+
+        self.assertEqual(len(df), 1)
+        self.assertEqual(report["invalid_numeric_rows"], 3)
+        self.assertEqual(report["valid_rows"], 1)
+
     def test_malformed_row_structures_are_reported_and_isolated(self):
         interval = TIMEFRAME_MS["15m"]
 
