@@ -101,5 +101,18 @@ class ForecastTargetsTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "non-negative integers"):
                     build_forecast_targets(data, horizon=1)
 
+    def test_rejects_boolean_timestamps_and_close_prices(self):
+        data = self.make_data([100, 101, 102])
+        data["timestamp"] = data["timestamp"].astype(object)
+        data.loc[1, "timestamp"] = True
+        with self.assertRaisesRegex(ValueError, "timestamps must be non-negative integers"):
+            build_forecast_targets(data, horizon=1)
+
+        data = self.make_data([100, 101, 102])
+        data["close"] = data["close"].astype(object)
+        data.loc[1, "close"] = True
+        with self.assertRaisesRegex(ValueError, "close prices must be finite and positive"):
+            build_forecast_targets(data, horizon=1)
+
 if __name__ == "__main__":
     unittest.main()
