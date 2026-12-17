@@ -240,6 +240,7 @@ class AuditRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "finite and positive"):
             evaluate_exit_rules(frame, take_profit_pct=float("inf"))
         invalid = frame.copy()
+        invalid["holding_bars"] = invalid["holding_bars"].astype(float)
         invalid.loc[0, "holding_bars"] = float("inf")
         with self.assertRaisesRegex(ValueError, "holding_bars"):
             evaluate_exit_rules(invalid, max_holding_bars=3)
