@@ -244,6 +244,13 @@ class AuditRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "holding_bars"):
             evaluate_exit_rules(invalid, max_holding_bars=3)
 
+    def test_data_quality_rejects_boolean_ohlcv_values(self):
+        frame = pd.DataFrame({
+            "timestamp": [True], "open": [10], "high": [12],
+            "low": [9], "close": [11], "volume": [1],
+        })
+        self.assertFalse(inspect_ohlcv(frame)["acceptable"])
+
     def test_zero_baseline_retraining_result_is_json_safe(self):
         decision = should_retrain(
             {"accuracy": .8, "log_loss": .1},
