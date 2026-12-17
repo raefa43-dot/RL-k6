@@ -79,6 +79,27 @@ class ForecastDatasetTests(unittest.TestCase):
 
         self.assertEqual(int(result.isna().sum().sum()), 0)
 
+    def test_non_finite_numeric_features_are_excluded(self):
+        timestamps = [100, 200, 300]
+
+        def features_with_infinity(df, timeframe):
+            result = df.copy()
+            result.loc[result["timestamp"] == 200, "return_1"] = float("inf")
+            return result
+
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles(timestamps)),
+            patch.object(fd, "build_features", side_effect=features_with_infinity),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
+        ):
+            result = fd.build_forecast_dataset(
+                timeframe="15m", symbols=["BTC/USDT"]
+            )
+
+        self.assertEqual(set(result["timestamp"]), {100, 300})
+        self.assertTrue(result.replace([float("inf"), float("-inf")], pd.NA).notna().all().all())
+
     def test_duplicate_symbols_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "Duplicate symbols"):
             fd.build_forecast_dataset(
