@@ -132,5 +132,16 @@ class ForecastTargetsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "close prices must be finite and positive"):
             build_forecast_targets(data, horizon=1)
 
+
+    def test_rejects_empty_features(self):
+        data = pd.DataFrame(columns=["timestamp", "close"])
+        with self.assertRaisesRegex(ValueError, "at least one row"):
+            build_forecast_targets(data, horizon=1)
+
+    def test_rejects_non_finite_forward_return_overflow(self):
+        data = self.make_data([1e-308, 1e308])
+        with self.assertRaisesRegex(ValueError, "forward returns must be finite"):
+            build_forecast_targets(data, horizon=1)
+
 if __name__ == "__main__":
     unittest.main()
