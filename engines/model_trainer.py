@@ -197,6 +197,12 @@ def _metrics(model, features, targets):
     probabilities = model.predict_proba(features)
     return calculate_forecast_metrics(model.classes_, actual, probabilities)
 
+
+def _class_counts(targets):
+    labels = _validate_labels(targets, minimum_rows=1)
+    counts = labels.value_counts().to_dict()
+    return {name: int(counts.get(name, 0)) for name in sorted(labels.unique())}
+
 def _atomic_write(path, payload, binary=False):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -230,14 +236,21 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
             continue
         if not isinstance(part, dict) or "features" not in part or "targets" not in part:
             raise ValueError(f"{name} partition must contain features and targets")
+        if not isinstance(part["features"], pd.DataFrame) or part["features"].empty:
+            raise ValueError(f"{name} features must be a non-empty DataFrame")
+        if not isinstance(part["targets"], pd.DataFrame) or part["targets"].empty:
+            raise ValueError(f"{name} targets must be a non-empty DataFrame")
         if target_column not in part["targets"]:
             raise ValueError(f"target column not found in {name}: {target_column}")
+        if len(part["features"]) != len(part["targets"]):
+            raise ValueError(f"{name} features and targets must be aligned")
 
     model = ProbabilisticClassifier(learning_rate, epochs, l2, patience, min_delta)
     validation_data = None if validation_part is None else (
         validation_part["features"], validation_part["targets"][target_column])
     model.fit(train_part["features"], train_part["targets"][target_column],
               validation_data=validation_data)
+    training_metrics = _metrics(model, train_part["features"], train_part["targets"][target_column])
     test_metrics = _metrics(model, test_part["features"], test_part["targets"][target_column])
     validation_metrics = None
     if validation_part is not None:
@@ -246,8 +259,22 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
     model_file, report_file = Path(model_path), Path(report_path)
     _atomic_write(model_file, pickle.dumps(model, protocol=pickle.HIGHEST_PROTOCOL), binary=True)
     report = {
+        "report_schema_version": 2,
         "engine": "model_trainer",
         "model_format": "project_pickle_v1",
+        "metric_definitions": {
+            "training_metrics": "in_sample_diagnostic",
+            "validation_metrics": "chronological_validation_after_early_stopping",
+            "test_metrics": "final_chronological_out_of_sample",
+            "brier_score": "multiclass_sum_squared_error_per_row",
+            "expected_calibration_error": "top_label_equal_width_bins",
+        },
+        "class_counts": {
+            "train": _class_counts(train_part["targets"][target_column]),
+            "validation": {} if validation_part is None else _class_counts(validation_part["targets"][target_column]),
+            "test": _class_counts(test_part["targets"][target_column]),
+        },
+        "training_metrics": training_metrics,
         "target_column": target_column,
         "evaluation": "chronological_out_of_sample_test",
         "training_rows": int(len(train_part["features"])),
@@ -265,7 +292,7 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
         "preprocessing_fit_partition": "train",
         "live_trading": False,
     }
-    _atomic_write(report_file, json.dumps(report, ensure_ascii=False, indent=2))
+    _atomic_write(report_file, json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False))
     return {"model_path": str(model_file), "report_path": str(report_file), **report}
 
 
