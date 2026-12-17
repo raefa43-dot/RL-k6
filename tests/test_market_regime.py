@@ -129,5 +129,21 @@ class MarketRegimeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must be numeric"):
             classify_market(df)
 
+
+    def test_rejects_boolean_timestamps_and_regime_features(self):
+        for column in (
+            "timestamp",
+            "ema_spread_10_20",
+            "close_to_ema_50",
+            "atr_pct",
+        ):
+            with self.subTest(column=column):
+                df = self.make_features()
+                df[column] = df[column].astype(object)
+                df.loc[10, column] = True
+                with self.assertRaisesRegex(ValueError, "Boolean values"):
+                    classify_market(df)
+
+
 if __name__ == "__main__":
     unittest.main()
