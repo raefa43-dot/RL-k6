@@ -6,7 +6,7 @@ NEGATIONS={"not","no","without","failed","deny","denies","لم","ليس","غير
 INTENSIFIERS={"sharply":1.5,"strongly":1.4,"severe":1.6,"major":1.25,"بشدة":1.5,"قوي":1.3,"حاد":1.4}
 def score_headline(title):
  if not isinstance(title,str) or not title.strip():raise ValueError("title must be non-empty")
- text=" "+" ".join(re.sub(r"[^\\w\\s'-]"," ",title.casefold()).split())+" "
+ text=" "+" ".join(re.sub(r"[^\w\s'-]"," ",title.casefold()).split())+" "
  pos=[];neg=[]
  for phrase,weight in POSITIVE.items():
   idx=text.find(phrase)
