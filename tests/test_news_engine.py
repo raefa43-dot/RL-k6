@@ -68,3 +68,17 @@ class NewsEngineLiveResearchTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
+
+class NewsPipelineTests(unittest.TestCase):
+    def test_pipeline_composes_fetch_normalize_and_filter(self):
+        from engines.news_sentiment.pipeline import collect_market_news
+        sample={"items":[{"title":"Bitcoin bullish growth","url":"https://source.test/a",
+                          "source":"fixture","category":"crypto_market","source_reliability":.9,
+                          "published_at":"2026-12-18T11:00:00+00:00"}],"errors":[]}
+        with patch("engines.news_sentiment.pipeline.ingest_sources",return_value=sample):
+            result=collect_market_news({"fixture":{"feeds":[]}},now=datetime(2026,12,18,12,tzinfo=timezone.utc))
+        self.assertEqual(result["status"],"ok")
+        self.assertEqual(result["total_items"],1)
+        self.assertEqual(result["category_counts"]["crypto_market"],1)
+        self.assertFalse(result["automated_trade_action"])
+
