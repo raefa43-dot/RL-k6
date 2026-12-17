@@ -43,13 +43,12 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
     if missing:
         raise ValueError(f"Missing columns: {sorted(missing)}")
 
-    for column in REQUIRED_COLUMNS:
-        if df[column].map(
-            lambda value: isinstance(value, (bool, np.bool_))
-        ).any():
-            raise ValueError(
-                f"Boolean values are not valid source candle inputs: {column}"
-            )
+    if df["timestamp"].map(
+        lambda value: isinstance(value, (bool, np.bool_))
+    ).any():
+        raise ValueError(
+            "Boolean values are not valid source candle inputs: timestamp"
+        )
 
     data = df[REQUIRED_COLUMNS].copy()
 
@@ -98,6 +97,12 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
 
     # Validate OHLCV only for candles available at decision time.
     for column in ("open", "high", "low", "close", "volume"):
+        if closed[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(
+                f"Boolean values are not valid source candle inputs: {column}"
+            )
         closed[column] = pd.to_numeric(
             closed[column], errors="coerce"
         )
