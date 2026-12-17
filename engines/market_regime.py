@@ -30,6 +30,9 @@ def classify_market(features, window=200, min_periods=60):
     if not isinstance(features, pd.DataFrame) or features.empty:
         raise ValueError("A non-empty feature DataFrame is required")
 
+    if features.columns.has_duplicates:
+        raise ValueError("Feature columns must be unique")
+
     if (
         not isinstance(window, int)
         or isinstance(window, bool)
