@@ -136,5 +136,29 @@ class ForecastDatasetTests(unittest.TestCase):
         self.assertEqual(received_timestamps, timestamps[:-1])
 
 
+    def test_single_symbol_string_is_treated_as_one_symbol(self):
+        result = self.run_with_symbols({"BTC/USDT": [100, 200]})
+        self.assertEqual(set(result["symbol"]), {"BTC/USDT"})
+
+    def test_unsupported_timeframe_is_rejected_before_loading(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported timeframe"):
+            fd.build_forecast_dataset(timeframe="5m", symbols=["BTC/USDT"])
+
+    def test_invalid_target_class_is_rejected(self):
+        def invalid_targets(features, **kwargs):
+            result = features.copy()
+            result["forward_return"] = 0.01
+            result["target"] = "BUY"
+            return result
+
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles([100, 200])),
+            patch.object(fd, "build_features", side_effect=lambda df, tf: df),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=invalid_targets),
+        ):
+            with self.assertRaisesRegex(ValueError, "unsupported forecast targets"):
+                fd.build_forecast_dataset(timeframe="15m", symbols=["BTC/USDT"])
+
 if __name__ == "__main__":
     unittest.main()
