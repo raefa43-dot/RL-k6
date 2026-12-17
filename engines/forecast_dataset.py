@@ -111,14 +111,14 @@ def build_forecast_dataset(
             "target",
         ]
 
+        if not isinstance(labeled, pd.DataFrame):
+            raise TypeError(f"{symbol}: forecast pipeline must return a DataFrame")
+
         missing = set(required) - set(labeled.columns)
         if missing:
             raise ValueError(
                 f"{symbol}: missing dataset columns: {sorted(missing)}"
             )
-
-        if not isinstance(labeled, pd.DataFrame):
-            raise TypeError(f"{symbol}: forecast pipeline must return a DataFrame")
         if labeled.columns.duplicated().any():
             raise ValueError(f"{symbol}: duplicate dataset columns")
 
