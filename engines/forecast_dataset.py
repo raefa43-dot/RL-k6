@@ -2,6 +2,7 @@ import numpy as np
 import pandas as pd
 
 from config.markets import SYMBOLS
+from data.candle_validator import TIMEFRAME_MS
 from config.settings import FORECAST_HORIZON
 from config.risk_config import FEE_RATE, SLIPPAGE_RATE
 from data.storage import load_candles
@@ -67,10 +68,21 @@ def build_forecast_dataset(
     if not isinstance(timeframe, str) or not timeframe:
         raise ValueError("A valid timeframe is required")
 
-    selected_symbols = list(SYMBOLS if symbols is None else symbols)
+    if not isinstance(timeframe, str) or timeframe not in TIMEFRAME_MS:
+        raise ValueError(f"Unsupported timeframe: {timeframe}")
+
+    if symbols is None:
+        selected_symbols = list(SYMBOLS)
+    elif isinstance(symbols, str):
+        selected_symbols = [symbols]
+    else:
+        selected_symbols = list(symbols)
 
     if not selected_symbols:
         raise ValueError("At least one symbol is required")
+
+    if any(not isinstance(symbol, str) or not symbol.strip() for symbol in selected_symbols):
+        raise ValueError("Symbols must be non-empty strings")
 
     if len(selected_symbols) != len(set(selected_symbols)):
         raise ValueError("Duplicate symbols are not allowed")
@@ -143,6 +155,12 @@ def build_forecast_dataset(
                 "target",
             ]
         )
+
+        invalid_targets = set(frame["target"].unique()) - {"UP", "DOWN", "NEUTRAL"}
+        if invalid_targets:
+            raise ValueError(
+                f"{symbol}: unsupported forecast targets: {sorted(invalid_targets)}"
+            )
 
         frame = frame[
             ~frame["trend_regime"].isin(["INSUFFICIENT_DATA"])
