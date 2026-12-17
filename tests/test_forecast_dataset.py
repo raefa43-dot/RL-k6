@@ -215,6 +215,7 @@ class ForecastDatasetTests(unittest.TestCase):
     def test_timestamp_int64_overflow_is_rejected(self):
         with (
             patch.object(fd, "load_candles", return_value=self.make_candles([100, 2**63])),
+            patch.object(fd, "filter_closed_candles", side_effect=lambda df, tf: df),
             patch.object(fd, "build_features", side_effect=lambda df, tf: df),
             patch.object(fd, "classify_market", side_effect=self.fake_classify),
             patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
