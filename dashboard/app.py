@@ -6,7 +6,6 @@ from flask import Flask, render_template, jsonify, request
 from config.markets import SYMBOLS
 from config.settings import TIMEFRAMES
 from data.storage import load_candles
-from data.candle_time import filter_closed_candles
 from engines.market_signal import analyze_market
 
 
@@ -56,7 +55,6 @@ def market_api():
     for symbol in SYMBOLS:
         try:
             candles = load_candles(symbol, timeframe)
-            candles = filter_closed_candles(candles, timeframe)
             analysis = analyze_market(candles, timeframe)
             regimes = analysis["enriched"]
             if regimes.empty:
