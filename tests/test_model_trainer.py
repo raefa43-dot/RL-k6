@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from engines.data_splitter import split_forecast_dataset
 from engines.model_trainer import ProbabilisticClassifier, load_model, train_model
+from engines.forecast_inference import load_forecast_model, predict_forecast
 
 class ModelTrainerTests(unittest.TestCase):
     def dataset(self, count=160):
@@ -103,6 +104,32 @@ class ModelTrainerTests(unittest.TestCase):
             report = json.loads((Path(temp) / "report.json").read_text(encoding="utf-8"))
             self.assertEqual(report["metrics"], report["test_metrics"])
             self.assertEqual(report["preprocessing_fit_partition"], "train")
+
+
+    def test_end_to_end_train_save_load_and_forecast_inference(self):
+        split = split_forecast_dataset(self.dataset(240), horizon=3)
+        with tempfile.TemporaryDirectory() as temp:
+            model_path = Path(temp) / "forecast.pkl"
+            report_path = Path(temp) / "report.json"
+            train_model(
+                split,
+                model_path=model_path,
+                report_path=report_path,
+                epochs=300,
+                patience=12,
+            )
+            loaded = load_forecast_model(model_path)
+            forecast = predict_forecast(
+                loaded,
+                split["test"]["features"],
+                min_confidence=0.0,
+            )
+            self.assertEqual(len(forecast), len(split["test"]["features"]))
+            self.assertTrue(forecast["forecast"].isin(loaded.classes_).all())
+            self.assertTrue(np.isfinite(forecast["forecast_confidence"]).all())
+            self.assertTrue(forecast["forecast_confidence"].between(0.0, 1.0).all())
+            self.assertTrue(forecast["forecast_action"].eq("PREDICT").all())
+            self.assertFalse(forecast["live_trading"].any())
 
     def test_rejects_validation_class_not_seen_during_training(self):
         model = ProbabilisticClassifier(epochs=3)
