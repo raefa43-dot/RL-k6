@@ -69,16 +69,15 @@ def validate_ohlcv(rows, timeframe):
             f"(invalid_structure_rows={invalid_structure_rows})"
         )
 
+    boolean_rows = [
+        any(isinstance(value, (bool, np.bool_)) for value in row)
+        for row in structurally_valid_rows
+    ]
+
     df = pd.DataFrame(
         structurally_valid_rows,
         columns=OHLCV_COLUMNS,
     )
-
-    boolean_rows = df.apply(
-        lambda column: column.map(
-            lambda value: isinstance(value, (bool, np.bool_))
-        )
-    ).any(axis=1)
     df.loc[boolean_rows, OHLCV_COLUMNS] = np.nan
 
     for column in OHLCV_COLUMNS:
