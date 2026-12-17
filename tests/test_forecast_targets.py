@@ -96,6 +96,7 @@ class ForecastTargetsTests(unittest.TestCase):
         for timestamp in (-1, 1.5):
             with self.subTest(timestamp=timestamp):
                 data = self.make_data([100, 101, 102])
+                data["timestamp"] = data["timestamp"].astype(float)
                 data.loc[1, "timestamp"] = timestamp
                 with self.assertRaisesRegex(ValueError, "non-negative integers"):
                     build_forecast_targets(data, horizon=1)
