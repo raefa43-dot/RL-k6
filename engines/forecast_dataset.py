@@ -1,3 +1,5 @@
+import numbers
+
 import numpy as np
 import pandas as pd
 
@@ -68,7 +70,7 @@ def build_forecast_dataset(
     if not isinstance(timeframe, str) or not timeframe:
         raise ValueError("A valid timeframe is required")
 
-    if not isinstance(timeframe, str) or timeframe not in TIMEFRAME_MS:
+    if timeframe not in TIMEFRAME_MS:
         raise ValueError(f"Unsupported timeframe: {timeframe}")
 
     if symbols is None:
@@ -147,16 +149,31 @@ def build_forecast_dataset(
             raise ValueError(f"{symbol}: invalid timestamps")
 
         timestamps = pd.to_numeric(raw_timestamps, errors="coerce")
-        timestamp_values = timestamps.to_numpy(dtype=float)
-        int64_limit = float(2**63)
+        max_int64 = np.iinfo(np.int64).max
+        invalid_timestamp = timestamps.isna().any()
 
-        if (
-            timestamps.isna().any()
-            or not np.isfinite(timestamp_values).all()
-            or (timestamp_values < 0).any()
-            or (timestamp_values % 1 != 0).any()
-            or (timestamp_values >= int64_limit).any()
-        ):
+        # Validate integer timestamps without converting them to float first:
+        # float64 cannot distinguish int64 max from 2**63.
+        if not invalid_timestamp:
+            for value in timestamps.tolist():
+                if isinstance(value, numbers.Integral):
+                    if value < 0 or value > max_int64:
+                        invalid_timestamp = True
+                        break
+                elif isinstance(value, numbers.Real):
+                    if (
+                        not np.isfinite(value)
+                        or value < 0
+                        or not float(value).is_integer()
+                        or value >= 2**63
+                    ):
+                        invalid_timestamp = True
+                        break
+                else:
+                    invalid_timestamp = True
+                    break
+
+        if invalid_timestamp:
             raise ValueError(f"{symbol}: invalid timestamps")
 
         if timestamps.duplicated().any():
