@@ -137,7 +137,17 @@ class ForecastDatasetTests(unittest.TestCase):
 
 
     def test_single_symbol_string_is_treated_as_one_symbol(self):
-        result = self.run_with_symbols({"BTC/USDT": [100, 200]})
+        timestamps = [100, 200]
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles(timestamps)),
+            patch.object(fd, "build_features", side_effect=lambda df, tf: df),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
+        ):
+            result = fd.build_forecast_dataset(
+                timeframe="15m",
+                symbols="BTC/USDT",
+            )
         self.assertEqual(set(result["symbol"]), {"BTC/USDT"})
 
     def test_unsupported_timeframe_is_rejected_before_loading(self):
