@@ -33,6 +33,12 @@ class ModelTrainerTests(unittest.TestCase):
             self.assertEqual(report["preprocessing_fit_partition"], "train")
             self.assertEqual(report["training_rows"], len(split["train"]["features"]))
             self.assertEqual(report["metrics"]["rows"], len(split["test"]["features"]))
+            self.assertEqual(report["report_schema_version"], 2)
+            self.assertEqual(report["training_metrics"]["rows"], len(split["train"]["features"]))
+            self.assertEqual(report["validation_metrics"], None)
+            self.assertEqual(report["test_metrics"], report["metrics"])
+            self.assertEqual(report["metric_definitions"]["training_metrics"], "in_sample_diagnostic")
+            self.assertEqual(report["class_counts"]["train"], {"DOWN": 44, "UP": 72})
             self.assertIn("accuracy", report["metrics"])
             self.assertIn("log_loss", report["metrics"])
             self.assertIn("brier_score", report["metrics"])
@@ -103,6 +109,11 @@ class ModelTrainerTests(unittest.TestCase):
             self.assertEqual(result["test_metrics"]["rows"], len(split["test"]["features"]))
             report = json.loads((Path(temp) / "report.json").read_text(encoding="utf-8"))
             self.assertEqual(report["metrics"], report["test_metrics"])
+            self.assertEqual(report["training_metrics"]["rows"], len(split["train"]["features"]))
+            self.assertEqual(report["class_counts"]["validation"], {
+                name: int((split["validation"]["targets"]["target"] == name).sum())
+                for name in sorted(split["validation"]["targets"]["target"].unique())
+            })
             self.assertEqual(report["preprocessing_fit_partition"], "train")
 
 
@@ -130,6 +141,18 @@ class ModelTrainerTests(unittest.TestCase):
             self.assertTrue(forecast["forecast_confidence"].between(0.0, 1.0).all())
             self.assertTrue(forecast["forecast_action"].eq("PREDICT").all())
             self.assertFalse(forecast["live_trading"].any())
+
+    def test_rejects_misaligned_partition_features_and_targets(self):
+        split = split_forecast_dataset(self.dataset(), horizon=3)
+        split["test"]["targets"] = split["test"]["targets"].iloc[:-1].copy()
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "test features and targets must be aligned"):
+                train_model(
+                    split,
+                    model_path=Path(temp) / "model.pkl",
+                    report_path=Path(temp) / "report.json",
+                    epochs=3,
+                )
 
     def test_rejects_validation_class_not_seen_during_training(self):
         model = ProbabilisticClassifier(epochs=3)
