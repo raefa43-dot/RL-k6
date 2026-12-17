@@ -145,5 +145,38 @@ class FeatureEngineTests(unittest.TestCase):
             build_features(invalid, "15m")
 
 
+    def test_duplicate_input_columns_are_rejected(self):
+        invalid = pd.concat([self.df, self.df[["close"]]], axis=1)
+        with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            build_features(invalid, "15m")
+
+    def test_rejects_timestamp_above_int64_range(self):
+        invalid = self.df.astype({"timestamp": "object"})
+        invalid.loc[0, "timestamp"] = "9223372036854775808"
+        with self.assertRaisesRegex(ValueError, "int64 range"):
+            build_features(invalid, "15m")
+
+    def test_accepts_aligned_max_int64_timestamp(self):
+        invalid = self.df.copy()
+        invalid["timestamp"] = [
+            9223372036854000000 - (99 - i) * self.interval
+            for i in range(100)
+        ]
+        result = build_features(invalid, "15m")
+        self.assertEqual(result["timestamp"].iloc[-1], 9223372036854000000)
+
+    def test_rejects_overflow_in_calculated_features(self):
+        invalid = self.df.copy()
+        invalid.loc[10, ["open", "high", "low", "close"]] = [
+            1e-308, 1.2e-308, 0.8e-308, 1e-308
+        ]
+        invalid.loc[11, ["open", "high", "low", "close"]] = [
+            9e307, 1.2e308, 8e307, 1e308
+        ]
+        with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+            with self.assertRaisesRegex(ValueError, "non-finite values"):
+                build_features(invalid, "15m")
+
+
 if __name__ == "__main__":
     unittest.main()
