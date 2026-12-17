@@ -84,5 +84,40 @@ class ModelTrainerTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "feature columns/order"):
             model.predict_proba(pd.DataFrame({"other": [1]}))
 
+    def test_validation_partition_drives_early_stopping_and_report(self):
+        data = self.dataset(240)
+        split = split_forecast_dataset(data, horizon=3)
+        with tempfile.TemporaryDirectory() as temp:
+            result = train_model(
+                split,
+                model_path=Path(temp) / "model.pkl",
+                report_path=Path(temp) / "report.json",
+                epochs=500,
+                patience=8,
+            )
+            self.assertTrue(result["early_stopping"])
+            self.assertGreaterEqual(result["epochs_trained"], 1)
+            self.assertLessEqual(result["epochs_trained"], 500)
+            self.assertEqual(result["validation_metrics"]["rows"], len(split["validation"]["features"]))
+            self.assertEqual(result["test_metrics"]["rows"], len(split["test"]["features"]))
+            report = json.loads((Path(temp) / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["metrics"], report["test_metrics"])
+            self.assertEqual(report["preprocessing_fit_partition"], "train")
+
+    def test_rejects_validation_class_not_seen_during_training(self):
+        model = ProbabilisticClassifier(epochs=3)
+        train = pd.DataFrame({"x": [0.0, 1.0]})
+        validation = pd.DataFrame({"x": [2.0]})
+        with self.assertRaisesRegex(ValueError, "validation target classes absent"):
+            model.fit(train, ["A", "B"], validation_data=(validation, ["C"]))
+
+    def test_rejects_invalid_early_stopping_configuration(self):
+        for kwargs in (
+            {"patience": 0}, {"patience": True}, {"min_delta": -0.1},
+            {"min_delta": float("nan")}, {"min_delta": True},
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                ProbabilisticClassifier(**kwargs)
+
 if __name__ == "__main__":
     unittest.main()
