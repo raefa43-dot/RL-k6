@@ -19,6 +19,8 @@ def build_forecast_targets(
 
     if features.columns.duplicated().any():
         raise ValueError("feature columns must be unique")
+    if features.empty:
+        raise ValueError("features must contain at least one row")
 
     required = {"timestamp", "close"}
     missing = required.difference(features.columns)
@@ -96,7 +98,11 @@ def build_forecast_targets(
         raise ValueError("close prices must be finite and positive")
 
     result["future_close"] = closes.shift(-horizon)
-    result["forward_return"] = result["future_close"] / closes - 1.0
+    with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+        result["forward_return"] = result["future_close"] / closes - 1.0
+    valid_returns = result["forward_return"].dropna().to_numpy(dtype=float)
+    if not np.isfinite(valid_returns).all():
+        raise ValueError("forward returns must be finite")
     result["target_threshold"] = threshold
 
     targets = pd.Series(pd.NA, index=result.index, dtype="object")
