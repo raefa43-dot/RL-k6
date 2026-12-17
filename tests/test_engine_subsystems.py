@@ -181,6 +181,7 @@ class HardeningRegressionTests(unittest.TestCase):
         self.assertFalse(report["acceptable"])
         self.assertEqual(report["negative_volume_rows"], 1)
         frame = pd.DataFrame(valid)
+        frame["close"] = frame["close"].astype(float)
         frame.loc[1, "close"] = float("inf")
         self.assertFalse(inspect_ohlcv(frame)["acceptable"])
         self.assertFalse(inspect_ohlcv(pd.DataFrame(columns=list(valid)))["acceptable"])
