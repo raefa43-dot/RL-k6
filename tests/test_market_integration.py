@@ -8,7 +8,8 @@ from engines.market_signal import analyze_market
 
 
 def sample_candles(count=180):
-    timestamps = np.arange(count, dtype=np.int64) * 900_000 + 1_700_000_000_000
+    base = (1_700_000_000_000 // 900_000) * 900_000
+    timestamps = np.arange(count, dtype=np.int64) * 900_000 + base
     close = 100.0 + np.arange(count) * 0.15 + np.sin(np.arange(count) / 5.0)
     return pd.DataFrame({
         "timestamp": timestamps,
