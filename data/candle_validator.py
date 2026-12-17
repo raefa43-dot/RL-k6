@@ -74,6 +74,13 @@ def validate_ohlcv(rows, timeframe):
         columns=OHLCV_COLUMNS,
     )
 
+    boolean_rows = df.apply(
+        lambda column: column.map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        )
+    ).any(axis=1)
+    df.loc[boolean_rows, OHLCV_COLUMNS] = np.nan
+
     for column in OHLCV_COLUMNS:
         df[column] = pd.to_numeric(df[column], errors="coerce")
 
