@@ -1,5 +1,6 @@
 """Structural and numeric OHLCV quality checks."""
 import math
+import numpy as np
 import pandas as pd
 
 def inspect_ohlcv(frame, max_missing_fraction=0.0):
@@ -14,10 +15,17 @@ def inspect_ohlcv(frame, max_missing_fraction=0.0):
     if missing:
         raise ValueError(f"missing columns: {missing}")
     data = frame[required].copy()
+    boolean_timestamp = data["timestamp"].map(lambda value: isinstance(value, (bool, np.bool_)))
+    price_columns = ["open", "high", "low", "close", "volume"]
+    boolean_prices = data[price_columns].apply(
+        lambda column: column.map(lambda value: isinstance(value, (bool, np.bool_)))
+    ).any(axis=1)
     timestamps = pd.to_numeric(data["timestamp"], errors="coerce")
-    numeric = data[["open", "high", "low", "close", "volume"]].apply(pd.to_numeric, errors="coerce")
+    numeric = data[price_columns].apply(pd.to_numeric, errors="coerce")
     finite = numeric.apply(lambda column: column.map(lambda value: math.isfinite(value) if pd.notna(value) else False))
-    invalid_rows_mask = timestamps.isna() | ~timestamps.map(lambda value: math.isfinite(value) if pd.notna(value) else False) | ~finite.all(axis=1)
+    invalid_rows_mask = (boolean_timestamp | boolean_prices | timestamps.isna()
+                         | ~timestamps.map(lambda value: math.isfinite(value) if pd.notna(value) else False)
+                         | ~finite.all(axis=1))
     invalid_rows = int(invalid_rows_mask.sum())
     duplicate_timestamps = int(timestamps.duplicated().sum())
     timestamps_ordered = bool(timestamps.is_monotonic_increasing)
