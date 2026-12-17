@@ -1,5 +1,5 @@
 """Bounded RSS/Atom ingestion and optional HTTPS fetching for market research."""
-import hashlib, re, urllib.request, urllib.error
+import hashlib,re,urllib.request,urllib.error
 import xml.etree.ElementTree as ET
 from email.utils import parsedate_to_datetime
 from datetime import timezone
@@ -12,11 +12,11 @@ def _valid_url(url):
  return p.scheme in ("http","https") and bool(p.hostname) and not p.username and not p.password
 def _safe_payload(payload):
  if isinstance(payload,bytes):
-  if len(payload)>MAX_FEED_BYTES: raise ValueError("feed exceeds size limit")
+  if len(payload)>MAX_FEED_BYTES:raise ValueError("feed exceeds size limit")
   payload=payload.decode("utf-8",errors="strict")
- if not isinstance(payload,str) or not payload.strip(): raise ValueError("feed must be non-empty text")
- if len(payload.encode("utf-8"))>MAX_FEED_BYTES: raise ValueError("feed exceeds size limit")
- if re.search(r"<!\\s*(DOCTYPE|ENTITY)",payload,re.I): raise ValueError("DTD/entities are forbidden")
+ if not isinstance(payload,str) or not payload.strip():raise ValueError("feed must be non-empty text")
+ if len(payload.encode("utf-8"))>MAX_FEED_BYTES:raise ValueError("feed exceeds size limit")
+ if re.search(r"<!\s*(DOCTYPE|ENTITY)",payload,re.I):raise ValueError("DTD/entities are forbidden")
  return payload
 def _date(raw):
  if not raw:return None
@@ -29,8 +29,7 @@ def parse_rss(payload,source="unknown",category=None,reliability=None):
  payload=_safe_payload(payload)
  try:root=ET.fromstring(payload)
  except ET.ParseError as exc:raise ValueError("invalid RSS/Atom XML") from exc
- items=root.findall(".//item")+root.findall(".//{http://www.w3.org/2005/Atom}entry")
- rows=[]
+ items=root.findall(".//item")+root.findall(".//{http://www.w3.org/2005/Atom}entry");rows=[]
  for item in items[:MAX_ITEMS]:
   title=" ".join((item.findtext("title") or item.findtext("{http://www.w3.org/2005/Atom}title") or "").split())[:MAX_TEXT]
   link=(item.findtext("link") or "").strip()
@@ -40,8 +39,9 @@ def parse_rss(payload,source="unknown",category=None,reliability=None):
   if not title or not _valid_url(link):continue
   raw=item.findtext("pubDate") or item.findtext("published") or item.findtext("{http://www.w3.org/2005/Atom}published") or item.findtext("{http://www.w3.org/2005/Atom}updated")
   summary=" ".join((item.findtext("description") or item.findtext("{http://www.w3.org/2005/Atom}summary") or "").split())[:MAX_TEXT]
+  publisher_node=item.find("source");publisher=(publisher_node.text or "").strip()[:160] if publisher_node is not None and publisher_node.text else str(source)[:120]
   uid=hashlib.sha256((link.lower().rstrip("/")+"|"+title.casefold()).encode()).hexdigest()
-  rows.append({"id":uid,"title":title,"summary":summary,"url":link,"source":str(source)[:120],"category":category,"source_reliability":reliability,"published_at":_date(raw)})
+  rows.append({"id":uid,"title":title,"summary":summary,"url":link,"source":str(source)[:120],"publisher":publisher,"category":category,"source_reliability":reliability,"published_at":_date(raw)})
  return rows
 class _RedirectGuard(urllib.request.HTTPRedirectHandler):
  def __init__(self,hosts):self.hosts=set(hosts)
