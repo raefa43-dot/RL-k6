@@ -104,6 +104,17 @@ class CandleValidatorTests(unittest.TestCase):
         self.assertEqual(report["invalid_numeric_rows"], 3)
         self.assertEqual(report["valid_rows"], 1)
 
+
+    def test_timestamp_above_int64_range_is_rejected(self):
+        interval = TIMEFRAME_MS["15m"]
+        rows = [self.candle(interval), self.candle(2**63)]
+
+        df, report = validate_ohlcv(rows, "15m")
+
+        self.assertEqual(len(df), 1)
+        self.assertEqual(report["invalid_timestamp_rows"], 1)
+
+
     def test_malformed_row_structures_are_reported_and_isolated(self):
         interval = TIMEFRAME_MS["15m"]
 
