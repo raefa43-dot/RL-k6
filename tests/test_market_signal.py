@@ -76,6 +76,25 @@ class MarketSignalTests(unittest.TestCase):
         data.loc[2, "return_5"] = np.inf
         with self.assertRaisesRegex(ValueError, "infinity"):
             generate_market_signal(data)
+
+    def test_boolean_numeric_inputs_and_duplicate_schema_are_rejected(self):
+        data = self.make_features()
+        data["rsi_14"] = data["rsi_14"].astype(object)
+        data.loc[1, "rsi_14"] = True
+        with self.assertRaisesRegex(ValueError, "Boolean values"):
+            generate_market_signal(data)
+
+        data = self.make_features()
+        data["ema_duplicate"] = data["ema_spread_10_20"]
+        data = data.rename(columns={"ema_duplicate": "ema_spread_10_20"})
+        with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            generate_market_signal(data)
+
+    def test_duplicate_index_is_rejected(self):
+        data = self.make_features()
+        data.index = [0] * len(data)
+        with self.assertRaisesRegex(ValueError, "index must be unique"):
+            generate_market_signal(data)
     def test_missing_columns_are_rejected(self):
         data = self.make_features().drop(columns=["rsi_14"])
         with self.assertRaisesRegex(ValueError, "Missing features"):
