@@ -23,7 +23,7 @@ def calculate_forecast_metrics(classes, targets, probabilities, calibration_bins
         raise ValueError("targets must contain non-empty string labels")
     unknown = set(actual.tolist()).difference(class_names)
     if unknown:
-        raise ValueError(f"evaluation targets contain unknown classes: {sorted(unknown)}")
+        raise ValueError(f"evaluation target class absent from training: {sorted(unknown)}")
 
     probs = np.asarray(probabilities, dtype=float)
     if probs.shape != (len(actual), len(class_names)):
