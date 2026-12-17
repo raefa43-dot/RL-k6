@@ -67,6 +67,9 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
     if (timestamps < 0).any() or (timestamps % 1 != 0).any():
         raise ValueError("Source timestamps must be non-negative integers")
 
+    if (data["timestamp"] > np.iinfo(np.int64).max).any():
+        raise ValueError("Source timestamps exceed the supported int64 range")
+
     data["timestamp"] = data["timestamp"].astype("int64")
 
     # Only candles fully closed by the decision time are relevant.
@@ -95,41 +98,6 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
             "Incomplete source coverage: latest expected candle is missing"
         )
 
-    # Validate OHLCV only for candles available at decision time.
-    for column in ("open", "high", "low", "close", "volume"):
-        if closed[column].map(
-            lambda value: isinstance(value, (bool, np.bool_))
-        ).any():
-            raise ValueError(
-                f"Boolean values are not valid source candle inputs: {column}"
-            )
-        closed[column] = pd.to_numeric(
-            closed[column], errors="coerce"
-        )
-
-    numeric = closed[
-        ["open", "high", "low", "close", "volume"]
-    ].to_numpy(dtype=float)
-
-    if not np.isfinite(numeric).all():
-        raise ValueError("Source data contains invalid numeric values")
-
-    prices = closed[["open", "high", "low", "close"]]
-
-    if (prices <= 0).any().any():
-        raise ValueError("OHLC prices must be positive")
-
-    if (closed["volume"] < 0).any():
-        raise ValueError("Volume cannot be negative")
-
-    required_high = prices[["open", "close", "low"]].max(axis=1)
-    if (closed["high"] < required_high).any():
-        raise ValueError("Invalid OHLC: high is below another price")
-
-    required_low = prices[["open", "close", "high"]].min(axis=1)
-    if (closed["low"] > required_low).any():
-        raise ValueError("Invalid OHLC: low is above another price")
-
     target_start = (
         expected_latest_ts // target_ms
     ) * target_ms
@@ -155,6 +123,41 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
         raise ValueError(
             "Incomplete source coverage: missing or unexpected candles"
         )
+
+    # Validate OHLCV only for candles that contribute to this target candle.
+    for column in ("open", "high", "low", "close", "volume"):
+        if period[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(
+                f"Boolean values are not valid source candle inputs: {column}"
+            )
+        period[column] = pd.to_numeric(
+            period[column], errors="coerce"
+        )
+
+    numeric = period[
+        ["open", "high", "low", "close", "volume"]
+    ].to_numpy(dtype=float)
+
+    if not np.isfinite(numeric).all():
+        raise ValueError("Source data contains invalid numeric values")
+
+    prices = period[["open", "high", "low", "close"]]
+
+    if (prices <= 0).any().any():
+        raise ValueError("OHLC prices must be positive")
+
+    if (period["volume"] < 0).any():
+        raise ValueError("Volume cannot be negative")
+
+    required_high = prices[["open", "close", "low"]].max(axis=1)
+    if (period["high"] < required_high).any():
+        raise ValueError("Invalid OHLC: high is below another price")
+
+    required_low = prices[["open", "close", "high"]].min(axis=1)
+    if (period["low"] > required_low).any():
+        raise ValueError("Invalid OHLC: low is above another price")
 
     return {
         "timestamp": target_start,
