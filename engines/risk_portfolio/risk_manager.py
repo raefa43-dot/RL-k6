@@ -29,8 +29,11 @@ class RiskManager:
         sizing = calculate_position_size(equity, entry_price, stop_price, self.max_risk_fraction)
         exposure = calculate_exposure(positions, mark_prices)
         drawdown = assess_drawdown(equity_curve, self.max_drawdown_pct)
-        projected = (exposure["gross_exposure"] + sizing["notional"]) / equity
+        projected_notional = exposure["gross_exposure"] + sizing["notional"]
+        projected = projected_notional / equity
         reasons = []
+        if not math.isfinite(projected):
+            raise ValueError("projected gross exposure exceeds numeric limits")
         if projected > self.max_gross_exposure_fraction:
             reasons.append("GROSS_EXPOSURE_LIMIT")
         if drawdown["breached"]:
