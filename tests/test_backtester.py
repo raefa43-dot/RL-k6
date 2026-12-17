@@ -68,6 +68,7 @@ class BacktesterTests(unittest.TestCase):
             filter_closed_candles(data, "15m", now_ms=4000000)
 
         data = self.make_candles()
+        data["timestamp"] = data["timestamp"].astype(object)
         data.loc[1, "timestamp"] = 900000.5
         with self.assertRaisesRegex(ValueError, "non-negative integers"):
             filter_closed_candles(data, "15m", now_ms=4000000)
