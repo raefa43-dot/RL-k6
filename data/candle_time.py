@@ -35,7 +35,7 @@ def filter_closed_candles(df, timeframe, now_ms=None):
     if df["timestamp"].map(
         lambda value: isinstance(value, (bool,))
     ).any():
-        raise ValueError("timestamps cannot contain boolean values")
+        raise ValueError("invalid timestamps: timestamps cannot contain boolean values")
 
     timestamps = pd.to_numeric(df["timestamp"], errors="coerce")
 
@@ -45,7 +45,7 @@ def filter_closed_candles(df, timeframe, now_ms=None):
         or (timestamps < 0).any()
         or (timestamps % 1 != 0).any()
     ):
-        raise ValueError("timestamps must be finite non-negative integers")
+        raise ValueError("invalid timestamps: timestamps must be finite non-negative integers")
 
     interval_ms = TIMEFRAME_MS[timeframe]
     if (timestamps >= 2**63 - interval_ms).any():
