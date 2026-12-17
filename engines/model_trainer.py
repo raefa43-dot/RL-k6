@@ -13,6 +13,7 @@ from numbers import Integral, Real
 
 import numpy as np
 import pandas as pd
+from engines.forecast_evaluation import calculate_forecast_metrics
 
 DEFAULT_MODEL_PATH = Path("storage/models/forecast_model.pkl")
 DEFAULT_REPORT_PATH = Path("reports/model_trainer.json")
@@ -194,28 +195,7 @@ class ProbabilisticClassifier:
 def _metrics(model, features, targets):
     actual = _validate_labels(targets, minimum_rows=1).to_numpy()
     probabilities = model.predict_proba(features)
-    predicted = np.asarray(model.classes_, dtype=object)[probabilities.argmax(axis=1)]
-    class_index = {name: index for index, name in enumerate(model.classes_)}
-    unknown = set(actual).difference(class_index)
-    if unknown:
-        raise ValueError(f"evaluation target class absent from training: {sorted(unknown)}")
-    matrix = np.zeros((len(model.classes_), len(model.classes_)), dtype=int)
-    actual_indices = np.asarray([class_index[label] for label in actual])
-    for truth, guess in zip(actual, predicted):
-        matrix[class_index[truth], class_index[guess]] += 1
-    chosen = np.clip(probabilities[np.arange(len(actual)), actual_indices], 1e-15, 1.0)
-    one_hot = np.eye(len(model.classes_))[actual_indices]
-    confidence = probabilities.max(axis=1)
-    return {
-        "rows": int(len(actual)),
-        "accuracy": float(np.mean(actual == predicted)),
-        "log_loss": float(-np.mean(np.log(chosen))),
-        "brier_score": float(np.mean(np.sum((probabilities - one_hot) ** 2, axis=1))),
-        "mean_confidence": float(confidence.mean()),
-        "classes": list(model.classes_),
-        "confusion_matrix": matrix.tolist(),
-    }
-
+    return calculate_forecast_metrics(model.classes_, actual, probabilities)
 
 def _atomic_write(path, payload, binary=False):
     path = Path(path)
