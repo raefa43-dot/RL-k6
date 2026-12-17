@@ -18,6 +18,8 @@ def calculate_position_size(equity, entry_price, stop_price, risk_fraction, max_
         if not math.isfinite(max_notional) or max_notional <= 0:
             raise ValueError("max_notional must be finite and positive")
     risk_budget = equity * risk_fraction
+    if not math.isfinite(risk_budget):
+        raise ValueError("calculated risk budget exceeds numeric limits")
     quantity = risk_budget / distance
     if max_notional is not None:
         quantity = min(quantity, max_notional / entry_price)
