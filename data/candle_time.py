@@ -26,7 +26,7 @@ def filter_closed_candles(df, timeframe, now_ms=None):
     if now_ms is None:
         now_ms = time.time() * 1000
 
-    if isinstance(now_ms, bool) or not isinstance(now_ms, (int, float)):
+    if isinstance(now_ms, bool) or not isinstance(now_ms, numbers.Real):
         raise TypeError("now_ms must be a finite number")
 
     if not math.isfinite(now_ms):
