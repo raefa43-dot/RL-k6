@@ -19,7 +19,11 @@ def combine_entry_rules(frame, rules, minimum_votes=1):
         if not isinstance(value, pd.Series) or not value.index.equals(frame.index):
             raise ValueError("each rule must return an index-aligned Series")
         valid_values = value.map(
-            lambda item: pd.isna(item) or isinstance(item, (bool, np.bool_))
+            lambda item: (
+                item is None or item is pd.NA
+                or (isinstance(item, (float, np.floating)) and np.isnan(item))
+                or isinstance(item, (bool, np.bool_))
+            )
         )
         if not bool(valid_values.all()):
             raise ValueError("entry rule values must be boolean or missing")
