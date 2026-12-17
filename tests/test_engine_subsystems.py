@@ -149,5 +149,78 @@ class ExtendedSubsystemTests(unittest.TestCase):
         self.assertEqual(manager.map_batches([1,2,3],2,lambda batch:sum(batch)),[3,3])
 
 
+
+class HardeningRegressionTests(unittest.TestCase):
+    def test_risk_inputs_reject_nan_infinity_and_booleans(self):
+        for value in (float("nan"), float("inf"), True):
+            with self.assertRaises((TypeError, ValueError)):
+                calculate_position_size(1000, value, 95, .01)
+        with self.assertRaises(ValueError):
+            RiskManager(max_risk_fraction=float("nan"))
+
+    def test_exposure_rejects_duplicate_symbols_and_bad_prices(self):
+        with self.assertRaises(ValueError):
+            calculate_exposure([{"symbol": "X", "quantity": 1}, {"symbol": "X", "quantity": 2}], {"X": 10})
+        with self.assertRaises(ValueError):
+            calculate_exposure([{"symbol": "X", "quantity": 1}], {"X": float("inf")})
+
+    def test_portfolio_reports_symbol_cap_breach(self):
+        from engines.risk_portfolio.portfolio_manager import PortfolioManager
+        portfolio = PortfolioManager(1000, max_symbol_fraction=.2)
+        portfolio.set_position("X", 3)
+        snapshot = portfolio.snapshot({"X": 100})
+        self.assertFalse(snapshot["within_symbol_limits"])
+        self.assertEqual(snapshot["symbol_limit_breaches"], ["X"])
+
+    def test_ohlcv_rejects_negative_volume_nonfinite_and_empty(self):
+        valid = {"timestamp": [1, 2], "open": [10, 11], "high": [12, 13],
+                 "low": [9, 10], "close": [11, 12], "volume": [1, 2]}
+        frame = pd.DataFrame(valid)
+        frame.loc[1, "volume"] = -1
+        report = inspect_ohlcv(frame)
+        self.assertFalse(report["acceptable"])
+        self.assertEqual(report["negative_volume_rows"], 1)
+        frame = pd.DataFrame(valid)
+        frame.loc[1, "close"] = float("inf")
+        self.assertFalse(inspect_ohlcv(frame)["acceptable"])
+        self.assertFalse(inspect_ohlcv(pd.DataFrame(columns=list(valid)))["acceptable"])
+
+    def test_model_report_thresholds_and_metric_bounds(self):
+        report = {"test_metrics": {"rows": 40, "accuracy": .7, "balanced_accuracy": .6,
+                  "macro_f1": .6, "log_loss": .8, "brier_score": .4}}
+        self.assertTrue(validate_model_report(report)["approved"])
+        invalid = {"test_metrics": {**report["test_metrics"], "accuracy": 1.2}}
+        with self.assertRaises(ValueError):
+            validate_model_report(invalid)
+        with self.assertRaises(ValueError):
+            validate_model_report(report, max_brier=float("nan"))
+
+    def test_retraining_handles_zero_baseline_loss_and_bad_thresholds(self):
+        decision = should_retrain({"accuracy": .8, "log_loss": .1},
+                                  {"accuracy": .8, "log_loss": 0.0})
+        self.assertTrue(decision["retrain"])
+        with self.assertRaises(ValueError):
+            should_retrain({"accuracy": .8, "log_loss": .1},
+                           {"accuracy": .8, "log_loss": 0.0}, max_log_loss_ratio=float("nan"))
+
+    def test_registry_validates_metadata_and_artifact_reference(self):
+        from engines.model_management.registry import ModelRegistry
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            artifact = root / "model.bin"
+            artifact.write_bytes(b"model-artifact")
+            registry = ModelRegistry(root / "registry")
+            with self.assertRaises(ValueError):
+                registry.register("safe", artifact, {"score": float("nan")})
+            record = registry.register("safe", artifact, {"score": .9})
+            self.assertEqual(registry.get("safe")["sha256"], record["sha256"])
+            index = root / "registry" / "registry.json"
+            stored = json.loads(index.read_text("utf-8"))
+            stored["safe"]["artifact"] = "../outside.pkl"
+            index.write_text(json.dumps(stored), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                registry.get("safe")
+
+
 if __name__ == "__main__":
     unittest.main()
