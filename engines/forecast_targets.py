@@ -17,6 +17,9 @@ def build_forecast_targets(
     if not isinstance(features, pd.DataFrame):
         raise TypeError("features must be a pandas DataFrame")
 
+    if features.columns.duplicated().any():
+        raise ValueError("feature columns must be unique")
+
     required = {"timestamp", "close"}
     missing = required.difference(features.columns)
     if missing:
@@ -61,11 +64,29 @@ def build_forecast_targets(
     timestamps = pd.to_numeric(result["timestamp"], errors="coerce")
     closes = pd.to_numeric(result["close"], errors="coerce")
 
-    timestamp_values = timestamps.to_numpy(dtype=float)
-    if not np.isfinite(timestamp_values).all():
-        raise ValueError("timestamps must be finite numeric values")
-    if (timestamp_values < 0).any() or (timestamp_values % 1 != 0).any():
-        raise ValueError("timestamps must be non-negative integers")
+    max_int64 = np.iinfo(np.int64).max
+    invalid_timestamp = timestamps.isna().any()
+    if not invalid_timestamp:
+        for value in timestamps.tolist():
+            if isinstance(value, numbers.Integral):
+                if value < 0 or value > max_int64:
+                    invalid_timestamp = True
+                    break
+            elif isinstance(value, numbers.Real):
+                if (
+                    not np.isfinite(value)
+                    or value < 0
+                    or not float(value).is_integer()
+                    or value >= 2**63
+                ):
+                    invalid_timestamp = True
+                    break
+            else:
+                invalid_timestamp = True
+                break
+
+    if invalid_timestamp:
+        raise ValueError("timestamps must be non-negative integers within int64 range")
 
     if timestamps.duplicated().any() or not timestamps.is_monotonic_increasing:
         raise ValueError("timestamps must be strictly increasing")
