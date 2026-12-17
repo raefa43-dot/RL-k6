@@ -1,4 +1,4 @@
-name: RL-k6 Engine Tests
+name: RL-k6 Engine Tests # Full-suite coverage includes integrated market-analysis paths
 
 on:
   push:
