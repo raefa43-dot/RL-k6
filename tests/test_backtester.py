@@ -3,6 +3,7 @@ import unittest
 import pandas as pd
 
 from engines.backtester import backtest
+from data.candle_time import filter_closed_candles
 
 
 class BacktesterTests(unittest.TestCase):
@@ -58,6 +59,18 @@ class BacktesterTests(unittest.TestCase):
         data.loc[1, "open"] = True
         with self.assertRaisesRegex(ValueError, "boolean"):
             backtest(data, "15m", now_ms=4000000)
+
+    def test_closed_candle_filter_rejects_boolean_and_fractional_timestamps(self):
+        data = self.make_candles()
+        data["timestamp"] = data["timestamp"].astype(object)
+        data.loc[1, "timestamp"] = True
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            filter_closed_candles(data, "15m", now_ms=4000000)
+
+        data = self.make_candles()
+        data.loc[1, "timestamp"] = 900000.5
+        with self.assertRaisesRegex(ValueError, "non-negative integers"):
+            filter_closed_candles(data, "15m", now_ms=4000000)
 
 
 if __name__ == "__main__":
