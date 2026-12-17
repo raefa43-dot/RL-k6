@@ -17,6 +17,15 @@ class MarketRegimeTests(unittest.TestCase):
             "atr_pct": np.full(count, 0.01),
         })
 
+    def test_accepts_numpy_integer_window_settings(self):
+        result = classify_market(
+            self.make_features(),
+            window=np.int64(80),
+            min_periods=np.int64(60),
+        )
+
+        self.assertEqual(result["trend_regime"].iloc[-1], "UPTREND")
+
     def test_uptrend_is_detected(self):
         result = classify_market(self.make_features())
 
