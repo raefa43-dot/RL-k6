@@ -1,11 +1,7 @@
 import json
 import math
-import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urlparse
-from urllib.request import Request, urlopen
 
 from config.markets import SYMBOLS
 from config.settings import TIMEFRAMES, REPORTS_DIR
@@ -15,6 +11,7 @@ from data.pipeline import update_market_data
 from data.storage import load_candles
 from engines.features import build_features
 from engines.market_regime import classify_market
+from engines.news_engine import fetch_market_news
 
 
 def _json_value(value):
@@ -91,93 +88,6 @@ def _market_result(symbol, timeframe):
         ],
     }
 
-
-
-NEWS_FEEDS = (
-    (
-        "أخبار العملات الرقمية بالعربية",
-        "https://news.google.com/rss/search?q=%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9+OR+%D8%A8%D9%8A%D8%AA%D9%83%D9%88%D9%8A%D9%86+when%3A2d&hl=ar&gl=EG&ceid=EG%3Aar",
-    ),
-)
-
-
-def fetch_market_news(limit=12):
-    """Fetch headline-only public RSS news; news failures never stop market data."""
-    collected = []
-    failed_sources = []
-
-    for source, feed_url in NEWS_FEEDS:
-        try:
-            request = Request(
-                feed_url,
-                headers={"User-Agent": "RL-k6-MarketDashboard/1.0"},
-            )
-            with urlopen(request, timeout=12) as response:
-                root = ET.fromstring(response.read())
-
-            for item in root.findall(".//item"):
-                title = " ".join((item.findtext("title") or "").split())
-                link = (item.findtext("link") or "").strip()
-                parsed_link = urlparse(link)
-                if (
-                    not title
-                    or parsed_link.scheme != "https"
-                    or not parsed_link.netloc
-                ):
-                    continue
-
-                published = None
-                published_epoch = 0
-                raw_date = item.findtext("pubDate")
-                if raw_date:
-                    try:
-                        parsed_date = parsedate_to_datetime(raw_date)
-                        if parsed_date.tzinfo is None:
-                            parsed_date = parsed_date.replace(tzinfo=timezone.utc)
-                        published = parsed_date.astimezone(timezone.utc).isoformat()
-                        published_epoch = parsed_date.timestamp()
-                    except (TypeError, ValueError, OverflowError):
-                        pass
-
-                collected.append({
-                    "source": source,
-                    "title": title,
-                    "url": link,
-                    "published_at": published,
-                    "_sort": published_epoch,
-                })
-        except Exception as exc:
-            failed_sources.append({
-                "source": source,
-                "error": f"{type(exc).__name__}: {exc}",
-            })
-
-    unique = {}
-    for item in collected:
-        unique.setdefault(item["url"], item)
-
-    ordered = sorted(
-        unique.values(),
-        key=lambda item: item["_sort"],
-        reverse=True,
-    )[:limit]
-    for item in ordered:
-        item.pop("_sort", None)
-
-    if len(failed_sources) == 0:
-        status = "ok"
-    elif ordered:
-        status = "partial"
-    else:
-        status = "unavailable"
-
-    return {
-        "status": status,
-        "items": ordered,
-        "sources": [source for source, _ in NEWS_FEEDS],
-        "failed_sources": failed_sources,
-        "fetched_at": datetime.now(timezone.utc).isoformat(),
-    }
 
 
 def main():
