@@ -35,6 +35,9 @@ def classify_market(features, window=200, min_periods=60):
     if features.columns.has_duplicates:
         raise ValueError("Feature columns must be unique")
 
+    if not features.index.is_unique:
+        raise ValueError("Feature index must be unique")
+
     if (
         not isinstance(window, numbers.Integral)
         or isinstance(window, (bool, np.bool_))
