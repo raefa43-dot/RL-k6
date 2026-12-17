@@ -9,7 +9,6 @@ from urllib.request import Request, urlopen
 
 from config.markets import SYMBOLS
 from config.settings import TIMEFRAMES, REPORTS_DIR
-from data.candle_time import filter_closed_candles
 from data.exchange import create_exchange, load_spot_markets, check_symbols
 from data.pipeline import update_market_data
 from data.storage import load_candles
@@ -26,7 +25,6 @@ def _json_value(value):
 
 def _market_result(symbol, timeframe):
     candles = load_candles(symbol, timeframe)
-    candles = filter_closed_candles(candles, timeframe)
 
     if candles.empty:
         raise ValueError("No closed candles available")
