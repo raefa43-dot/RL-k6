@@ -30,7 +30,7 @@ def validate_ohlcv(rows, timeframe):
     Gaps and duplicates are reported separately.
     """
 
-    if timeframe not in TIMEFRAME_MS:
+    if not isinstance(timeframe, str) or timeframe not in TIMEFRAME_MS:
         raise ValueError(f"Unsupported timeframe: {timeframe}")
 
     if rows is None:
@@ -95,6 +95,7 @@ def validate_ohlcv(rows, timeframe):
         timestamp_values.notna()
         & (timestamp_values >= 0)
         & (timestamp_values % 1 == 0)
+        & (timestamp_values < 2**63)
     )
 
     invalid_timestamp_rows = int((~valid_timestamp).sum())
