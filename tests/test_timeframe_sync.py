@@ -273,6 +273,36 @@ class TimeframeSyncTests(unittest.TestCase):
         self.assertEqual(result["close"], 109)
         self.assertEqual(result["source_candles"], 9)
 
+    def test_invalid_older_ohlcv_outside_target_period_is_ignored(self):
+        older = pd.DataFrame([{
+            "timestamp": self.start - 900000,
+            "open": 100,
+            "high": 102,
+            "low": 99,
+            "close": True,
+            "volume": 10,
+        }])
+        source = pd.concat([older, self.df], ignore_index=True)
+
+        result = aggregate_asof(
+            source, "15m", "4h",
+            self.start + 9 * 900000,
+        )
+
+        self.assertEqual(result["close"], 109)
+        self.assertEqual(result["source_candles"], 9)
+
+    def test_timestamp_above_int64_range_is_rejected(self):
+        invalid = self.df.copy()
+        invalid["timestamp"] = invalid["timestamp"].astype(object)
+        invalid.loc[0, "timestamp"] = 2**63
+
+        with self.assertRaisesRegex(ValueError, "int64 range"):
+            aggregate_asof(
+                invalid, "15m", "4h",
+                self.start + 9 * 900000,
+            )
+
     def test_duplicate_source_columns_are_rejected(self):
         invalid = self.df.copy()
         invalid["close_copy"] = invalid["close"]
