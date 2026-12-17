@@ -1,4 +1,5 @@
 import math
+import numbers
 import time
 
 import pandas as pd
@@ -13,7 +14,7 @@ def filter_closed_candles(df, timeframe, now_ms=None):
     Candle timestamps represent the candle opening time.
     A candle is closed when timestamp + timeframe duration <= now_ms.
     """
-    if timeframe not in TIMEFRAME_MS:
+    if not isinstance(timeframe, str) or timeframe not in TIMEFRAME_MS:
         raise ValueError(f"Unsupported timeframe: {timeframe}")
 
     if not isinstance(df, pd.DataFrame):
@@ -31,12 +32,24 @@ def filter_closed_candles(df, timeframe, now_ms=None):
     if not math.isfinite(now_ms):
         raise ValueError("now_ms must be a finite number")
 
+    if df["timestamp"].map(
+        lambda value: isinstance(value, (bool,))
+    ).any():
+        raise ValueError("timestamps cannot contain boolean values")
+
     timestamps = pd.to_numeric(df["timestamp"], errors="coerce")
 
-    if timestamps.isna().any() or not timestamps.map(math.isfinite).all():
-        raise ValueError("timestamps must contain finite numeric values")
+    if (
+        timestamps.isna().any()
+        or not timestamps.map(math.isfinite).all()
+        or (timestamps < 0).any()
+        or (timestamps % 1 != 0).any()
+    ):
+        raise ValueError("timestamps must be finite non-negative integers")
 
     interval_ms = TIMEFRAME_MS[timeframe]
+    if (timestamps >= 2**63 - interval_ms).any():
+        raise ValueError("timestamps exceed the supported int64 range")
     closed_mask = timestamps + interval_ms <= now_ms
 
     return df.loc[closed_mask].copy()
