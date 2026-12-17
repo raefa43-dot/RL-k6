@@ -64,6 +64,24 @@ class ForecastTargetsTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build_forecast_targets(self.make_data(closes), horizon=1)
 
+    def test_accepts_max_int64_timestamp(self):
+        data = self.make_data([100, 101, 102])
+        data["timestamp"] = [0, 1, 2**63 - 1]
+        result = build_forecast_targets(data, horizon=1)
+        self.assertEqual(int(result["timestamp"].iloc[-1]), 2**63 - 1)
+
+    def test_rejects_timestamp_above_int64_range(self):
+        data = self.make_data([100, 101, 102])
+        data["timestamp"] = [0, 1, 2**63]
+        with self.assertRaisesRegex(ValueError, "int64 range"):
+            build_forecast_targets(data, horizon=1)
+
+    def test_rejects_duplicate_columns(self):
+        data = self.make_data([100, 101, 102])
+        data = pd.concat([data, data[["close"]]], axis=1)
+        with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            build_forecast_targets(data, horizon=1)
+
     def test_rejects_duplicate_or_unsorted_timestamps(self):
         data = self.make_data([100, 101, 102])
         data.loc[2, "timestamp"] = data.loc[1, "timestamp"]
