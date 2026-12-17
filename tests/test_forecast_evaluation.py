@@ -10,7 +10,7 @@ class ForecastEvaluationTests(unittest.TestCase):
         report = calculate_forecast_metrics(
             ["DOWN", "UP"],
             ["DOWN", "DOWN", "UP", "UP"],
-            [[0.9, 0.1], [0.4, 0.6], [0.2, 0.8], [0.7, 0.3]],
+            [[0.9, 0.1], [0.4, 0.6], [0.2, 0.8], [0.3, 0.7]],
             calibration_bins=5,
         )
         self.assertEqual(report["rows"], 4)
