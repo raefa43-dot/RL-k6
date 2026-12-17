@@ -49,6 +49,14 @@ def classify_market(features, window=200, min_periods=60):
     if missing:
         raise ValueError(f"Missing features: {sorted(missing)}")
 
+    for column in REQUIRED_FEATURES:
+        if features[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(
+                f"Boolean values are not valid market regime inputs: {column}"
+            )
+
     result = features.copy()
 
     timestamps = pd.to_numeric(
