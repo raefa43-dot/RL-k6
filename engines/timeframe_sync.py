@@ -1,3 +1,5 @@
+import numbers
+
 import numpy as np
 import pandas as pd
 
@@ -15,10 +17,10 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
     fully closed by as_of_ms. Reject incomplete or invalid coverage.
     """
 
-    if source_timeframe not in TIMEFRAME_MS:
+    if not isinstance(source_timeframe, str) or source_timeframe not in TIMEFRAME_MS:
         raise ValueError("Unsupported source timeframe")
 
-    if target_timeframe not in TIMEFRAME_MS:
+    if not isinstance(target_timeframe, str) or target_timeframe not in TIMEFRAME_MS:
         raise ValueError("Unsupported target timeframe")
 
     source_ms = TIMEFRAME_MS[source_timeframe]
@@ -27,8 +29,9 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
     if source_ms >= target_ms or target_ms % source_ms:
         raise ValueError("Invalid timeframe relationship")
 
-    if not isinstance(as_of_ms, int) or isinstance(as_of_ms, bool) or as_of_ms <= 0:
+    if isinstance(as_of_ms, bool) or not isinstance(as_of_ms, numbers.Integral) or as_of_ms <= 0:
         raise ValueError("as_of_ms must be a positive integer")
+    as_of_ms = int(as_of_ms)
 
     if df is None or df.empty:
         raise ValueError("No source candles provided")
@@ -51,8 +54,8 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
     if not np.isfinite(timestamps).all():
         raise ValueError("Invalid source timestamps")
 
-    if (timestamps % 1 != 0).any():
-        raise ValueError("Source timestamps must be integers")
+    if (timestamps < 0).any() or (timestamps % 1 != 0).any():
+        raise ValueError("Source timestamps must be non-negative integers")
 
     data["timestamp"] = data["timestamp"].astype("int64")
 

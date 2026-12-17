@@ -85,5 +85,21 @@ class ForecastTargetsTests(unittest.TestCase):
         self.assertAlmostEqual(result.loc[0, "target_threshold"], 0.003)
 
 
+    def test_rejects_non_numeric_and_boolean_costs(self):
+        data = self.make_data([100, 101, 102])
+        for value in ("bad", None, True):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError):
+                    build_forecast_targets(data, horizon=1, fee_rate=value)
+
+    def test_rejects_negative_or_fractional_timestamps(self):
+        for timestamp in (-1, 1.5):
+            with self.subTest(timestamp=timestamp):
+                data = self.make_data([100, 101, 102])
+                data["timestamp"] = data["timestamp"].astype(float)
+                data.loc[1, "timestamp"] = timestamp
+                with self.assertRaisesRegex(ValueError, "non-negative integers"):
+                    build_forecast_targets(data, horizon=1)
+
 if __name__ == "__main__":
     unittest.main()

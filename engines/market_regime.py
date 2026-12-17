@@ -55,27 +55,31 @@ def classify_market(features, window=200, min_periods=60):
         result["timestamp"], errors="coerce"
     )
 
-    if timestamps.isna().any() or not np.isfinite(
-        timestamps.to_numpy(dtype=float)
-    ).all():
+    timestamp_values = timestamps.to_numpy(dtype=float)
+    if not np.isfinite(timestamp_values).all():
         raise ValueError("Invalid timestamps")
+    if (timestamp_values < 0).any() or (timestamp_values % 1 != 0).any():
+        raise ValueError("Timestamps must be non-negative integers")
 
     if (timestamps.diff().dropna() <= 0).any():
         raise ValueError("Timestamps must be strictly increasing")
 
-    spread = pd.to_numeric(
-        result["ema_spread_10_20"], errors="coerce"
-    )
-    price_position = pd.to_numeric(
-        result["close_to_ema_50"], errors="coerce"
-    )
-    atr_pct = pd.to_numeric(
-        result["atr_pct"], errors="coerce"
-    )
-
-    for series in (spread, price_position, atr_pct):
-        if np.isinf(series.to_numpy(dtype=float)).any():
+    raw_features = [
+        result["ema_spread_10_20"],
+        result["close_to_ema_50"],
+        result["atr_pct"],
+    ]
+    converted_features = [
+        pd.to_numeric(series, errors="coerce")
+        for series in raw_features
+    ]
+    for raw, converted in zip(raw_features, converted_features):
+        if (raw.notna() & converted.isna()).any():
+            raise ValueError("Feature values must be numeric or missing")
+        if np.isinf(converted.to_numpy(dtype=float)).any():
             raise ValueError("Feature values cannot contain infinity")
+
+    spread, price_position, atr_pct = converted_features
 
     if (atr_pct.dropna() < 0).any():
         raise ValueError("atr_pct cannot be negative")

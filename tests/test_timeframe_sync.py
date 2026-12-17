@@ -239,5 +239,23 @@ class TimeframeSyncTests(unittest.TestCase):
             )
 
 
+    def test_accepts_numpy_integer_decision_time(self):
+        result = aggregate_asof(
+            self.df,
+            source_timeframe="15m",
+            target_timeframe="4h",
+            as_of_ms=__import__("numpy").int64(self.start + 9 * 900000),
+        )
+        self.assertEqual(result["close"], 109)
+
+    def test_rejects_negative_source_timestamps(self):
+        invalid = self.df.copy()
+        invalid.loc[0, "timestamp"] = -900000
+        with self.assertRaisesRegex(ValueError, "non-negative integers"):
+            aggregate_asof(
+                invalid, "15m", "4h",
+                self.start + 9 * 900000,
+            )
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
