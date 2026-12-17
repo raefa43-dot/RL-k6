@@ -223,5 +223,45 @@ class HardeningRegressionTests(unittest.TestCase):
                 registry.get("safe")
 
 
+class AuditRegressionTests(unittest.TestCase):
+    def test_entry_rules_reject_non_boolean_votes(self):
+        frame = pd.DataFrame({"close": [1, 2]})
+        with self.assertRaisesRegex(ValueError, "boolean or missing"):
+            combine_entry_rules(frame, [lambda data: pd.Series(["False", "True"], index=data.index)])
+
+    def test_exit_rules_reject_non_finite_inputs(self):
+        frame = pd.DataFrame({
+            "entry_price": [100.0], "close": [101.0], "holding_bars": [1]
+        })
+        invalid = frame.copy()
+        invalid.loc[0, "close"] = float("inf")
+        with self.assertRaisesRegex(ValueError, "finite and positive"):
+            evaluate_exit_rules(invalid, stop_loss_pct=5)
+        with self.assertRaisesRegex(ValueError, "finite and positive"):
+            evaluate_exit_rules(frame, take_profit_pct=float("inf"))
+        invalid = frame.copy()
+        invalid.loc[0, "holding_bars"] = float("inf")
+        with self.assertRaisesRegex(ValueError, "holding_bars"):
+            evaluate_exit_rules(invalid, max_holding_bars=3)
+
+    def test_zero_baseline_retraining_result_is_json_safe(self):
+        decision = should_retrain(
+            {"accuracy": .8, "log_loss": .1},
+            {"accuracy": .8, "log_loss": 0.0},
+        )
+        self.assertTrue(decision["retrain"])
+        self.assertIsNone(decision["log_loss_ratio"])
+        json.dumps(decision, allow_nan=False)
+
+    def test_risk_manager_rejects_projected_exposure_overflow(self):
+        manager = RiskManager(max_risk_fraction=.5, max_gross_exposure_fraction=10)
+        with self.assertRaisesRegex(ValueError, "projected gross exposure"):
+            manager.evaluate(
+                1e308, 1e308, 5e307,
+                [{"symbol": "X", "quantity": 1.6e308}],
+                {"X": 1.0}, [1e308],
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
