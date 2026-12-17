@@ -143,6 +143,25 @@ class ExtendedSubsystemTests(unittest.TestCase):
         self.assertEqual(monitor_forecast_quality({"accuracy":.7,"log_loss":.8},{"accuracy":.7,"log_loss":.8})["status"],"stable")
         self.assertEqual(summarize_equity([100,110,105])["observations"],3)
 
+    def test_gpu_matrix_compute_cpu_fallback_matches_numpy(self):
+        import numpy as np
+        from engines.gpu_compute.gpu_manager import GPUManager
+        manager = GPUManager({"backend": "numpy", "available": False, "device_count": 0})
+        left = np.array([[1.0, 2.0], [3.0, 4.0]])
+        right = np.array([[5.0], [6.0]])
+        result, info = manager.multiply(left, right)
+        np.testing.assert_allclose(result, np.matmul(left, right))
+        self.assertEqual(info, {"backend": "numpy", "accelerated": False})
+
+    def test_gpu_matrix_compute_rejects_invalid_shapes_and_nonfinite(self):
+        import numpy as np
+        from engines.gpu_compute.backend import matrix_multiply
+        cpu = {"backend": "numpy", "available": False}
+        with self.assertRaisesRegex(ValueError, "dimensions"):
+            matrix_multiply([[1, 2]], [[1, 2]], backend=cpu)
+        with self.assertRaisesRegex(ValueError, "finite"):
+            matrix_multiply([[float("inf")]], [[1]], backend=cpu)
+
     def test_gpu_manager_cpu_fallback(self):
         from engines.gpu_compute.gpu_manager import GPUManager
         manager=GPUManager()
