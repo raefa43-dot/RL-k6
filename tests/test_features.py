@@ -129,6 +129,14 @@ class FeatureEngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_features(self.df, "5m")
 
+    def test_boolean_values_are_rejected_in_all_ohlcv_columns(self):
+        for column in ("timestamp", "open", "high", "low", "close", "volume"):
+            with self.subTest(column=column):
+                invalid = self.df.copy()
+                invalid.loc[10, column] = True
+                with self.assertRaisesRegex(ValueError, "Boolean values"):
+                    build_features(invalid, "15m")
+
     def test_invalid_prices_are_rejected(self):
         invalid = self.df.copy()
         invalid.loc[10, "low"] = invalid.loc[10, "high"] + 1
