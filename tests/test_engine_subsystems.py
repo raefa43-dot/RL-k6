@@ -1,0 +1,114 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import pandas as pd
+
+from engines.model_management.versioning import next_version, parse_version
+from engines.model_management.validation import validate_model_report
+from engines.model_management.retraining import should_retrain
+from engines.strategy_engine.registry import StrategyRegistry
+from engines.strategy_engine.entry_rules import combine_entry_rules
+from engines.strategy_engine.exit_rules import evaluate_exit_rules
+from engines.strategy_engine.optimizer import parameter_grid
+from engines.risk_portfolio.position_sizing import calculate_position_size
+from engines.risk_portfolio.exposure import calculate_exposure
+from engines.risk_portfolio.drawdown import assess_drawdown
+from engines.risk_portfolio.risk_manager import RiskManager
+from engines.news_sentiment.normalizer import normalize_headlines
+from engines.news_sentiment.sentiment import score_headline
+from engines.news_sentiment.event_impact import classify_event
+from engines.optimization.walk_forward import walk_forward_splits
+from engines.optimization.search import evaluate_parameter_grid
+from engines.monitoring.health import health_snapshot
+from engines.monitoring.data_quality import inspect_ohlcv
+from engines.monitoring.alerts import AlertManager
+from engines.gpu_compute.backend import detect_backend
+from engines.gpu_compute.batching import iter_batches
+from engines.research.experiments import ExperimentTracker
+from engines.research.comparison import rank_experiments
+
+class ModelManagementTests(unittest.TestCase):
+    def test_versions(self):
+        self.assertEqual(next_version("1.2.9"), "1.2.10")
+        self.assertEqual(next_version("1.2.9", "minor"), "1.3.0")
+        with self.assertRaises(ValueError): parse_version("v1.2")
+
+    def test_validation_requires_oos_metrics(self):
+        report={"test_metrics":{"rows":50,"accuracy":.7,"balanced_accuracy":.6,"macro_f1":.6,"log_loss":.8,"brier_score":.4}}
+        self.assertTrue(validate_model_report(report)["approved"])
+        with self.assertRaises(ValueError): validate_model_report({"training_metrics":report["test_metrics"]})
+
+    def test_retraining_policy(self):
+        decision=should_retrain({"accuracy":.6,"log_loss":1.3},{"accuracy":.7,"log_loss":1.0})
+        self.assertTrue(decision["retrain"])
+
+class StrategyTests(unittest.TestCase):
+    def test_registry_and_votes(self):
+        registry=StrategyRegistry(); registry.register("positive",lambda frame: frame.close.gt(0))
+        frame=pd.DataFrame({"close":[1,-1,2]})
+        self.assertEqual(registry.evaluate("positive",frame).tolist(),[True,False,True])
+        result=combine_entry_rules(frame,[lambda x:x.close.gt(0),lambda x:x.close.gt(1)],2)
+        self.assertEqual(result.tolist(),[False,False,True])
+
+    def test_exit_and_parameter_grid(self):
+        frame=pd.DataFrame({"entry_price":[100,100],"close":[94,108],"holding_bars":[1,2]})
+        self.assertEqual(evaluate_exit_rules(frame,stop_loss_pct=5,take_profit_pct=7).tolist(),[True,True])
+        self.assertEqual(len(parameter_grid({"a":[1,2],"b":[3,4]})),4)
+        with self.assertRaises(ValueError): parameter_grid({"a":range(100)},max_combinations=2)
+
+class RiskTests(unittest.TestCase):
+    def test_position_and_exposure(self):
+        sizing=calculate_position_size(1000,100,95,.01)
+        self.assertAlmostEqual(sizing["risk_amount"],10)
+        exposure=calculate_exposure([{"symbol":"X","quantity":2}],{"X":50})
+        self.assertEqual(exposure["gross_exposure"],100)
+
+    def test_drawdown_and_gate(self):
+        self.assertTrue(assess_drawdown([100,90,80],15)["breached"])
+        manager=RiskManager(max_gross_exposure_fraction=2)
+        result=manager.evaluate(1000,100,95,[],{},[1000,1000])
+        self.assertTrue(result["approved"])
+        self.assertFalse(result["live_orders"])
+
+class NewsTests(unittest.TestCase):
+    def test_normalize_and_score(self):
+        items=normalize_headlines([{"title":"Bitcoin bullish growth","url":"https://example.com/a"},{"title":"bad","url":"http://example.com"}])
+        self.assertEqual(len(items),1)
+        self.assertEqual(score_headline(items[0]["title"])["label"],"positive")
+        self.assertFalse(classify_event("routine market update")["risk_flag"])
+        self.assertTrue(classify_event("exchange hack exploit")["risk_flag"])
+
+class OptimizationTests(unittest.TestCase):
+    def test_walk_forward_and_search(self):
+        splits=walk_forward_splits(100,50,20,10,10)
+        self.assertEqual(splits[0],{"train":(0,50),"validation":(50,70),"test":(70,80)})
+        result=evaluate_parameter_grid({"x":[1,2]},lambda p:{"score":p["x"]})
+        self.assertEqual(result["best"]["parameters"],{"x":2})
+
+class MonitoringTests(unittest.TestCase):
+    def test_health_alerts(self):
+        self.assertEqual(health_snapshot({"ok":lambda:True})["status"],"ok")
+        alerts=AlertManager(); alerts.raise_alert("data","warning","stale")
+        self.assertEqual(len(alerts.active()),1); self.assertTrue(alerts.resolve("data"))
+
+    def test_ohlcv_quality(self):
+        frame=pd.DataFrame({"timestamp":[1,2],"open":[10,11],"high":[12,13],"low":[9,10],"close":[11,12],"volume":[1,2]})
+        self.assertTrue(inspect_ohlcv(frame)["acceptable"])
+
+class ComputeResearchTests(unittest.TestCase):
+    def test_batches_backend(self):
+        self.assertEqual(list(iter_batches([1,2,3],2)),[[1,2],[3]])
+        self.assertIn(detect_backend()["backend"],["numpy","cupy","torch"])
+
+    def test_experiment_ledger(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tracker=ExperimentTracker(Path(directory)/"experiments.jsonl")
+            tracker.log("trial",{"x":1},{"accuracy":.5})
+            rows=tracker.read()
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rank_experiments(rows,"accuracy")[0]["value"],.5)
+
+if __name__ == "__main__":
+    unittest.main()
