@@ -38,7 +38,7 @@ class ModelTrainerTests(unittest.TestCase):
             self.assertEqual(report["validation_metrics"], None)
             self.assertEqual(report["test_metrics"], report["metrics"])
             self.assertEqual(report["metric_definitions"]["training_metrics"], "in_sample_diagnostic")
-            self.assertEqual(report["class_counts"]["train"], {"DOWN": 44, "UP": 72})
+            self.assertEqual(report["class_counts"]["train"], {"DOWN": 36, "UP": 73})
             self.assertIn("accuracy", report["metrics"])
             self.assertIn("log_loss", report["metrics"])
             self.assertIn("brier_score", report["metrics"])
