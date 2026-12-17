@@ -260,6 +260,18 @@ class TimeframeSyncTests(unittest.TestCase):
                         self.start + 9 * 900000,
                     )
 
+    def test_invalid_future_ohlcv_is_ignored_until_candle_closes(self):
+        future = self.df.copy()
+        future.loc[10, "open"] = True
+
+        result = aggregate_asof(
+            future, "15m", "4h",
+            self.start + 9 * 900000,
+        )
+
+        self.assertEqual(result["close"], 109)
+        self.assertEqual(result["source_candles"], 9)
+
     def test_duplicate_source_columns_are_rejected(self):
         invalid = self.df.copy()
         invalid["close_copy"] = invalid["close"]
