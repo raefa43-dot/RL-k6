@@ -13,6 +13,7 @@ from data.exchange import create_exchange, load_spot_markets, check_symbols
 from data.pipeline import update_market_data
 from data.storage import load_candles
 from engines.market_signal import analyze_market
+from engines.monitoring.data_monitor import check_market_data
 
 
 def _json_value(value):
@@ -28,6 +29,17 @@ def _market_result(symbol, timeframe):
 
     if candles.empty:
         raise ValueError("No closed candles available")
+
+    quality = check_market_data(candles)
+    if quality["status"] != "ok":
+        return {
+            "symbol": symbol,
+            "timeframe": timeframe,
+            "status": "invalid_data",
+            "data_quality": quality,
+            "message": "Market data rejected before analysis",
+            "closed_candles": int(len(candles)),
+        }
 
     analysis = analyze_market(candles, timeframe)
     classified = analysis["enriched"]
@@ -89,6 +101,7 @@ def _market_result(symbol, timeframe):
         "resistance_20": _json_value(last["resistance_20"]),
         "volume_ratio_20": _json_value(last["volume_ratio_20"]),
         "closed_candles": int(len(candles)),
+        "data_quality": quality,
         "candles": [
             {
                 "timestamp": int(row["timestamp"]),
@@ -244,12 +257,13 @@ def main():
                     update_status.get("catch_up_complete")
                     if update_status else None
                 )
-                if update_state == "FAILED":
-                    result["status"] = "stale"
-                elif update_state == "PARTIAL":
-                    result["status"] = "catching_up"
-                else:
-                    result["status"] = "ok"
+                if result.get("status") != "invalid_data":
+                    if update_state == "FAILED":
+                        result["status"] = "stale"
+                    elif update_state == "PARTIAL":
+                        result["status"] = "catching_up"
+                    else:
+                        result["status"] = "ok"
                 market_results.append(result)
             except Exception as exc:
                 market_results.append({
