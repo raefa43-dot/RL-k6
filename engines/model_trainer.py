@@ -192,7 +192,7 @@ class ProbabilisticClassifier:
 
 
 def _metrics(model, features, targets):
-    actual = _validate_labels(targets).to_numpy()
+    actual = _validate_labels(targets, minimum_rows=1).to_numpy()
     probabilities = model.predict_proba(features)
     predicted = np.asarray(model.classes_, dtype=object)[probabilities.argmax(axis=1)]
     class_index = {name: index for index, name in enumerate(model.classes_)}
