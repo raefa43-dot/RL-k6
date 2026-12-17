@@ -1,3 +1,5 @@
+import numbers
+
 import numpy as np
 import pandas as pd
 
@@ -20,17 +22,28 @@ def build_forecast_targets(
     if missing:
         raise ValueError(f"Missing required columns: {sorted(missing)}")
 
-    if isinstance(horizon, bool) or not isinstance(horizon, int) or horizon < 1:
+    if isinstance(horizon, bool) or not isinstance(horizon, numbers.Integral) or horizon < 1:
         raise ValueError("horizon must be a positive integer")
+    horizon = int(horizon)
 
+    validated_costs = {}
     for name, value in (
         ("fee_rate", fee_rate),
         ("slippage_rate", slippage_rate),
     ):
-        if not np.isfinite(value) or value < 0:
-            raise ValueError(f"{name} must be finite and non-negative")
+        if isinstance(value, (bool, np.bool_)):
+            raise ValueError(f"{name} must be a finite non-negative number")
+        try:
+            numeric_value = float(value)
+        except (TypeError, ValueError, OverflowError):
+            raise ValueError(f"{name} must be a finite non-negative number") from None
+        if not np.isfinite(numeric_value) or numeric_value < 0:
+            raise ValueError(f"{name} must be a finite non-negative number")
+        validated_costs[name] = numeric_value
 
-    threshold = 2.0 * (float(fee_rate) + float(slippage_rate))
+    fee_rate = validated_costs["fee_rate"]
+    slippage_rate = validated_costs["slippage_rate"]
+    threshold = 2.0 * (fee_rate + slippage_rate)
     if threshold >= 1:
         raise ValueError("Round-trip cost threshold must be below 1")
 
@@ -39,8 +52,11 @@ def build_forecast_targets(
     timestamps = pd.to_numeric(result["timestamp"], errors="coerce")
     closes = pd.to_numeric(result["close"], errors="coerce")
 
-    if not np.isfinite(timestamps.to_numpy(dtype=float)).all():
+    timestamp_values = timestamps.to_numpy(dtype=float)
+    if not np.isfinite(timestamp_values).all():
         raise ValueError("timestamps must be finite numeric values")
+    if (timestamp_values < 0).any() or (timestamp_values % 1 != 0).any():
+        raise ValueError("timestamps must be non-negative integers")
 
     if timestamps.duplicated().any() or not timestamps.is_monotonic_increasing:
         raise ValueError("timestamps must be strictly increasing")
