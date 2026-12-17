@@ -136,7 +136,7 @@ class ProbabilisticClassifier:
             if not isinstance(validation_data, (tuple, list)) or len(validation_data) != 2:
                 raise ValueError("validation_data must be a (features, targets) pair")
             validation_features = self._as_frame(validation_data[0])
-            validation_labels = _validate_labels(validation_data[1])
+            validation_labels = _validate_labels(validation_data[1], minimum_rows=1)
             if len(validation_features) != len(validation_labels):
                 raise ValueError("validation features and targets must be aligned")
             unknown = set(validation_labels).difference(self.classes_)
