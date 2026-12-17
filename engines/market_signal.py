@@ -16,10 +16,20 @@ def generate_market_signal(features):
     """Generate a causal research-only directional reading, not a trade instruction."""
     if not isinstance(features, pd.DataFrame) or features.empty:
         raise ValueError("A non-empty feature DataFrame is required")
+    if features.columns.has_duplicates:
+        raise ValueError("Feature columns must be unique")
+    if not features.index.is_unique:
+        raise ValueError("Feature index must be unique")
     missing = set(REQUIRED_COLUMNS) - set(features.columns)
     if missing:
         raise ValueError(f"Missing features: {sorted(missing)}")
     result = features.copy()
+    boolean_columns = ["timestamp", *NUMERIC_COLUMNS]
+    for column in boolean_columns:
+        if result[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(f"Boolean values are not valid market signal inputs: {column}")
     timestamps = pd.to_numeric(result["timestamp"], errors="coerce")
     if not np.isfinite(timestamps.to_numpy(dtype=float)).all():
         raise ValueError("Timestamps must be finite numeric values")
