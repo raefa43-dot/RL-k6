@@ -129,6 +129,12 @@ def build_forecast_dataset(
                 frame[column], errors="coerce"
             )
 
+        # Warm-up NaNs are expected, but +/- infinity must never enter
+        # a persisted training dataset as apparently valid observations.
+        frame[numeric_columns] = frame[numeric_columns].replace(
+            [np.inf, -np.inf], np.nan
+        )
+
         timestamps = pd.to_numeric(
             frame["timestamp"], errors="coerce"
         )
