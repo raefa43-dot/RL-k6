@@ -33,12 +33,23 @@ def aggregate_asof(df, source_timeframe, target_timeframe, as_of_ms):
         raise ValueError("as_of_ms must be a positive integer")
     as_of_ms = int(as_of_ms)
 
-    if df is None or df.empty:
-        raise ValueError("No source candles provided")
+    if not isinstance(df, pd.DataFrame) or df.empty:
+        raise ValueError("A non-empty source candle DataFrame is required")
+
+    if df.columns.has_duplicates:
+        raise ValueError("Source candle columns must be unique")
 
     missing = set(REQUIRED_COLUMNS) - set(df.columns)
     if missing:
         raise ValueError(f"Missing columns: {sorted(missing)}")
+
+    for column in REQUIRED_COLUMNS:
+        if df[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(
+                f"Boolean values are not valid source candle inputs: {column}"
+            )
 
     data = df[REQUIRED_COLUMNS].copy()
 
