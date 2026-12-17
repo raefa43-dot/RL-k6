@@ -117,6 +117,11 @@ def build_forecast_dataset(
                 f"{symbol}: missing dataset columns: {sorted(missing)}"
             )
 
+        if not isinstance(labeled, pd.DataFrame):
+            raise TypeError(f"{symbol}: forecast pipeline must return a DataFrame")
+        if labeled.columns.duplicated().any():
+            raise ValueError(f"{symbol}: duplicate dataset columns")
+
         frame = labeled[required].copy()
 
         numeric_columns = [
@@ -135,13 +140,22 @@ def build_forecast_dataset(
             [np.inf, -np.inf], np.nan
         )
 
-        timestamps = pd.to_numeric(
-            frame["timestamp"], errors="coerce"
-        )
+        raw_timestamps = frame["timestamp"]
+        if raw_timestamps.map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(f"{symbol}: invalid timestamps")
+
+        timestamps = pd.to_numeric(raw_timestamps, errors="coerce")
+        timestamp_values = timestamps.to_numpy(dtype=float)
+        int64_limit = float(2**63)
 
         if (
             timestamps.isna().any()
-            or not np.isfinite(timestamps.to_numpy(dtype=float)).all()
+            or not np.isfinite(timestamp_values).all()
+            or (timestamp_values < 0).any()
+            or (timestamp_values % 1 != 0).any()
+            or (timestamp_values >= int64_limit).any()
         ):
             raise ValueError(f"{symbol}: invalid timestamps")
 
