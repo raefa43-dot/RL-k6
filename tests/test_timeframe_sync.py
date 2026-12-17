@@ -262,6 +262,7 @@ class TimeframeSyncTests(unittest.TestCase):
 
     def test_invalid_future_ohlcv_is_ignored_until_candle_closes(self):
         future = self.df.copy()
+        future["open"] = future["open"].astype(object)
         future.loc[10, "open"] = True
 
         result = aggregate_asof(
