@@ -16,9 +16,10 @@ class ForecastEvaluationTests(unittest.TestCase):
         self.assertEqual(report["rows"], 4)
         self.assertEqual(report["accuracy"], 0.75)
         self.assertEqual(report["balanced_accuracy"], 0.75)
-        self.assertAlmostEqual(report["macro_precision"], 0.75)
+        # DOWN precision=1.0; UP precision=2/3 for this confusion matrix.
+        self.assertAlmostEqual(report["macro_precision"], 5 / 6)
         self.assertAlmostEqual(report["macro_recall"], 0.75)
-        self.assertAlmostEqual(report["macro_f1"], 0.75)
+        self.assertAlmostEqual(report["macro_f1"], 11 / 15)
         self.assertAlmostEqual(report["log_loss"], -np.log(0.9 * 0.4 * 0.8 * 0.7) / 4)
         self.assertEqual(report["per_class"]["DOWN"]["support"], 2)
         self.assertEqual(report["per_class"]["UP"]["support"], 2)
