@@ -7,13 +7,14 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from config.markets import SYMBOLS
+from config.markets import SYMBOLS, REFERENCE_SYMBOL
 from config.settings import TIMEFRAMES, REPORTS_DIR
 from data.exchange import create_exchange, load_spot_markets, check_symbols
 from data.pipeline import update_market_data
 from data.storage import load_candles
 from engines.market_signal import analyze_market
 from engines.monitoring.data_monitor import check_market_data
+from engines.market_indicators import fetch_fear_greed, calculate_relative_strength
 
 
 def _json_value(value):
@@ -274,6 +275,10 @@ def main():
                 })
 
     news = fetch_market_news()
+    fear_greed = fetch_fear_greed()
+    relative_strength = calculate_relative_strength(
+        market_results, reference_symbol=REFERENCE_SYMBOL, lookback=20
+    )
 
     success_count = sum(item["status"] == "ok" for item in market_results)
     expected_count = len(SYMBOLS) * len(TIMEFRAMES)
@@ -293,6 +298,8 @@ def main():
         "data_updates": update_results,
         "results": market_results,
         "news": news,
+        "fear_greed": fear_greed,
+        "relative_strength": relative_strength,
     }
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
