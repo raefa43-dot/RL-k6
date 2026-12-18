@@ -9,11 +9,31 @@ EVENTS={
 "regulatory":{"terms":("sec lawsuit","regulatory approval","crypto regulation","ban","sanctions","تنظيم","حظر","عقوبات"),"risk":"high","channels":("market_access","legal_risk")},
 "security_incident":{"terms":("hack","exploit","breach","ransomware","اختراق","ثغرة"),"risk":"critical","channels":("counterparty_risk","liquidity")},
 "market_stress":{"terms":("liquidation","insolvency","bankruptcy","default","crash","تصفية","إفلاس"),"risk":"critical","channels":("forced_selling","counterparty_risk")}}
+def _institutional_terms(text):
+    words=set(text.replace("-"," ").split())
+    matched=[]
+    if "etf" in words and words.intersection({"inflow","inflows","outflow","outflows","flow","flows"}):
+        matched.append("etf fund flow")
+    if words.intersection({"institutional","institutions","institution"}):
+        if words.intersection({"buying","buy","bought","selling","sell","sold","flows","flow","inflow","outflow"}):
+            matched.append("institutional activity")
+    if "fund" in words and words.intersection({"flow","flows","inflow","inflows","outflow","outflows"}):
+        matched.append("fund flows")
+    return matched
 def classify_event(title):
- if not isinstance(title,str):raise TypeError("title must be a string")
- text=" ".join(title.casefold().split());matches=[]
- for name,spec in EVENTS.items():
-  terms=[term for term in spec["terms"] if term in text]
-  if terms:matches.append({"type":name,"matched_terms":terms,"risk_level":spec["risk"],"transmission_channels":list(spec["channels"])})
- rank={"none":0,"medium":2,"high":3,"critical":4};risk=max((m["risk_level"] for m in matches),key=lambda x:rank[x],default="none")
- return {"event_types":[m["type"] for m in matches],"events":matches,"risk_level":risk,"risk_flag":risk in ("high","critical"),"requires_review":risk in ("high","critical"),"confidence":min(1,.45+.15*len(matches)) if matches else 0.0,"automated_trade_action":False}
+    if not isinstance(title,str):raise TypeError("title must be a string")
+    text=" ".join(title.casefold().split());matches=[]
+    for name,spec in EVENTS.items():
+        terms=[term for term in spec["terms"] if term in text]
+        if name=="institutional_flows":terms.extend(_institutional_terms(text))
+        if name=="whale_activity":
+            words=set(text.replace("-"," ").split())
+            if "whale" in words and words.intersection({"transfer","transfers","moving","moves","deposit","deposits","withdrawal","withdrawals"}):
+                terms.append("whale transaction")
+        if terms:matches.append({"type":name,"matched_terms":sorted(set(terms)),"risk_level":spec["risk"],"transmission_channels":list(spec["channels"])})
+    rank={"none":0,"medium":2,"high":3,"critical":4}
+    risk=max((m["risk_level"] for m in matches),key=lambda x:rank[x],default="none")
+    return {"event_types":[m["type"] for m in matches],"events":matches,"risk_level":risk,
+            "risk_flag":risk in ("high","critical"),"requires_review":risk in ("high","critical"),
+            "confidence":min(1,.45+.15*len(matches)) if matches else 0.0,
+            "automated_trade_action":False}
