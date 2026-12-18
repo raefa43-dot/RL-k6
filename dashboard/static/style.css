@@ -38,3 +38,32 @@ footer{min-height:46px;display:flex;align-items:center;gap:9px;color:#6f7f8a;fon
 .research-page .lower-workspace{margin-top:18px;border-top:1px solid #29343d}
 .research-page footer{margin-top:8px}
 @media(max-width:600px){.research-page{padding:14px 8px 0}.research-page-head{align-items:flex-start;flex-direction:column}.research-page-head h1{font-size:16px}.research-page-nav{width:100%}.research-page-nav a{flex:1;text-align:center}}
+
+
+/* Market sentiment and BTC-relative strength indicators */
+.market-indicators{display:grid;grid-template-columns:minmax(250px,.78fr) minmax(0,1.6fr);gap:14px;margin:16px 0;border-top:1px solid #29343d;border-bottom:1px solid #29343d;padding:14px 0}
+.indicator-panel{min-width:0;padding:4px 12px}
+.fear-greed-panel{border-left:1px solid #29343d}
+.indicator-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.indicator-panel-head small{display:block;color:#738795;font-size:8px;letter-spacing:.8px}
+.indicator-panel-head h2{font-size:12px;color:#d8e2e8;margin:5px 0 0}
+.indicator-state{font-size:8px;color:#8da0ad;white-space:nowrap}
+.fear-greed-reading{display:flex;align-items:baseline;gap:10px;margin:16px 0 10px}
+.fear-greed-reading b{font-size:35px;line-height:1;color:#e4edf0;font-variant-numeric:tabular-nums}
+.fear-greed-reading span{font-size:11px;color:#d5bd82}
+.fear-greed-track{height:9px;border-radius:8px;background:linear-gradient(90deg,#df5365 0%,#d88a54 28%,#c8b76b 50%,#69b88c 75%,#16a879 100%);overflow:hidden;position:relative}
+.fear-greed-track>span{display:block;height:100%;width:0;background:#e8edf0;opacity:.92;border-left:2px solid #101820;transition:width .25s ease}
+.fear-greed-scale{display:flex;justify-content:space-between;gap:5px;margin-top:7px;color:#7f909c;font-size:7px}
+.indicator-panel p{font-size:8px;color:#778995;line-height:1.7;margin:10px 0 0}
+.relative-strength-wrap{overflow-x:auto;margin-top:12px}
+.relative-strength-table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:9px}
+.relative-strength-table th,.relative-strength-table td{padding:8px 9px;text-align:right;border-bottom:1px solid #26343e}
+.relative-strength-table th{font-size:8px;color:#8497a4;font-weight:500}
+.relative-strength-table td{color:#c8d3da;font-variant-numeric:tabular-nums}
+.relative-strength-table tbody tr:last-child td{border-bottom:0}
+.relative-strength-table .positive{color:#39c99b}
+.relative-strength-table .negative{color:#f07883}
+.relative-strength-table .neutral{color:#d5bd82}
+.relative-strength-table .reference{color:#89b8e8}
+@media(max-width:850px){.market-indicators{grid-template-columns:1fr}.fear-greed-panel{border-left:0;border-bottom:1px solid #29343d;padding-bottom:15px}.relative-strength-panel{padding-top:7px}}
+@media(max-width:600px){.market-indicators{gap:8px;margin:10px 0;padding:10px 0}.indicator-panel{padding-right:5px;padding-left:5px}.indicator-panel-head h2{font-size:10px}.fear-greed-reading{margin:12px 0 8px}.fear-greed-reading b{font-size:29px}.relative-strength-table{font-size:8px}.relative-strength-table th,.relative-strength-table td{padding:7px 6px}.indicator-panel p{font-size:7px}}
