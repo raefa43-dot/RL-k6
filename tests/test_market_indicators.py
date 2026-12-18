@@ -42,6 +42,19 @@ class FearGreedTests(unittest.TestCase):
                 "timestamp": str(int(now.timestamp()) + 600),
             }]}, now=now)
 
+    def test_rejects_fractional_timestamp_and_naive_now(self):
+        now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+        with self.assertRaisesRegex(ValueError, "timestamp"):
+            parse_fear_greed({"data": [{
+                "value": "50", "value_classification": "Neutral",
+                "timestamp": str(int(now.timestamp())) + ".5",
+            }]}, now=now)
+        with self.assertRaisesRegex(ValueError, "timezone-aware"):
+            parse_fear_greed({"data": [{
+                "value": "50", "value_classification": "Neutral",
+                "timestamp": str(int(now.timestamp())),
+            }]}, now=datetime(2026, 12, 18, 12))
+
 
 class RelativeStrengthTests(unittest.TestCase):
     @staticmethod
@@ -79,6 +92,45 @@ class RelativeStrengthTests(unittest.TestCase):
     def test_rejects_invalid_lookback(self):
         with self.assertRaises(ValueError):
             calculate_relative_strength([], lookback=True)
+
+    def test_requires_healthy_benchmark(self):
+        start = 1_700_000_000_000
+        rows = [
+            {"symbol": "BTC/USDT", "timeframe": "15m", "status": "stale",
+             "candles": self.candles(start, [100, 101, 102])},
+            {"symbol": "ETH/USDT", "timeframe": "15m", "status": "ok",
+             "candles": self.candles(start, [50, 51, 52])},
+        ]
+        result = calculate_relative_strength(rows, lookback=2)
+        self.assertEqual(result[0]["status"], "insufficient_data")
+
+    def test_rejects_ambiguous_duplicate_and_fractional_timestamps(self):
+        start = 1_700_000_000_000
+        btc = self.candles(start, [100, 101, 102])
+        btc[1]["timestamp"] = str(start + 900000) + ".5"
+        eth = self.candles(start, [50, 51, 52])
+        rows = [
+            {"symbol": "BTC/USDT", "timeframe": "15m", "status": "ok", "candles": btc},
+            {"symbol": "ETH/USDT", "timeframe": "15m", "status": "ok", "candles": eth},
+        ]
+        self.assertEqual(calculate_relative_strength(rows, lookback=2)[0]["status"], "insufficient_data")
+        btc = self.candles(start, [100, 101, 102])
+        btc[2]["timestamp"] = btc[1]["timestamp"]
+        rows[0]["candles"] = btc
+        self.assertEqual(calculate_relative_strength(rows, lookback=2)[0]["status"], "insufficient_data")
+
+    def test_duplicate_market_result_keys_are_not_silently_overwritten(self):
+        start = 1_700_000_000_000
+        rows = [
+            {"symbol": "BTC/USDT", "timeframe": "15m", "status": "ok",
+             "candles": self.candles(start, [100, 101, 102])},
+            {"symbol": "BTC/USDT", "timeframe": "15m", "status": "ok",
+             "candles": self.candles(start, [100, 101, 102])},
+            {"symbol": "ETH/USDT", "timeframe": "15m", "status": "ok",
+             "candles": self.candles(start, [50, 51, 52])},
+        ]
+        result = calculate_relative_strength(rows, lookback=2)
+        self.assertEqual(result[0]["status"], "insufficient_data")
 
 
 if __name__ == "__main__":
