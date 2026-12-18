@@ -20,6 +20,20 @@
     <div class="last-price"><small>آخر إغلاق متاح · USDT</small><b id="selected-price">—</b></div>
     <div class="instrument-meta"><span>الفاصل</span><select id="timeframe"><option value="15m">15m</option><option value="30m">30m</option><option value="1h">1h</option><option value="4h">4h</option></select><span class="closed-tag">● شموع مغلقة فقط</span></div>
   </section>
+  <section class="market-indicators" aria-label="مؤشرات معنويات السوق والقوة النسبية">
+    <article class="indicator-panel fear-greed-panel">
+      <div class="indicator-panel-head"><div><small>CRYPTO MARKET SENTIMENT</small><h2>مؤشر الخوف والطمع</h2></div><span id="fear-greed-status" class="indicator-state">بانتظار البيانات</span></div>
+      <div class="fear-greed-reading"><b id="fear-greed-value">—</b><span id="fear-greed-classification">لا توجد قراءة</span></div>
+      <div class="fear-greed-track" role="meter" aria-label="مؤشر الخوف والطمع" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="fear-greed-meter"><span id="fear-greed-fill"></span></div>
+      <div class="fear-greed-scale"><span>خوف شديد · 0</span><span>محايد · 50</span><span>طمع شديد · 100</span></div>
+      <p id="fear-greed-updated">المصدر: Alternative.me · لم تصل قراءة بعد</p>
+    </article>
+    <article class="indicator-panel relative-strength-panel" id="comparison">
+      <div class="indicator-panel-head"><div><small>BTC RELATIVE PERFORMANCE</small><h2>مقارنة اتجاه العملات مع البيتكوين</h2></div><span class="indicator-state">آخر 20 شمعة مغلقة</span></div>
+      <div class="relative-strength-wrap"><table class="relative-strength-table"><thead><tr><th>العملة</th><th>أداء العملة</th><th>أداء BTC</th><th>الفرق</th><th>القراءة</th></tr></thead><tbody id="relative-strength-rows"><tr><td colspan="5">بانتظار بيانات المقارنة</td></tr></tbody></table></div>
+      <p id="relative-strength-note">المقارنة تستخدم أوقات الإغلاق المشتركة لكل عملة مع BTC وعلى الفاصل المحدد.</p>
+    </article>
+  </section>
   <section class="workspace">
     <aside class="watch-column">
       <div class="panel-title"><div><small>WATCHLIST</small><h2>الأصول</h2></div><span id="coin-count">—</span></div>
