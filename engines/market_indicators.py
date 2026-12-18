@@ -33,7 +33,10 @@ def parse_fear_greed(payload, now=None):
         raise ValueError("Fear & Greed timestamp is invalid") from exc
     if str(timestamp) != str(raw_timestamp).strip() or timestamp <= 0:
         raise ValueError("Fear & Greed timestamp is invalid")
-    published = datetime.fromtimestamp(timestamp, tz=timezone.utc)
+    try:
+        published = datetime.fromtimestamp(timestamp, tz=timezone.utc)
+    except (OverflowError, OSError, ValueError) as exc:
+        raise ValueError("Fear & Greed timestamp is out of range") from exc
     current = now or datetime.now(timezone.utc)
     if current.tzinfo is None:
         raise ValueError("now must be timezone-aware")
@@ -57,6 +60,8 @@ def parse_fear_greed(payload, now=None):
 def fetch_fear_greed(timeout=8, now=None):
     """Fetch the public Fear & Greed index; failures are isolated from market data."""
     try:
+        if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("timeout must be a positive finite number")
         request = Request(
             FEAR_GREED_URL,
             headers={"User-Agent": "RL-k6-MarketResearch/1.0", "Accept": "application/json"},
@@ -79,24 +84,27 @@ def fetch_fear_greed(timeout=8, now=None):
 
 
 def _valid_close_series(candles):
-    if not isinstance(candles, list):
+    """Return a timestamp map; reject the entire series on ambiguous candle data."""
+    if not isinstance(candles, list) or not candles:
         return {}
     values = {}
     for candle in candles:
         if not isinstance(candle, dict):
-            continue
-        timestamp = candle.get("timestamp")
+            return {}
+        raw_timestamp = candle.get("timestamp")
         close = candle.get("close")
-        if isinstance(timestamp, bool) or isinstance(close, bool):
-            continue
+        if isinstance(raw_timestamp, bool) or isinstance(close, bool):
+            return {}
         try:
-            timestamp = int(timestamp)
-            close = float(close)
+            timestamp = int(raw_timestamp)
+            numeric_close = float(close)
         except (TypeError, ValueError, OverflowError):
-            continue
-        if timestamp <= 0 or not math.isfinite(close) or close <= 0 or timestamp in values:
-            continue
-        values[timestamp] = close
+            return {}
+        if str(timestamp) != str(raw_timestamp).strip():
+            return {}
+        if timestamp <= 0 or not math.isfinite(numeric_close) or numeric_close <= 0 or timestamp in values:
+            return {}
+        values[timestamp] = numeric_close
     return values
 
 
@@ -106,6 +114,8 @@ def calculate_relative_strength(results, reference_symbol="BTC/USDT", lookback=2
         raise ValueError("lookback must be a positive integer")
     if not isinstance(results, list):
         raise ValueError("results must be a list")
+    if not isinstance(reference_symbol, str) or not reference_symbol.strip():
+        raise ValueError("reference_symbol must be a non-empty string")
     by_key = {}
     for item in results:
         if not isinstance(item, dict):
@@ -113,19 +123,27 @@ def calculate_relative_strength(results, reference_symbol="BTC/USDT", lookback=2
         symbol, timeframe = item.get("symbol"), item.get("timeframe")
         if not isinstance(symbol, str) or not isinstance(timeframe, str):
             continue
-        by_key[(symbol, timeframe)] = item
+        key = (symbol, timeframe)
+        if key in by_key:
+            by_key[key] = None
+        else:
+            by_key[key] = item
 
-    timeframes = sorted({timeframe for _, timeframe in by_key})
+    timeframes = sorted({timeframe for symbol, timeframe in by_key if symbol != reference_symbol})
     comparisons = []
     for timeframe in timeframes:
         benchmark_item = by_key.get((reference_symbol, timeframe))
-        benchmark = _valid_close_series(benchmark_item.get("candles")) if benchmark_item else {}
+        benchmark_valid = (
+            isinstance(benchmark_item, dict)
+            and benchmark_item.get("status") == "ok"
+        )
+        benchmark = _valid_close_series(benchmark_item.get("candles")) if benchmark_valid else {}
         for (symbol, item_timeframe), item in sorted(by_key.items()):
-            if item_timeframe != timeframe:
+            if item_timeframe != timeframe or symbol == reference_symbol:
                 continue
-            asset = _valid_close_series(item.get("candles"))
+            asset = _valid_close_series(item.get("candles")) if isinstance(item, dict) and item.get("status") == "ok" else {}
             common = sorted(set(asset).intersection(benchmark))
-            if len(common) < lookback + 1 or item.get("status", "ok") != "ok":
+            if len(common) < lookback + 1:
                 comparisons.append({
                     "symbol": symbol, "timeframe": timeframe,
                     "reference_symbol": reference_symbol, "status": "insufficient_data",
