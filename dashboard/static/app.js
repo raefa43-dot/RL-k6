@@ -1,7 +1,7 @@
 const SNAPSHOT_URL="https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json";
 const $=id=>document.getElementById(id);let snapshot=null,selectedSymbol="BTC/USDT",selectedTimeframe="15m",chartBars=[],snapshotGeneratedAt=null,snapshotLoading=false;
 function renderMarketIndicators(data){
- const fear=data?.fear_greed||{},value=Number(fear.value),valid=Number.isInteger(value)&&value>=0&&value<=100;
+ const fear=data?.fear_greed||{},rawValue=fear.value,value=Number(rawValue),valid=rawValue!==null&&rawValue!==undefined&&rawValue!==""&&Number.isInteger(value)&&value>=0&&value<=100;
  const valueNode=$("fear-greed-value"),classNode=$("fear-greed-classification"),statusNode=$("fear-greed-status"),fill=$("fear-greed-fill"),meter=$("fear-greed-meter"),updated=$("fear-greed-updated");
  if(valueNode)valueNode.textContent=valid?String(value):"—";
  const classes={"Extreme Fear":"خوف شديد","Fear":"خوف","Neutral":"محايد","Greed":"طمع","Extreme Greed":"طمع شديد"};
