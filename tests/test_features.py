@@ -129,12 +129,69 @@ class FeatureEngineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_features(self.df, "5m")
 
+    def test_unhashable_timeframe_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported timeframe"):
+            build_features(self.df, ["15m"])
+
+    def test_boolean_values_are_rejected_in_all_ohlcv_columns(self):
+        for column in ("timestamp", "open", "high", "low", "close", "volume"):
+            with self.subTest(column=column):
+                invalid = self.df.astype(object).copy()
+                invalid.loc[10, column] = True
+                with self.assertRaisesRegex(ValueError, "Boolean values"):
+                    build_features(invalid, "15m")
+
     def test_invalid_prices_are_rejected(self):
         invalid = self.df.copy()
         invalid.loc[10, "low"] = invalid.loc[10, "high"] + 1
 
         with self.assertRaises(ValueError):
             build_features(invalid, "15m")
+
+    def test_duplicate_input_columns_are_rejected(self):
+        invalid = pd.concat([self.df, self.df[["close"]]], axis=1)
+        with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            build_features(invalid, "15m")
+
+    def test_duplicate_dataframe_index_is_rejected(self):
+        invalid = self.df.copy()
+        invalid.index = [0] * len(invalid)
+        with self.assertRaisesRegex(ValueError, "index must be unique"):
+            build_features(invalid, "15m")
+
+    def test_rejects_timestamp_above_int64_range(self):
+        invalid = self.df.astype({"timestamp": "object"})
+        invalid.loc[0, "timestamp"] = "9223372036854775808"
+        with self.assertRaisesRegex(ValueError, "int64 range"):
+            build_features(invalid, "15m")
+
+    def test_accepts_aligned_max_int64_timestamp(self):
+        invalid = self.df.copy()
+        invalid["timestamp"] = [
+            9223372036854000000 - (99 - i) * self.interval
+            for i in range(100)
+        ]
+        result = build_features(invalid, "15m")
+        self.assertEqual(result["timestamp"].iloc[-1], 9223372036854000000)
+
+    def test_rejects_overflow_in_calculated_features(self):
+        invalid = self.df.copy()
+        invalid.loc[10, ["open", "high", "low", "close"]] = [
+            1e-308, 1.2e-308, 0.8e-308, 1e-308
+        ]
+        invalid.loc[11, ["open", "high", "low", "close"]] = [
+            9e307, 1.2e308, 8e307, 1e308
+        ]
+        with np.errstate(over="ignore", divide="ignore", invalid="ignore"):
+            with self.assertRaisesRegex(ValueError, "non-finite values"):
+                build_features(invalid, "15m")
+
+    def test_zero_volume_window_has_zero_activity_ratio(self):
+        invalid = self.df.copy()
+        invalid["volume"] = 0
+        result = build_features(invalid, "15m")
+        self.assertTrue(result["volume_ratio_20"].iloc[:19].isna().all())
+        self.assertTrue((result["volume_ratio_20"].iloc[19:] == 0).all())
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 from engines.data_splitter import split_forecast_dataset
 from engines.model_trainer import ProbabilisticClassifier, load_model, train_model
+from engines.forecast_inference import load_forecast_model, predict_forecast
 
 class ModelTrainerTests(unittest.TestCase):
     def dataset(self, count=160):
@@ -32,6 +33,12 @@ class ModelTrainerTests(unittest.TestCase):
             self.assertEqual(report["preprocessing_fit_partition"], "train")
             self.assertEqual(report["training_rows"], len(split["train"]["features"]))
             self.assertEqual(report["metrics"]["rows"], len(split["test"]["features"]))
+            self.assertEqual(report["report_schema_version"], 2)
+            self.assertEqual(report["training_metrics"]["rows"], len(split["train"]["features"]))
+            self.assertEqual(report["validation_metrics"]["rows"], len(split["validation"]["features"]))
+            self.assertEqual(report["test_metrics"], report["metrics"])
+            self.assertEqual(report["metric_definitions"]["training_metrics"], "in_sample_diagnostic")
+            self.assertEqual(report["class_counts"]["train"], {"DOWN": 36, "UP": 73})
             self.assertIn("accuracy", report["metrics"])
             self.assertIn("log_loss", report["metrics"])
             self.assertIn("brier_score", report["metrics"])
@@ -83,6 +90,84 @@ class ModelTrainerTests(unittest.TestCase):
         model = ProbabilisticClassifier(epochs=2).fit(features, ["A", "B"])
         with self.assertRaisesRegex(ValueError, "feature columns/order"):
             model.predict_proba(pd.DataFrame({"other": [1]}))
+
+    def test_validation_partition_drives_early_stopping_and_report(self):
+        data = self.dataset(240)
+        split = split_forecast_dataset(data, horizon=3)
+        with tempfile.TemporaryDirectory() as temp:
+            result = train_model(
+                split,
+                model_path=Path(temp) / "model.pkl",
+                report_path=Path(temp) / "report.json",
+                epochs=500,
+                patience=8,
+            )
+            self.assertTrue(result["early_stopping"])
+            self.assertGreaterEqual(result["epochs_trained"], 1)
+            self.assertLessEqual(result["epochs_trained"], 500)
+            self.assertEqual(result["validation_metrics"]["rows"], len(split["validation"]["features"]))
+            self.assertEqual(result["test_metrics"]["rows"], len(split["test"]["features"]))
+            report = json.loads((Path(temp) / "report.json").read_text(encoding="utf-8"))
+            self.assertEqual(report["metrics"], report["test_metrics"])
+            self.assertEqual(report["training_metrics"]["rows"], len(split["train"]["features"]))
+            self.assertEqual(report["class_counts"]["validation"], {
+                name: int((split["validation"]["targets"]["target"] == name).sum())
+                for name in sorted(split["validation"]["targets"]["target"].unique())
+            })
+            self.assertEqual(report["preprocessing_fit_partition"], "train")
+
+
+    def test_end_to_end_train_save_load_and_forecast_inference(self):
+        split = split_forecast_dataset(self.dataset(240), horizon=3)
+        with tempfile.TemporaryDirectory() as temp:
+            model_path = Path(temp) / "forecast.pkl"
+            report_path = Path(temp) / "report.json"
+            train_model(
+                split,
+                model_path=model_path,
+                report_path=report_path,
+                epochs=300,
+                patience=12,
+            )
+            loaded = load_forecast_model(model_path)
+            forecast = predict_forecast(
+                loaded,
+                split["test"]["features"],
+                min_confidence=0.0,
+            )
+            self.assertEqual(len(forecast), len(split["test"]["features"]))
+            self.assertTrue(forecast["forecast"].isin(loaded.classes_).all())
+            self.assertTrue(np.isfinite(forecast["forecast_confidence"]).all())
+            self.assertTrue(forecast["forecast_confidence"].between(0.0, 1.0).all())
+            self.assertTrue(forecast["forecast_action"].eq("PREDICT").all())
+            self.assertFalse(forecast["live_trading"].any())
+
+    def test_rejects_misaligned_partition_features_and_targets(self):
+        split = split_forecast_dataset(self.dataset(), horizon=3)
+        split["test"]["targets"] = split["test"]["targets"].iloc[:-1].copy()
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "test features and targets must be aligned"):
+                train_model(
+                    split,
+                    model_path=Path(temp) / "model.pkl",
+                    report_path=Path(temp) / "report.json",
+                    epochs=3,
+                )
+
+    def test_rejects_validation_class_not_seen_during_training(self):
+        model = ProbabilisticClassifier(epochs=3)
+        train = pd.DataFrame({"x": [0.0, 1.0]})
+        validation = pd.DataFrame({"x": [2.0]})
+        with self.assertRaisesRegex(ValueError, "validation target classes absent"):
+            model.fit(train, ["A", "B"], validation_data=(validation, ["C"]))
+
+    def test_rejects_invalid_early_stopping_configuration(self):
+        for kwargs in (
+            {"patience": 0}, {"patience": True}, {"min_delta": -0.1},
+            {"min_delta": float("nan")}, {"min_delta": True},
+        ):
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError):
+                ProbabilisticClassifier(**kwargs)
 
 if __name__ == "__main__":
     unittest.main()

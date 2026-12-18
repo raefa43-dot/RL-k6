@@ -7,14 +7,14 @@ from pathlib import Path
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from config.markets import SYMBOLS
+from config.markets import SYMBOLS, REFERENCE_SYMBOL
 from config.settings import TIMEFRAMES, REPORTS_DIR
-from data.candle_time import filter_closed_candles
 from data.exchange import create_exchange, load_spot_markets, check_symbols
 from data.pipeline import update_market_data
 from data.storage import load_candles
-from engines.features import build_features
-from engines.market_regime import classify_market
+from engines.market_signal import analyze_market
+from engines.monitoring.data_monitor import check_market_data
+from engines.market_indicators import fetch_fear_greed, calculate_relative_strength
 
 
 def _json_value(value):
@@ -27,14 +27,26 @@ def _json_value(value):
 
 def _market_result(symbol, timeframe):
     candles = load_candles(symbol, timeframe)
-    candles = filter_closed_candles(candles, timeframe)
 
     if candles.empty:
         raise ValueError("No closed candles available")
 
-    features = build_features(candles, timeframe)
-    classified = classify_market(features)
+    quality = check_market_data(candles)
+    if quality["status"] != "ok":
+        return {
+            "symbol": symbol,
+            "timeframe": timeframe,
+            "status": "invalid_data",
+            "data_quality": quality,
+            "message": "Market data rejected before analysis",
+            "closed_candles": int(len(candles)),
+        }
+
+    analysis = analyze_market(candles, timeframe)
+    classified = analysis["enriched"]
     last = classified.iloc[-1]
+    simulation = analysis["backtest"]
+    performance = analysis["performance"]
 
     interval_close_ms = {
         "15m": 15 * 60 * 1000,
@@ -58,6 +70,23 @@ def _market_result(symbol, timeframe):
         "trend_strength": _json_value(last["trend_strength"]),
         "rsi_14": _json_value(last["rsi_14"]),
         "atr_pct": _json_value(last["atr_pct"]),
+        "market_signal": str(last["market_signal"]),
+        "signal_score": _json_value(last["signal_score"]),
+        "signal_strength": str(last["signal_strength"]),
+        "signal_status": str(last["signal_status"]),
+        "signal_reasons": list(last["signal_reasons"]),
+        "backtest_status": analysis["backtest_status"],
+        "backtest": {
+            "final_capital": _json_value(simulation["final_capital"]),
+            "total_return_pct": _json_value(simulation["total_return_pct"]),
+            "trades_count": int(simulation["trades_count"]),
+            "win_rate_pct": _json_value(simulation["win_rate_pct"]),
+            "max_drawdown_pct": _json_value(simulation["max_drawdown_pct"]),
+        },
+        "performance": {
+            key: _json_value(value) if not isinstance(value, (int, float)) or math.isfinite(value) else None
+            for key, value in performance.items()
+        },
         "ema_10": _json_value(last["ema_10"]),
         "ema_20": _json_value(last["ema_20"]),
         "ema_50": _json_value(last["ema_50"]),
@@ -73,6 +102,7 @@ def _market_result(symbol, timeframe):
         "resistance_20": _json_value(last["resistance_20"]),
         "volume_ratio_20": _json_value(last["volume_ratio_20"]),
         "closed_candles": int(len(candles)),
+        "data_quality": quality,
         "candles": [
             {
                 "timestamp": int(row["timestamp"]),
@@ -228,12 +258,13 @@ def main():
                     update_status.get("catch_up_complete")
                     if update_status else None
                 )
-                if update_state == "FAILED":
-                    result["status"] = "stale"
-                elif update_state == "PARTIAL":
-                    result["status"] = "catching_up"
-                else:
-                    result["status"] = "ok"
+                if result.get("status") != "invalid_data":
+                    if update_state == "FAILED":
+                        result["status"] = "stale"
+                    elif update_state == "PARTIAL":
+                        result["status"] = "catching_up"
+                    else:
+                        result["status"] = "ok"
                 market_results.append(result)
             except Exception as exc:
                 market_results.append({
@@ -244,6 +275,10 @@ def main():
                 })
 
     news = fetch_market_news()
+    fear_greed = fetch_fear_greed()
+    relative_strength = calculate_relative_strength(
+        market_results, reference_symbol=REFERENCE_SYMBOL, lookback=20
+    )
 
     success_count = sum(item["status"] == "ok" for item in market_results)
     expected_count = len(SYMBOLS) * len(TIMEFRAMES)
@@ -263,6 +298,8 @@ def main():
         "data_updates": update_results,
         "results": market_results,
         "news": news,
+        "fear_greed": fear_greed,
+        "relative_strength": relative_strength,
     }
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)

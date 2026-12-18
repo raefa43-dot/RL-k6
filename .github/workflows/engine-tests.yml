@@ -1,8 +1,9 @@
-name: RL-k6 Engine Tests # Runs validation on the isolated repair branch
+name: RL-k6 Engine Tests # Full-suite coverage includes integrated market-analysis paths
 
 on:
   push:
     branches:
+      - work/engine-forecast-dataset
       - engine-repair-20261217
   pull_request:
     branches:

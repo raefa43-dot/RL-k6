@@ -7,74 +7,53 @@ import dashboard.app as dashboard
 
 
 class DashboardTests(unittest.TestCase):
-
-    def test_market_api_excludes_open_candle(self):
-        interval = 15 * 60 * 1000
-        base = (1_800_000_000_000 // interval) * interval
-        fixed_now = base + 60_000
-
-        timestamps = [
-            base - 3 * interval,
-            base - 2 * interval,
-            base - interval,
-            base,
-        ]
-
-        candles = pd.DataFrame({
-            "timestamp": timestamps,
-            "open": [100.0] * 4,
-            "high": [102.0] * 4,
-            "low": [99.0] * 4,
-            "close": [101.0] * 4,
-            "volume": [10.0] * 4,
-        })
-
-        captured = {}
-
-        def fake_build_features(df, timeframe):
-            captured["timestamps"] = df["timestamp"].tolist()
-            return pd.DataFrame([{
-                "timestamp": int(df.iloc[-1]["timestamp"]),
-                "close": 101.0,
-            }])
-
-        def fake_classify_market(features):
-            return pd.DataFrame([{
-                "timestamp": features.iloc[-1]["timestamp"],
-                "close": 101.0,
-                "market_regime": "TREND",
-                "trend_regime": "UP",
-                "volatility_regime": "NORMAL",
-                "trend_strength": 0.7,
-                "rsi_14": 55.0,
-                "atr_pct": 0.01,
-            }])
-
+    def test_market_api_exposes_integrated_signal_and_backtest(self):
+        enriched = pd.DataFrame([{
+            "timestamp": 1_800_000_000_000,
+            "close": 101.0,
+            "market_regime": "TREND",
+            "trend_regime": "UPTREND",
+            "volatility_regime": "NORMAL",
+            "trend_strength": 0.7,
+            "rsi_14": 55.0,
+            "atr_pct": 0.01,
+            "market_signal": "BULLISH",
+            "signal_score": 0.42,
+            "signal_strength": "MODERATE",
+            "signal_status": "OK",
+        }])
+        analysis = {
+            "enriched": enriched,
+            "backtest_status": "ok",
+            "backtest": {
+                "final_capital": 1002.0,
+                "total_return_pct": 0.2,
+                "trades_count": 1,
+                "win_rate_pct": 100.0,
+                "max_drawdown_pct": 0.0,
+            },
+            "performance": {
+                "profit_factor": float("inf"),
+                "expectancy_per_trade": 2.0,
+                "max_consecutive_losses": 0,
+            },
+        }
         with patch.object(dashboard, "SYMBOLS", ["BTC/USDT"]), \
-             patch.object(dashboard, "load_candles", return_value=candles), \
-             patch.object(
-                 dashboard, "build_features",
-                 side_effect=fake_build_features
-             ), \
-             patch.object(
-                 dashboard, "classify_market",
-                 side_effect=fake_classify_market
-             ), \
-             patch(
-                 "data.candle_time.time.time",
-                 return_value=fixed_now / 1000
-             ):
-
-            response = dashboard.app.test_client().get(
-                "/api/market?timeframe=15m"
-            )
+             patch.object(dashboard, "load_candles", return_value=pd.DataFrame()), \
+             patch.object(dashboard, "analyze_market", return_value=analysis):
+            response = dashboard.app.test_client().get("/api/market?timeframe=15m")
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(captured["timestamps"], timestamps[:3])
-        self.assertEqual(
-            response.json["results"][0]["timestamp"],
-            timestamps[2]
-        )
+        self.assertEqual(response.json["successful_symbols"], 1)
+        result = response.json["results"][0]
+        self.assertEqual(result["market_signal"], "BULLISH")
+        self.assertEqual(result["backtest"]["trades_count"], 1)
+        self.assertIsNone(result["performance"]["profit_factor"])
+
+    def test_market_api_rejects_unsupported_timeframe(self):
+        response = dashboard.app.test_client().get("/api/market?timeframe=1d")
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json["status"], "error")
 
 
 if __name__ == "__main__":

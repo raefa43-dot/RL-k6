@@ -1,3 +1,5 @@
+import numbers
+
 import numpy as np
 import pandas as pd
 
@@ -30,24 +32,41 @@ def classify_market(features, window=200, min_periods=60):
     if not isinstance(features, pd.DataFrame) or features.empty:
         raise ValueError("A non-empty feature DataFrame is required")
 
+    if features.columns.has_duplicates:
+        raise ValueError("Feature columns must be unique")
+
+    if not features.index.is_unique:
+        raise ValueError("Feature index must be unique")
+
     if (
-        not isinstance(window, int)
-        or isinstance(window, bool)
+        not isinstance(window, numbers.Integral)
+        or isinstance(window, (bool, np.bool_))
         or window < 2
     ):
         raise ValueError("window must be an integer >= 2")
 
     if (
-        not isinstance(min_periods, int)
-        or isinstance(min_periods, bool)
+        not isinstance(min_periods, numbers.Integral)
+        or isinstance(min_periods, (bool, np.bool_))
         or min_periods < 2
         or min_periods > window
     ):
         raise ValueError("Invalid min_periods")
 
+    window = int(window)
+    min_periods = int(min_periods)
+
     missing = set(REQUIRED_FEATURES) - set(features.columns)
     if missing:
         raise ValueError(f"Missing features: {sorted(missing)}")
+
+    for column in REQUIRED_FEATURES:
+        if features[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(
+                f"Boolean values are not valid market regime inputs: {column}"
+            )
 
     result = features.copy()
 

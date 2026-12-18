@@ -6,9 +6,7 @@ from flask import Flask, render_template, jsonify, request
 from config.markets import SYMBOLS
 from config.settings import TIMEFRAMES
 from data.storage import load_candles
-from data.candle_time import filter_closed_candles
-from engines.features import build_features
-from engines.market_regime import classify_market
+from engines.market_signal import analyze_market
 
 
 app = Flask(__name__)
@@ -57,10 +55,8 @@ def market_api():
     for symbol in SYMBOLS:
         try:
             candles = load_candles(symbol, timeframe)
-            candles = filter_closed_candles(candles, timeframe)
-            features = build_features(candles, timeframe)
-            regimes = classify_market(features)
-
+            analysis = analyze_market(candles, timeframe)
+            regimes = analysis["enriched"]
             if regimes.empty:
                 raise ValueError("لا توجد نتائج كافية لتصنيف السوق")
 
@@ -86,6 +82,22 @@ def market_api():
                 "trend_strength": float(last["trend_strength"]),
                 "rsi_14": float(last["rsi_14"]),
                 "atr_pct": float(last["atr_pct"]),
+                "market_signal": str(last["market_signal"]),
+                "signal_score": float(last["signal_score"]) if pd.notna(last["signal_score"]) else None,
+                "signal_strength": str(last["signal_strength"]),
+                "signal_status": str(last["signal_status"]),
+                "backtest_status": analysis["backtest_status"],
+                "backtest": {
+                    "final_capital": analysis["backtest"]["final_capital"],
+                    "total_return_pct": analysis["backtest"]["total_return_pct"],
+                    "trades_count": analysis["backtest"]["trades_count"],
+                    "win_rate_pct": analysis["backtest"]["win_rate_pct"],
+                    "max_drawdown_pct": analysis["backtest"]["max_drawdown_pct"],
+                },
+                "performance": {
+                    key: value if not isinstance(value, (int, float)) or __import__("math").isfinite(value) else None
+                    for key, value in analysis["performance"].items()
+                },
             })
 
         except Exception as exc:

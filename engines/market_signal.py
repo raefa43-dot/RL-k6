@@ -16,10 +16,20 @@ def generate_market_signal(features):
     """Generate a causal research-only directional reading, not a trade instruction."""
     if not isinstance(features, pd.DataFrame) or features.empty:
         raise ValueError("A non-empty feature DataFrame is required")
+    if features.columns.has_duplicates:
+        raise ValueError("Feature columns must be unique")
+    if not features.index.is_unique:
+        raise ValueError("Feature index must be unique")
     missing = set(REQUIRED_COLUMNS) - set(features.columns)
     if missing:
         raise ValueError(f"Missing features: {sorted(missing)}")
     result = features.copy()
+    boolean_columns = ["timestamp", *NUMERIC_COLUMNS]
+    for column in boolean_columns:
+        if result[column].map(
+            lambda value: isinstance(value, (bool, np.bool_))
+        ).any():
+            raise ValueError(f"Boolean values are not valid market signal inputs: {column}")
     timestamps = pd.to_numeric(result["timestamp"], errors="coerce")
     if not np.isfinite(timestamps.to_numpy(dtype=float)).all():
         raise ValueError("Timestamps must be finite numeric values")
@@ -103,4 +113,110 @@ def generate_market_signal(features):
     result["signal_score"] = score
     result["signal_strength"] = strength
     result["signal_reasons"] = reasons
+    return result
+
+
+
+def attach_forecast_predictions(features, model, min_confidence=0.55):
+    """Attach validated ML forecasts to market features without creating orders."""
+    from engines.forecast_inference import predict_forecast
+
+    if not isinstance(features, pd.DataFrame) or features.empty:
+        raise ValueError("A non-empty feature DataFrame is required")
+    columns = getattr(model, "feature_columns_", None)
+    if not isinstance(columns, (list, tuple)) or not columns:
+        raise ValueError("Forecast model has no fitted feature schema")
+    missing = set(columns) - set(features.columns)
+    if missing:
+        raise ValueError(f"Forecast model features are missing: {sorted(missing)}")
+
+    model_features = features.loc[:, list(columns)]
+    metadata = features.loc[:, ["timestamp"]]
+    predictions = predict_forecast(
+        model, model_features, metadata=metadata,
+        min_confidence=min_confidence,
+    )
+    if not predictions.index.equals(features.index):
+        raise ValueError("Forecast predictions are not aligned with market features")
+    if len(predictions) != len(features):
+        raise ValueError("Forecast prediction row count does not match market features")
+
+    result = features.copy()
+    for column in predictions.columns:
+        if column == "timestamp":
+            continue
+        if column in result.columns:
+            raise ValueError(f"Forecast output would overwrite market feature: {column}")
+        result[column] = predictions[column]
+    return result
+
+def analyze_market(candles, timeframe, now_ms=None, include_backtest=True,
+                   forecast_model=None, forecast_min_confidence=0.55):
+    """Run closed-candle analysis through signal generation and simulation.
+
+    Data flow: OHLCV -> features -> regime -> directional signal -> backtest
+    -> performance report. Research only; no order is ever submitted.
+    """
+    from data.candle_time import filter_closed_candles
+    from engines.features import build_features
+    from engines.market_regime import classify_market
+
+    closed = filter_closed_candles(candles, timeframe, now_ms=now_ms)
+    if closed.empty:
+        raise ValueError("No closed candles available for market analysis")
+
+    features = build_features(closed, timeframe)
+    regimes = classify_market(features)
+    signals = generate_market_signal(regimes)
+    enriched = regimes.merge(
+        signals[["timestamp", "market_signal", "signal_score",
+                 "signal_strength", "signal_status", "signal_reasons"]],
+        on="timestamp",
+        how="inner",
+        validate="one_to_one",
+    )
+    if len(enriched) != len(closed):
+        raise ValueError("Signal alignment failed against closed OHLCV candles")
+
+    forecast_predictions = None
+    if forecast_model is not None:
+        forecast_predictions = attach_forecast_predictions(
+            features, forecast_model, min_confidence=forecast_min_confidence
+        )
+        forecast_columns = [
+            column for column in forecast_predictions.columns
+            if column not in features.columns
+        ]
+        enriched = enriched.merge(
+            forecast_predictions[["timestamp", *forecast_columns]],
+            on="timestamp",
+            how="inner",
+            validate="one_to_one",
+        )
+        if len(enriched) != len(closed):
+            raise ValueError("Forecast alignment failed against closed OHLCV candles")
+
+    result = {
+        "candles": closed,
+        "features": features,
+        "regimes": regimes,
+        "signals": signals,
+        "enriched": enriched,
+        "forecasts": forecast_predictions,
+        "forecast_status": "ok" if forecast_predictions is not None else "not_requested",
+        "backtest": None,
+        "performance": None,
+        "backtest_status": "not_requested",
+    }
+    if include_backtest:
+        from engines.backtester import backtest
+        from engines.performance_report import calculate_performance_report
+
+        simulation = backtest(
+            enriched, timeframe, now_ms=now_ms, signal_column="market_signal"
+        )
+        report = calculate_performance_report(simulation["trades"])
+        result["backtest"] = simulation
+        result["performance"] = report
+        result["backtest_status"] = "ok"
     return result

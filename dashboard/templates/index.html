@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090d12">
 <title>RL-k6 — Quant Terminal</title>
-<link rel="stylesheet" href="./static/style.css?v=f0a9ac4">
+<link rel="stylesheet" href="./static/style.css?v=market-indicators-1">
 </head>
 <body>
 <header class="masthead">
@@ -19,6 +19,20 @@
     <div class="instrument-name"><span class="coin-avatar">₿</span><div><small>BINANCE · SPOT MARKET</small><h1 id="selected-symbol">BTC/USDT</h1></div><span id="selected-regime" class="regime-chip">بانتظار البيانات</span></div>
     <div class="last-price"><small>آخر إغلاق متاح · USDT</small><b id="selected-price">—</b></div>
     <div class="instrument-meta"><span>الفاصل</span><select id="timeframe"><option value="15m">15m</option><option value="30m">30m</option><option value="1h">1h</option><option value="4h">4h</option></select><span class="closed-tag">● شموع مغلقة فقط</span></div>
+  </section>
+  <section class="market-indicators" aria-label="مؤشرات معنويات السوق والقوة النسبية">
+    <article class="indicator-panel fear-greed-panel">
+      <div class="indicator-panel-head"><div><small>CRYPTO MARKET SENTIMENT</small><h2>مؤشر الخوف والطمع</h2></div><span id="fear-greed-status" class="indicator-state">بانتظار البيانات</span></div>
+      <div class="fear-greed-reading"><b id="fear-greed-value">—</b><span id="fear-greed-classification">لا توجد قراءة</span></div>
+      <div class="fear-greed-track" role="meter" aria-label="مؤشر الخوف والطمع" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="fear-greed-meter"><span id="fear-greed-fill"></span></div>
+      <div class="fear-greed-scale"><span>خوف شديد · 0</span><span>محايد · 50</span><span>طمع شديد · 100</span></div>
+      <p id="fear-greed-updated">المصدر: Alternative.me · لم تصل قراءة بعد</p>
+    </article>
+    <article class="indicator-panel relative-strength-panel" id="comparison">
+      <div class="indicator-panel-head"><div><small>BTC RELATIVE PERFORMANCE</small><h2>مقارنة اتجاه العملات مع البيتكوين</h2></div><span class="indicator-state">آخر 20 شمعة مغلقة</span></div>
+      <div class="relative-strength-wrap"><table class="relative-strength-table"><thead><tr><th>العملة</th><th>أداء العملة</th><th>أداء BTC</th><th>الفرق</th><th>القراءة</th></tr></thead><tbody id="relative-strength-rows"><tr><td colspan="5">بانتظار بيانات المقارنة</td></tr></tbody></table></div>
+      <p id="relative-strength-note">المقارنة تستخدم أوقات الإغلاق المشتركة لكل عملة مع BTC وعلى الفاصل المحدد.</p>
+    </article>
   </section>
   <section class="workspace">
     <aside class="watch-column">
@@ -52,5 +66,5 @@
   </section>
   <footer><b>RL-k6</b><span>QUANTITATIVE RESEARCH</span><span class="footer-sep">·</span><span>بيانات عامة فقط — لا تنفيذ صفقات</span><span class="footer-spacer"></span><span id="stat-symbols">—</span><span>أصول</span><span id="stat-frames">—</span><span>أطر زمنية</span><span id="stat-results">—</span><span>نتائج</span></footer>
 </main>
-<script src="./static/app.js"></script>
+<script src="./static/app.js?v=market-indicators-1"></script>
 </body></html>

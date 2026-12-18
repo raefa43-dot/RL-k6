@@ -79,6 +79,27 @@ class ForecastDatasetTests(unittest.TestCase):
 
         self.assertEqual(int(result.isna().sum().sum()), 0)
 
+    def test_non_finite_numeric_features_are_excluded(self):
+        timestamps = [100, 200, 300]
+
+        def features_with_infinity(df, timeframe):
+            result = df.copy()
+            result.loc[result["timestamp"] == 200, "return_1"] = float("inf")
+            return result
+
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles(timestamps)),
+            patch.object(fd, "build_features", side_effect=features_with_infinity),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
+        ):
+            result = fd.build_forecast_dataset(
+                timeframe="15m", symbols=["BTC/USDT"]
+            )
+
+        self.assertEqual(set(result["timestamp"]), {100, 300})
+        self.assertTrue(result.replace([float("inf"), float("-inf")], pd.NA).notna().all().all())
+
     def test_duplicate_symbols_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "Duplicate symbols"):
             fd.build_forecast_dataset(
@@ -169,6 +190,65 @@ class ForecastDatasetTests(unittest.TestCase):
         ):
             with self.assertRaisesRegex(ValueError, "unsupported forecast targets"):
                 fd.build_forecast_dataset(timeframe="15m", symbols=["BTC/USDT"])
+
+
+    def test_boolean_timestamps_are_rejected(self):
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles([True, False])),
+            patch.object(fd, "build_features", side_effect=lambda df, tf: df),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
+        ):
+            with self.assertRaisesRegex(ValueError, "invalid timestamps"):
+                fd.build_forecast_dataset(timeframe="15m", symbols=["BTC/USDT"])
+
+    def test_fractional_timestamps_are_rejected(self):
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles([100.5, 200.5])),
+            patch.object(fd, "build_features", side_effect=lambda df, tf: df),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
+        ):
+            with self.assertRaisesRegex(ValueError, "invalid timestamps"):
+                fd.build_forecast_dataset(timeframe="15m", symbols=["BTC/USDT"])
+
+    def test_max_int64_timestamp_is_accepted(self):
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles([100, 2**63 - 1])),
+            patch.object(fd, "filter_closed_candles", side_effect=lambda df, tf: df),
+            patch.object(fd, "build_features", side_effect=lambda df, tf: df),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
+        ):
+            result = fd.build_forecast_dataset(timeframe="15m", symbols=["BTC/USDT"])
+
+        self.assertEqual(int(result["timestamp"].iloc[-1]), 2**63 - 1)
+
+    def test_timestamp_int64_overflow_is_rejected(self):
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles([100, 2**63])),
+            patch.object(fd, "filter_closed_candles", side_effect=lambda df, tf: df),
+            patch.object(fd, "build_features", side_effect=lambda df, tf: df),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=self.fake_targets),
+        ):
+            with self.assertRaisesRegex(ValueError, "invalid timestamps"):
+                fd.build_forecast_dataset(timeframe="15m", symbols=["BTC/USDT"])
+
+    def test_duplicate_pipeline_columns_are_rejected(self):
+        def duplicate_columns(features, **kwargs):
+            result = self.fake_targets(features, **kwargs)
+            return pd.concat([result, result[["return_1"]]], axis=1)
+
+        with (
+            patch.object(fd, "load_candles", return_value=self.make_candles([100, 200])),
+            patch.object(fd, "build_features", side_effect=lambda df, tf: df),
+            patch.object(fd, "classify_market", side_effect=self.fake_classify),
+            patch.object(fd, "build_forecast_targets", side_effect=duplicate_columns),
+        ):
+            with self.assertRaisesRegex(ValueError, "duplicate dataset columns"):
+                fd.build_forecast_dataset(timeframe="15m", symbols=["BTC/USDT"])
+
 
 if __name__ == "__main__":
     unittest.main()

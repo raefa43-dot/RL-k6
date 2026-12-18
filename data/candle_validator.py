@@ -30,7 +30,7 @@ def validate_ohlcv(rows, timeframe):
     Gaps and duplicates are reported separately.
     """
 
-    if timeframe not in TIMEFRAME_MS:
+    if not isinstance(timeframe, str) or timeframe not in TIMEFRAME_MS:
         raise ValueError(f"Unsupported timeframe: {timeframe}")
 
     if rows is None:
@@ -69,10 +69,16 @@ def validate_ohlcv(rows, timeframe):
             f"(invalid_structure_rows={invalid_structure_rows})"
         )
 
+    boolean_rows = [
+        any(isinstance(value, (bool, np.bool_)) for value in row)
+        for row in structurally_valid_rows
+    ]
+
     df = pd.DataFrame(
         structurally_valid_rows,
         columns=OHLCV_COLUMNS,
     )
+    df.loc[boolean_rows, OHLCV_COLUMNS] = np.nan
 
     for column in OHLCV_COLUMNS:
         df[column] = pd.to_numeric(df[column], errors="coerce")
@@ -89,6 +95,7 @@ def validate_ohlcv(rows, timeframe):
         timestamp_values.notna()
         & (timestamp_values >= 0)
         & (timestamp_values % 1 == 0)
+        & (timestamp_values < 2**63)
     )
 
     invalid_timestamp_rows = int((~valid_timestamp).sum())

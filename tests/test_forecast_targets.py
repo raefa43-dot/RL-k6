@@ -64,6 +64,24 @@ class ForecastTargetsTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build_forecast_targets(self.make_data(closes), horizon=1)
 
+    def test_accepts_max_int64_timestamp(self):
+        data = self.make_data([100, 101, 102])
+        data["timestamp"] = [0, 1, 2**63 - 1]
+        result = build_forecast_targets(data, horizon=1)
+        self.assertEqual(int(result["timestamp"].iloc[-1]), 2**63 - 1)
+
+    def test_rejects_timestamp_above_int64_range(self):
+        data = self.make_data([100, 101, 102])
+        data["timestamp"] = [0, 1, 2**63]
+        with self.assertRaisesRegex(ValueError, "int64 range"):
+            build_forecast_targets(data, horizon=1)
+
+    def test_rejects_duplicate_columns(self):
+        data = self.make_data([100, 101, 102])
+        data = pd.concat([data, data[["close"]]], axis=1)
+        with self.assertRaisesRegex(ValueError, "columns must be unique"):
+            build_forecast_targets(data, horizon=1)
+
     def test_rejects_duplicate_or_unsorted_timestamps(self):
         data = self.make_data([100, 101, 102])
         data.loc[2, "timestamp"] = data.loc[1, "timestamp"]
@@ -100,6 +118,30 @@ class ForecastTargetsTests(unittest.TestCase):
                 data.loc[1, "timestamp"] = timestamp
                 with self.assertRaisesRegex(ValueError, "non-negative integers"):
                     build_forecast_targets(data, horizon=1)
+
+    def test_rejects_boolean_timestamps_and_close_prices(self):
+        data = self.make_data([100, 101, 102])
+        data["timestamp"] = data["timestamp"].astype(object)
+        data.loc[1, "timestamp"] = True
+        with self.assertRaisesRegex(ValueError, "timestamps must be non-negative integers"):
+            build_forecast_targets(data, horizon=1)
+
+        data = self.make_data([100, 101, 102])
+        data["close"] = data["close"].astype(object)
+        data.loc[1, "close"] = True
+        with self.assertRaisesRegex(ValueError, "close prices must be finite and positive"):
+            build_forecast_targets(data, horizon=1)
+
+
+    def test_rejects_empty_features(self):
+        data = pd.DataFrame(columns=["timestamp", "close"])
+        with self.assertRaisesRegex(ValueError, "at least one row"):
+            build_forecast_targets(data, horizon=1)
+
+    def test_rejects_non_finite_forward_return_overflow(self):
+        data = self.make_data([1e-308, 1e308])
+        with self.assertRaisesRegex(ValueError, "forward returns must be finite"):
+            build_forecast_targets(data, horizon=1)
 
 if __name__ == "__main__":
     unittest.main()
