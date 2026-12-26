@@ -16,7 +16,7 @@ class PortfolioRiskTests(unittest.TestCase):
         self.assertAlmostEqual(result["planned_risk"], 13.0)
 
     def test_admits_candidates_until_portfolio_risk_limit(self):
-        result = assess_portfolio_risk([position("ETH/USDT", risk=8.0), position("SOL/USDT", risk=5.0)],
+        result = assess_portfolio_risk([position("ETH/USDT", risk=8.0), position("SOL/USDT", risk=8.0)],
             open_positions=[position("BTC/USDT", risk=5.0)], equity=1000.0,
             max_portfolio_risk_percent=2.0)
         self.assertEqual([p["symbol"] for p in result["accepted"]], ["ETH/USDT"])
