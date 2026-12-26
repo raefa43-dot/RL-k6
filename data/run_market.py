@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from config.markets import SYMBOLS
+from data.news_engine import fetch_market_news as fetch_enriched_market_news
 from config.settings import TIMEFRAMES, REPORTS_DIR
 from data.candle_time import filter_closed_candles
 from data.exchange import create_exchange, load_spot_markets, check_symbols
@@ -339,7 +340,7 @@ def main():
                     "message": f"{type(exc).__name__}: {exc}",
                 })
 
-    news = fetch_market_news()
+    news = fetch_enriched_market_news()
 
     success_count = sum(item["status"] == "ok" for item in market_results)
     expected_count = len(SYMBOLS) * len(TIMEFRAMES)
