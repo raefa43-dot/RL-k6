@@ -83,6 +83,84 @@
     if (fearMeterFill) fearMeterFill.style.width = `${value}%`; // شرط التنفيذ
   }); // نهاية الكتلة
 
+
+  /* تحميل الأخبار ومؤشر الخوف والطمع من لقطة السوق المنشورة على GitHub */
+  const newsLabel = document.getElementById("newsLabelText");
+  const NEWS_SNAPSHOT_URL =
+    "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json";
+
+  function fearGreedArabic(label) {
+    const labels = {
+      "Extreme Fear": "خوف شديد",
+      "Fear": "خوف",
+      "Neutral": "محايد",
+      "Greed": "طمع",
+      "Extreme Greed": "طمع شديد"
+    };
+    return labels[String(label || "").trim()] || String(label || "غير متاح");
+  }
+
+  async function refreshNewsSnapshot() {
+    if (!newsTrack && !fearValue && !fearStatus && !fearMeterFill) return;
+    try {
+      const response = await fetch(NEWS_SNAPSHOT_URL + "?t=" + Date.now(), {
+        cache: "no-store",
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const snapshot = await response.json();
+      const news = snapshot && snapshot.news;
+      if (!news || typeof news !== "object") {
+        throw new Error("News data is missing from market snapshot");
+      }
+
+      const headlines = Array.isArray(news.items)
+        ? news.items
+            .filter((item) => item && typeof item.title === "string" && item.title.trim())
+            .slice(0, 8)
+            .map((item) => item.title.trim())
+        : [];
+      const tickerText = headlines.length
+        ? headlines.join("   ◈   ")
+        : news.status === "unavailable"
+          ? "مصادر الأخبار غير متاحة حالياً"
+          : "لا توجد عناوين أخبار صالحة حالياً";
+      document.dispatchEvent(new CustomEvent("rlk6:news-update", {
+        detail: { text: tickerText, status: news.status || "unknown" }
+      }));
+      if (newsLabel) newsLabel.textContent = "الأخبار";
+
+      const fg = news.fear_greed;
+      if (fg && fg.status === "ok" && Number.isFinite(Number(fg.value))) {
+        document.dispatchEvent(new CustomEvent("rlk6:fear-greed-update", {
+          detail: {
+            value: Number(fg.value),
+            label: fearGreedArabic(fg.classification)
+          }
+        }));
+      } else {
+        document.dispatchEvent(new CustomEvent("rlk6:fear-greed-update", {
+          detail: { value: null, label: "غير متاح" }
+        }));
+        if (fearValue) fearValue.textContent = "--";
+        if (fearStatus) fearStatus.textContent = "غير متاح";
+        if (fearMeterFill) fearMeterFill.style.width = "0%";
+      }
+    } catch (error) {
+      if (newsLabel) newsLabel.textContent = "الأخبار";
+      document.dispatchEvent(new CustomEvent("rlk6:news-update", {
+        detail: { text: "تعذر تحميل الأخبار المنشورة حالياً", status: "unavailable" }
+      }));
+      if (fearValue) fearValue.textContent = "--";
+      if (fearStatus) fearStatus.textContent = "غير متاح";
+      if (fearMeterFill) fearMeterFill.style.width = "0%";
+      console.warn("RL-K6 news snapshot unavailable:", error);
+    }
+  }
+
+  void refreshNewsSnapshot();
+  window.setInterval(refreshNewsSnapshot, 15 * 60 * 1000);
+
   /* ═══════════════════════════════════════
      2) شريط العدادات الكمية — استقبال البيانات
      ═══════════════════════════════════════ */
