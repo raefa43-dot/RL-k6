@@ -143,6 +143,7 @@
           detail: { value: null, label: "غير متاح" }
         }));
         if (fearValue) fearValue.textContent = "--";
+        if (fearStatus) fearStatus.textContent = "غير متاح";
         if (fearMeterFill) fearMeterFill.style.width = "0%";
       }
     } catch (error) {
