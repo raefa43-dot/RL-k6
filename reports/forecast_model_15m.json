@@ -2,7 +2,7 @@
   "engine": "model_trainer",
   "target_column": "target",
   "evaluation": "chronological_out_of_sample_test",
-  "training_rows": 32940,
+  "training_rows": 32970,
   "feature_columns": [
     "return_1",
     "return_5",
@@ -31,21 +31,21 @@
   ],
   "class_distribution": {
     "train": {
-      "DOWN": 15695,
-      "UP": 11773,
-      "NEUTRAL": 5472
+      "DOWN": 15718,
+      "UP": 11774,
+      "NEUTRAL": 5478
     },
     "test": {
-      "UP": 3097,
-      "DOWN": 2799,
-      "NEUTRAL": 1214
+      "UP": 3058,
+      "DOWN": 2833,
+      "NEUTRAL": 1219
     }
   },
   "metrics": {
     "rows": 7110,
-    "accuracy": 0.4081575246132208,
-    "log_loss": 1.055219043126267,
-    "brier_score": 0.6445508770769784,
+    "accuracy": 0.4129395218002813,
+    "log_loss": 1.053587558757065,
+    "brier_score": 0.6431090271290407,
     "classes": [
       "DOWN",
       "NEUTRAL",
@@ -53,48 +53,48 @@
     ],
     "confusion_matrix": [
       [
-        2509,
+        2543,
         0,
         290
       ],
       [
-        1114,
+        1121,
         0,
-        100
+        98
       ],
       [
-        2704,
+        2665,
         0,
         393
       ]
     ],
     "class_metrics": {
       "DOWN": {
-        "support": 2799,
-        "predicted_count": 6327,
-        "precision": 0.3965544491860281,
-        "recall": 0.8963915684172918,
-        "f1_score": 0.5498575498575499
+        "support": 2833,
+        "predicted_count": 6329,
+        "precision": 0.4018012324221836,
+        "recall": 0.8976350158842217,
+        "f1_score": 0.55511896965728
       },
       "NEUTRAL": {
-        "support": 1214,
+        "support": 1219,
         "predicted_count": 0,
         "precision": 0.0,
         "recall": 0.0,
         "f1_score": 0.0
       },
       "UP": {
-        "support": 3097,
-        "predicted_count": 783,
-        "precision": 0.5019157088122606,
-        "recall": 0.1268969970939619,
-        "f1_score": 0.20257731958762884
+        "support": 3058,
+        "predicted_count": 781,
+        "precision": 0.5032010243277849,
+        "recall": 0.12851536952256376,
+        "f1_score": 0.20474081792133364
       }
     },
     "predicted_class_counts": {
-      "DOWN": 6327,
+      "DOWN": 6329,
       "NEUTRAL": 0,
-      "UP": 783
+      "UP": 781
     }
   },
   "preprocessing_fit_partition": "train",

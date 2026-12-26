@@ -2,7 +2,7 @@
   "engine": "model_trainer",
   "target_column": "target",
   "evaluation": "chronological_out_of_sample_test",
-  "training_rows": 26520,
+  "training_rows": 26540,
   "feature_columns": [
     "return_1",
     "return_5",
@@ -31,21 +31,21 @@
   ],
   "class_distribution": {
     "train": {
-      "DOWN": 12866,
-      "UP": 10005,
-      "NEUTRAL": 3649
+      "DOWN": 12877,
+      "UP": 10012,
+      "NEUTRAL": 3651
     },
     "test": {
       "DOWN": 2654,
-      "UP": 2456,
-      "NEUTRAL": 620
+      "UP": 2457,
+      "NEUTRAL": 619
     }
   },
   "metrics": {
     "rows": 5730,
-    "accuracy": 0.468760907504363,
-    "log_loss": 0.9798489195954665,
-    "brier_score": 0.601012348005499,
+    "accuracy": 0.4694589877835951,
+    "log_loss": 0.9796068521101381,
+    "brier_score": 0.6008207513371862,
     "classes": [
       "DOWN",
       "NEUTRAL",
@@ -53,42 +53,42 @@
     ],
     "confusion_matrix": [
       [
-        2378,
+        2380,
         0,
-        276
+        274
       ],
       [
-        558,
+        557,
         0,
         62
       ],
       [
-        2148,
+        2147,
         0,
-        308
+        310
       ]
     ],
     "class_metrics": {
       "DOWN": {
         "support": 2654,
         "predicted_count": 5084,
-        "precision": 0.46774193548387094,
-        "recall": 0.8960060286360211,
-        "f1_score": 0.6146291031274231
+        "precision": 0.46813532651455547,
+        "recall": 0.8967596081386586,
+        "f1_score": 0.6151460325665548
       },
       "NEUTRAL": {
-        "support": 620,
+        "support": 619,
         "predicted_count": 0,
         "precision": 0.0,
         "recall": 0.0,
         "f1_score": 0.0
       },
       "UP": {
-        "support": 2456,
+        "support": 2457,
         "predicted_count": 646,
-        "precision": 0.47678018575851394,
-        "recall": 0.1254071661237785,
-        "f1_score": 0.19858156028368795
+        "precision": 0.47987616099071206,
+        "recall": 0.12617012617012616,
+        "f1_score": 0.1998066387367064
       }
     },
     "predicted_class_counts": {
