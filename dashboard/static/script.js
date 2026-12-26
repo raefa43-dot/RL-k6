@@ -287,14 +287,12 @@
   let gaugePair = "BTC/USDT";
   let gaugeTimeframe = "15m";
   let gaugeRequestId = 0;
-  const GAUGE_MARKET_SNAPSHOT_URL =
-    "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json";
   let gaugeSnapshotPromise = null;
 
   async function loadGaugeSnapshot() {
     if (!gaugeSnapshotPromise) {
       gaugeSnapshotPromise = (async () => {
-        const response = await fetch(GAUGE_MARKET_SNAPSHOT_URL + "?v=" + Date.now(), {
+        const response = await fetch(MARKET_SNAPSHOT_URL + "?v=" + Date.now(), {
           cache: "no-store"
         });
         if (!response.ok) throw new Error("HTTP " + response.status);
