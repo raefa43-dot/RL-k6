@@ -283,10 +283,48 @@
   } // نهاية الكتلة
 
 
-  /* ربط العدادات بمخرجات /api/gauges المحسوبة من الشموع المغلقة */
+  /* ربط العدادات بمحرك القياس، مع لقطة السوق كبديل عند تشغيل GitHub Pages */
   let gaugePair = "BTC/USDT";
   let gaugeTimeframe = "15m";
   let gaugeRequestId = 0;
+  const MARKET_SNAPSHOT_URL =
+    "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json";
+  let gaugeSnapshotPromise = null;
+
+  async function loadGaugeSnapshot() {
+    if (!gaugeSnapshotPromise) {
+      gaugeSnapshotPromise = (async () => {
+        const response = await fetch(MARKET_SNAPSHOT_URL + "?v=" + Date.now(), {
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const snapshot = await response.json();
+        if (snapshot.project !== "RL-k6" || snapshot.live_orders !== false ||
+            !Array.isArray(snapshot.results)) {
+          throw new Error("لقطة بيانات السوق غير صالحة");
+        }
+        return snapshot;
+      })();
+    }
+    return gaugeSnapshotPromise;
+  }
+
+  function gaugeFromSnapshot(record) {
+    const candles = Array.isArray(record.candles) ? record.candles : [];
+    const last = candles[candles.length - 1];
+    const prior = candles.length >= 21 ? candles[candles.length - 21] : null;
+    const change = prior && Number(prior.close) > 0
+      ? (Number(last.close) / Number(prior.close) - 1) * 100 : null;
+    return {
+      price: Number(last?.close).toLocaleString("en-US", { maximumFractionDigits: 4 }),
+      change: change == null ? "غير متاح" : (change >= 0 ? "+" : "") + change.toFixed(2) + "%",
+      trend: ({ UPTREND: "صاعد", DOWNTREND: "هابط", RANGE: "عرضي" })[record.trend_regime] || "غير متاح",
+      strength: Number.isFinite(Number(record.trend_strength))
+        ? (Number(record.trend_strength) >= 1.5 ? "قوي" : Number(record.trend_strength) >= 1 ? "متوسط" : "ضعيف")
+        : "غير متاح",
+      rawChange: change
+    };
+  }
 
   async function refreshMarketGauges() {
     const requestId = ++gaugeRequestId;
@@ -298,7 +336,34 @@
       const response = await fetch("/api/gauges?" + query.toString(), {
         cache: "no-store"
       });
-      const payload = await response.json();
+      let payload;
+      if (response.status === 404) {
+        const snapshot = await loadGaugeSnapshot();
+        const selectedRecord = snapshot.results.find(x =>
+          x.symbol === gaugePair && x.timeframe === gaugeTimeframe && x.status === "ok"
+        );
+        const btcRecord = snapshot.results.find(x =>
+          x.symbol === "BTC/USDT" && x.timeframe === gaugeTimeframe && x.status === "ok"
+        );
+        if (!selectedRecord || !btcRecord) throw new Error("بيانات العدادات غير متاحة في اللقطة");
+        const selected = gaugeFromSnapshot(selectedRecord);
+        const btc = gaugeFromSnapshot(btcRecord);
+        const relative = selected.rawChange == null || btc.rawChange == null
+          ? null : selected.rawChange - btc.rawChange;
+        const pct = value => value == null ? "غير متاح" : (value >= 0 ? "+" : "") + value.toFixed(2) + "%";
+        const relativeLabel = relative == null ? "غير متاح" :
+          relative > 0.05 ? "يتفوق على BTC" : relative < -0.05 ? "أضعف من BTC" : "قريب من BTC";
+        payload = {
+          project: "RL-k6", status: "ok", live_orders: false,
+          selected,
+          compare: { value: pct(relative), change: pct(selected.rawChange), trend: relativeLabel, strength: "مقارنة 20 شمعة" },
+          trend: { value: selected.trend, change: pct(selected.rawChange), dir: selected.trend, power: selected.strength },
+          rs: { value: pct(relative), change: pct(selected.rawChange), trend: relativeLabel,
+            level: relative == null ? "غير متاح" : relative > 0.05 ? "تفوق" : relative < -0.05 ? "تراجع" : "متوازن" }
+        };
+      } else {
+        payload = await response.json();
+      }
       if (requestId !== gaugeRequestId) return;
       if (!response.ok || payload.project !== "RL-k6" ||
           payload.live_orders !== false || payload.status !== "ok") {
