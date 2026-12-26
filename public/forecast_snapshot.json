@@ -1,14 +1,14 @@
 {
   "project": "RL-k6",
   "status": "ok",
-  "generated_at": "2026-12-26T02:48:43.028135+00:00",
+  "generated_at": "2026-12-26T02:55:33.884929+00:00",
   "live_orders": false,
   "paper_trading": false,
   "horizon": 20,
   "horizon_unit": "candles",
   "timeframes": {
     "15m": {
-      "generated_at": "2026-12-26T02:48:43.028135+00:00",
+      "generated_at": "2026-12-26T02:55:33.884929+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
@@ -153,7 +153,7 @@
       }
     },
     "30m": {
-      "generated_at": "2026-12-26T02:48:43.028135+00:00",
+      "generated_at": "2026-12-26T02:55:33.884929+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
@@ -298,7 +298,7 @@
       }
     },
     "1h": {
-      "generated_at": "2026-12-26T02:48:43.028135+00:00",
+      "generated_at": "2026-12-26T02:55:33.884929+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
@@ -443,7 +443,7 @@
       }
     },
     "4h": {
-      "generated_at": "2026-12-26T02:48:43.028135+00:00",
+      "generated_at": "2026-12-26T02:55:33.884929+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
