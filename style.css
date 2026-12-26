@@ -328,11 +328,12 @@ body { /* تنسيق هذا العنصر */
   align-items: center; /* المحاذاة العمودية */
   padding: 0 12px; /* المسافة الداخلية */
   overflow: hidden; /* المحتوى الزائد */
+  direction: rtl; /* تثبيت نقطة بداية شريط الأخبار عند اليمين */
 } /* نهاية التنسيق */
 
 @keyframes news-scroll-rtl {
-  from { transform: translateX(100%); }
-  to { transform: translateX(-100%); }
+  from { transform: translateX(100%); } /* يبدأ الخبر خارج الحافة اليمنى */
+  to { transform: translateX(calc(-100% - 100vw)); } /* يخرج بالكامل من الحافة اليسرى */
 }
 
 .news-track { /* نص الأخبار المتحرك من اليمين إلى اليسار */
@@ -341,14 +342,14 @@ body { /* تنسيق هذا العنصر */
   width: max-content; /* عرض بحسب طول العناوين */
   max-width: none; /* لا يقص العناوين الطويلة */
   color: var(--text-color); /* لون النص */
-  font-size: clamp(10px, 2.8vw, 12px); /* تصغير خط الأخبار ليتناسب مع ارتفاع الشريط على الهاتف والشاشات الأكبر */
+  font-size: clamp(9px, 2.5vw, 10px); /* خط أصغر ليتناسب مع ارتفاع شريط الأخبار */
   line-height: 1.2; /* ضبط ارتفاع سطر الخبر داخل الشريط */
   direction: rtl; /* اتجاه قراءة الأخبار */
   text-align: right; /* محاذاة النص العربي */
   white-space: nowrap; /* إبقاء العناوين في سطر واحد */
   overflow: visible; /* إظهار النص أثناء الحركة */
   text-overflow: clip; /* عدم استبدال النص بنقاط */
-  animation: news-scroll-rtl 42s linear infinite; /* تمرير مستمر من اليمين لليسار */
+  animation: news-scroll-rtl 55s linear infinite; /* تمرير أهدأ من اليمين إلى اليسار */
   will-change: transform; /* تحسين حركة الشريط */
 }
 
