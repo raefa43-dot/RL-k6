@@ -11,6 +11,7 @@ on:
     paths:
       - ".github/workflows/train-forecast.yml"
       - "engines/train_forecast.py"
+      - "engines/generate_forecast_snapshot.py"
       - "engines/forecast_dataset.py"
       - "engines/forecast_targets.py"
       - "engines/model_trainer.py"

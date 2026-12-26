@@ -13,6 +13,47 @@
   const send = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail })); // إرسال حدث للواجهة
   const fmt = n => n.toLocaleString("en-US", { maximumFractionDigits: n < 10 ? 4 : 2 }); // تنسيق الأرقام
   const bar = k => ({ t: +k[0], o: +k[1], h: +k[2], l: +k[3], c: +k[4], v: +k[5] }); // تحويل شمعة Binance
+  const MARKET_SNAPSHOT_URL = "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json";
+  let marketSnapshotPromise = null;
+
+  async function getMarketRecord() {
+    if (!marketSnapshotPromise) {
+      marketSnapshotPromise = (async () => {
+        const response = await fetch(MARKET_SNAPSHOT_URL + "?v=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("تعذر تحميل لقطة محركات السوق: HTTP " + response.status);
+        const snapshot = await response.json();
+        if (snapshot.project !== "RL-k6" || snapshot.live_orders !== false || !Array.isArray(snapshot.results)) {
+          throw new Error("لقطة محركات السوق غير صالحة");
+        }
+        return snapshot;
+      })();
+    }
+    const snapshot = await marketSnapshotPromise;
+    const symbol = pair.replace(/(USDT)$/, "/$1");
+    const record = snapshot.results.find(item =>
+      item.symbol === symbol && item.timeframe === tf && item.status === "ok"
+    );
+    if (!record || !Array.isArray(record.candles) || !record.candles.length) {
+      throw new Error("لا توجد بيانات محركات صالحة لهذا الزوج والفاصل");
+    }
+    return record;
+  }
+
+  function publishSnapshotQuant(record) {
+    const show = value => value == null || !Number.isFinite(Number(value)) ? "—" : fmt(Number(value));
+    const volatility = record.atr_pct == null ? "—" : (Number(record.atr_pct) * 100).toFixed(2) + "%";
+    send("rlk6:quant-update", {
+      rsi: show(record.rsi_14), macd: show(record.macd), ema: show(record.ema_20),
+      sma: show(record.sma_20), atr: show(record.atr_14),
+      trend: record.trend_regime || "—",
+      volatility: volatility + (record.volatility_regime ? " · " + record.volatility_regime : ""),
+      regime: record.market_regime || "—",
+      signal: record.signal_status === "OK"
+        ? (record.market_signal + " · " + record.signal_strength)
+        : "بيانات غير كافية"
+    });
+  }
+
 
   const sma = n => data.map((_, i) => i < n - 1 ? null : data.slice(i - n + 1, i + 1).reduce((s, d) => s + d.c, 0) / n); // المتوسط البسيط
   const ema = n => { let e; return data.map((d, i) => { e = i ? e + (d.c - e) * 2 / (n + 1) : d.c; return e; }); }; // المتوسط الأسي
@@ -88,7 +129,9 @@
       const res = await fetch("/api/quant?symbol=" + encodeURIComponent(symbol) + "&timeframe=" + encodeURIComponent(tf), { cache: "no-store" });
       if (id !== run) return; // تجاهل نتيجة طلب قديم
       if (res.status === 404) {
-        send("rlk6:quant-update", { rsi: "—", macd: "—", ema: "—", sma: "—", atr: "—", trend: "—", volatility: "—", regime: "غير متاح", signal: "يتطلب خادم RL-K6" });
+        const record = await getMarketRecord();
+        if (id !== run) return;
+        publishSnapshotQuant(record);
         return;
       }
       if (!res.ok) {
@@ -153,10 +196,17 @@
     try { // محاولة الاتصال
       let res = await fetch(`/api/candles?symbol=${encodeURIComponent(pair.replace(/(USDT)$/, "/$1"))}&timeframe=${encodeURIComponent(tf)}&limit=500`, { cache: "no-store" }); // طلب البيانات من محرك RL-K6 أولاً
       let rows;
-      if (res.status === 404) { // استضافة GitHub Pages لا توفر Flask API
-        res = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${pair}&interval=${tf.toLowerCase()}&limit=500`);
-        if (!res.ok) throw new Error(`تعذر جلب بيانات Binance: HTTP ${res.status}`);
-        rows = (await res.json()).map(bar);
+      if (res.status === 404) { // صفحات GitHub تستخدم لقطة المحركات ثم بث Binance
+        try {
+          const record = await getMarketRecord();
+          rows = record.candles.map(x => ({
+            t: +x.timestamp, o: +x.open, h: +x.high, l: +x.low, c: +x.close, v: +x.volume
+          }));
+        } catch (snapshotError) {
+          res = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${pair}&interval=${tf.toLowerCase()}&limit=500`);
+          if (!res.ok) throw new Error(snapshotError.message || `تعذر جلب بيانات Binance: HTTP ${res.status}`);
+          rows = (await res.json()).map(bar);
+        }
       } else {
         if (!res.ok) {
           let detail = "";

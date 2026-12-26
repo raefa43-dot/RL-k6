@@ -35,6 +35,28 @@ class ModelTrainerTests(unittest.TestCase):
             self.assertIn("accuracy", report["metrics"])
             self.assertIn("log_loss", report["metrics"])
             self.assertIn("brier_score", report["metrics"])
+            self.assertEqual(
+                sum(report["class_distribution"]["train"].values()),
+                report["training_rows"],
+            )
+            self.assertEqual(
+                sum(report["class_distribution"]["test"].values()),
+                report["metrics"]["rows"],
+            )
+            self.assertEqual(
+                set(report["metrics"]["class_metrics"]),
+                set(report["training_classes"]),
+            )
+            self.assertEqual(
+                sum(report["metrics"]["predicted_class_counts"].values()),
+                report["metrics"]["rows"],
+            )
+            for class_result in report["metrics"]["class_metrics"].values():
+                self.assertGreaterEqual(class_result["support"], 0)
+                self.assertGreaterEqual(class_result["predicted_count"], 0)
+                self.assertGreaterEqual(class_result["precision"], 0.0)
+                self.assertGreaterEqual(class_result["recall"], 0.0)
+                self.assertGreaterEqual(class_result["f1_score"], 0.0)
             self.assertFalse(result["live_trading"])
             model = load_model(model_file)
             probabilities = model.predict_proba(split["test"]["features"])

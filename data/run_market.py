@@ -15,6 +15,10 @@ from data.pipeline import update_market_data
 from data.storage import load_candles
 from engines.features import build_features
 from engines.market_regime import classify_market
+from engines.market_signal import generate_market_signal
+from engines.backtester import backtest
+from engines.performance_report import calculate_performance_report
+from engines.timeframe_sync import aggregate_asof
 
 
 def _json_value(value):
@@ -23,6 +27,71 @@ def _json_value(value):
     if isinstance(value, float) and not math.isfinite(value):
         return None
     return value
+
+
+def _timeframe_sync_result(symbol, timeframe, target_candles):
+    if timeframe == "15m":
+        return {
+            "status": "base_timeframe",
+            "source_timeframe": "15m",
+            "target_timeframe": "15m",
+            "aligned": True,
+        }
+
+    try:
+        as_of_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+        source_candles = filter_closed_candles(
+            load_candles(symbol, "15m"), "15m"
+        )
+        aggregate = aggregate_asof(
+            source_candles, "15m", timeframe, as_of_ms
+        )
+        if not aggregate["is_complete"]:
+            return {
+                "status": "waiting_for_close",
+                "source_timeframe": "15m",
+                "target_timeframe": timeframe,
+                "timestamp": int(aggregate["timestamp"]),
+                "aligned": None,
+            }
+
+        matching = target_candles[
+            target_candles["timestamp"] == aggregate["timestamp"]
+        ]
+        if matching.empty:
+            return {
+                "status": "target_candle_missing",
+                "source_timeframe": "15m",
+                "target_timeframe": timeframe,
+                "timestamp": int(aggregate["timestamp"]),
+                "aligned": False,
+            }
+
+        target = matching.iloc[-1]
+        aligned = all(
+            math.isclose(
+                float(target[column]),
+                float(aggregate[column]),
+                rel_tol=1e-6,
+                abs_tol=1e-8,
+            )
+            for column in ("open", "high", "low", "close", "volume")
+        )
+        return {
+            "status": "aligned" if aligned else "mismatch",
+            "source_timeframe": "15m",
+            "target_timeframe": timeframe,
+            "timestamp": int(aggregate["timestamp"]),
+            "aligned": aligned,
+        }
+    except Exception as exc:
+        return {
+            "status": "unavailable",
+            "source_timeframe": "15m",
+            "target_timeframe": timeframe,
+            "aligned": None,
+            "message": f"{type(exc).__name__}: {exc}",
+        }
 
 
 def _market_result(symbol, timeframe):
@@ -34,7 +103,15 @@ def _market_result(symbol, timeframe):
 
     features = build_features(candles, timeframe)
     classified = classify_market(features)
-    last = classified.iloc[-1]
+    signalled = generate_market_signal(classified)
+    last = signalled.iloc[-1]
+
+    # Historical simulation only: signals act on the following candle.
+    backtest_result = backtest(signalled, timeframe)
+    performance_result = calculate_performance_report(backtest_result["trades"])
+    profit_factor = performance_result["profit_factor"]
+    if not math.isfinite(profit_factor):
+        profit_factor = None
 
     interval_close_ms = {
         "15m": 15 * 60 * 1000,
@@ -47,6 +124,7 @@ def _market_result(symbol, timeframe):
     return {
         "symbol": symbol,
         "timeframe": timeframe,
+        "timeframe_sync": _timeframe_sync_result(symbol, timeframe, candles),
         "timestamp": int(last["timestamp"]),
         "candle_close_time": datetime.fromtimestamp(
             close_time / 1000, tz=timezone.utc
@@ -58,6 +136,24 @@ def _market_result(symbol, timeframe):
         "trend_strength": _json_value(last["trend_strength"]),
         "rsi_14": _json_value(last["rsi_14"]),
         "atr_pct": _json_value(last["atr_pct"]),
+        "atr_14": _json_value(last["atr_14"]),
+        "market_signal": str(last["market_signal"]),
+        "signal_status": str(last["signal_status"]),
+        "signal_score": _json_value(last["signal_score"]),
+        "signal_strength": str(last["signal_strength"]),
+        "signal_reasons": list(last["signal_reasons"]) if isinstance(last["signal_reasons"], list) else [],
+        "backtest": {
+            "final_capital": _json_value(backtest_result["final_capital"]),
+            "total_return_pct": _json_value(backtest_result["total_return_pct"]),
+            "trades_count": int(backtest_result["trades_count"]),
+            "win_rate_pct": _json_value(backtest_result["win_rate_pct"]),
+            "max_drawdown_pct": _json_value(backtest_result["max_drawdown_pct"]),
+        },
+        "performance": {
+            "profit_factor": _json_value(profit_factor),
+            "expectancy_per_trade": _json_value(performance_result["expectancy_per_trade"]),
+            "max_consecutive_losses": int(performance_result["max_consecutive_losses"]),
+        },
         "ema_10": _json_value(last["ema_10"]),
         "ema_20": _json_value(last["ema_20"]),
         "ema_50": _json_value(last["ema_50"]),

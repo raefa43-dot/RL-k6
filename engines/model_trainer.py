@@ -136,6 +136,24 @@ def _metrics(model, features, targets):
     actual_indices = np.asarray([class_index[label] for label in actual])
     chosen = np.clip(probabilities[np.arange(len(actual)), actual_indices], 1e-15, 1.0)
     one_hot = np.eye(len(model.classes_))[actual_indices]
+    class_metrics = {}
+    predicted_counts = {}
+    for label, index in class_index.items():
+        support = int(matrix[index].sum())
+        predicted_count = int(matrix[:, index].sum())
+        true_positive = int(matrix[index, index])
+        precision = true_positive / predicted_count if predicted_count else 0.0
+        recall = true_positive / support if support else 0.0
+        f1 = (2 * precision * recall / (precision + recall)
+              if precision + recall else 0.0)
+        class_metrics[label] = {
+            "support": support,
+            "predicted_count": predicted_count,
+            "precision": float(precision),
+            "recall": float(recall),
+            "f1_score": float(f1),
+        }
+        predicted_counts[label] = predicted_count
     return {
         "rows": int(len(actual)),
         "accuracy": float(np.mean(actual == predicted)),
@@ -143,6 +161,8 @@ def _metrics(model, features, targets):
         "brier_score": float(np.mean(np.sum((probabilities - one_hot) ** 2, axis=1))),
         "classes": list(model.classes_),
         "confusion_matrix": matrix.tolist(),
+        "class_metrics": class_metrics,
+        "predicted_class_counts": predicted_counts,
     }
 
 def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
@@ -171,6 +191,16 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
         "training_rows": int(len(train_part["features"])),
         "feature_columns": list(model.feature_columns_),
         "training_classes": list(model.classes_),
+        "class_distribution": {
+            "train": {
+                str(label): int(count)
+                for label, count in train_part["targets"][target_column].astype(str).value_counts().items()
+            },
+            "test": {
+                str(label): int(count)
+                for label, count in test_part["targets"][target_column].astype(str).value_counts().items()
+            },
+        },
         "metrics": metrics,
         "preprocessing_fit_partition": "train",
         "live_trading": False,
