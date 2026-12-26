@@ -62,13 +62,13 @@
   /* إعدادات المقياس الأول: غيّر القيم للتحكم في حجمه ومكانه */
   --btc-gauge-width: 46px; /* عرض مقياس BTC */
   --btc-gauge-height: 46px; /* ارتفاع مقياس BTC */
-  --btc-gauge-x: 0px; /* تحريك مقياس BTC أفقياً: الموجب يميناً والسالب يساراً */
+  --btc-gauge-x: 6px; /* تحريك مقياس BTC قليلاً نحو أزرار الفريمات */
   --btc-gauge-y: 0px; /* تحريك مقياس BTC رأسياً: الموجب للأسفل والسالب للأعلى */
 
   /* إعدادات المقياس الثاني: غيّر القيم للتحكم في حجمه ومكانه */
   --fg-gauge-width: 46px; /* عرض مقياس الخوف والطمع */
   --fg-gauge-height: 46px; /* ارتفاع مقياس الخوف والطمع */
-  --fg-gauge-x: 0px; /* تحريك مقياس الخوف والطمع أفقياً */
+  --fg-gauge-x: 6px; /* تحريك مقياس الخوف والطمع قليلاً نحو أزرار الفريمات */
   --fg-gauge-y: 0px; /* تحريك مقياس الخوف والطمع رأسياً */
 
   /* إعدادات شريط الفريمات: تقليل الارتفاع والمسافات دون تغيير وظائفه */
@@ -334,7 +334,7 @@ body { /* تنسيق هذا العنصر */
 /* حركة فعلية من اليسار إلى اليمين */
 @keyframes news-scroll-ltr {
   from { transform: translateX(-100%); } /* يبدأ الخبر خارج الحافة اليسرى */
-  to { transform: translateX(calc(100% + 100vw)); } /* يخرج بالكامل من الحافة اليمنى */
+  to { transform: translateX(var(--news-ticker-width, 100vw)); } /* يصل إلى يمين مساحة الشريط دون مسافة زائدة */
 }
 
 /* النص المتحرك مع ألوان متناوبة للعناوين */
@@ -351,13 +351,12 @@ body { /* تنسيق هذا العنصر */
   white-space: nowrap; /* إبقاء الأخبار في سطر واحد */
   overflow: visible; /* إظهار النص أثناء الحركة */
   text-overflow: clip; /* عدم استبدال النص بنقاط */
-  animation: news-scroll-ltr 55s linear infinite; /* حركة هادئة من اليسار إلى اليمين */
+  animation: news-scroll-ltr var(--news-duration, 120s) linear infinite; /* مدة محسوبة حسب طول الخبر بسرعة منخفضة */
   will-change: transform; /* تحسين سلاسة الحركة */
 }
-.news-item { display: inline; } /* كل عنوان خبر مستقل */
-.news-color-1 { color: #ffd84d; } /* أصفر */
-.news-color-2 { color: #a8e6a1; } /* أخضر فاتح */
-.news-color-3 { color: #f5f7fa; } /* أبيض */
+.news-item { display: inline; color: #f5f7fa; } /* نص الخبر أبيض وتلوّن الأرقام داخله فقط */
+.news-number-green { color: #a8e6a1; font-weight: 700; } /* الأرقام بالأخضر الفاتح */
+.news-number-yellow { color: #ffe58a; font-weight: 700; } /* بعض الأرقام بالأصفر الفاتح */
 .news-separator { color: #aeb8c4; } /* فاصل محايد بين الأخبار */
 
 .news-ticker:hover .news-track { animation-play-state: paused; } /* إيقاف الحركة عند تمرير المؤشر */
