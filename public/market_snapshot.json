@@ -3,7 +3,7 @@
   "schema_version": 1,
   "status": "ok",
   "source": "binance_spot_public_market_data",
-  "generated_at": "2026-12-26T11:30:28.853619+00:00",
+  "generated_at": "2026-12-26T11:47:08.252201+00:00",
   "live_orders": false,
   "paper_trading": false,
   "total_symbols": 10,
@@ -32,8 +32,8 @@
       "symbol": "BTC/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -50,14 +50,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "BTC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -81,8 +81,8 @@
     {
       "symbol": "BTC/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -132,8 +132,8 @@
       "symbol": "ZEC/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -150,14 +150,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "ZEC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -181,8 +181,8 @@
     {
       "symbol": "ZEC/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -232,8 +232,8 @@
       "symbol": "QNT/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -250,14 +250,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "QNT/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -281,8 +281,8 @@
     {
       "symbol": "QNT/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -332,8 +332,8 @@
       "symbol": "BNB/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -350,14 +350,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "BNB/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -381,8 +381,8 @@
     {
       "symbol": "BNB/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -432,8 +432,8 @@
       "symbol": "SOL/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -450,14 +450,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "SOL/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -481,8 +481,8 @@
     {
       "symbol": "SOL/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -532,8 +532,8 @@
       "symbol": "PROM/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -550,14 +550,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "PROM/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -581,8 +581,8 @@
     {
       "symbol": "PROM/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -632,8 +632,8 @@
       "symbol": "LINK/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -650,14 +650,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "LINK/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -681,8 +681,8 @@
     {
       "symbol": "LINK/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -732,8 +732,8 @@
       "symbol": "NEAR/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -750,14 +750,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "NEAR/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -781,8 +781,8 @@
     {
       "symbol": "NEAR/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -832,8 +832,8 @@
       "symbol": "LTC/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -850,14 +850,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "LTC/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -881,8 +881,8 @@
     {
       "symbol": "LTC/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -932,8 +932,8 @@
       "symbol": "RENDER/USDT",
       "timeframe": "15m",
       "status": "SUCCESS",
-      "downloaded": 4,
-      "stored": 4866,
+      "downloaded": 1,
+      "stored": 4867,
       "catch_up_complete": true,
       "batches": 1,
       "quality": {
@@ -950,14 +950,14 @@
       "freshness": {
         "status": "fresh",
         "age_intervals": 0,
-        "latest_closed_timestamp": 1798283700000
+        "latest_closed_timestamp": 1798284600000
       }
     },
     {
       "symbol": "RENDER/USDT",
       "timeframe": "30m",
-      "status": "SUCCESS",
-      "downloaded": 2,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3933,
       "catch_up_complete": true,
       "batches": 1,
@@ -981,8 +981,8 @@
     {
       "symbol": "RENDER/USDT",
       "timeframe": "1h",
-      "status": "SUCCESS",
-      "downloaded": 1,
+      "status": "NO_NEW_DATA",
+      "downloaded": 0,
       "stored": 3466,
       "catch_up_complete": true,
       "batches": 1,
@@ -1039,26 +1039,24 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 49283.71,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 49259.73,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.1666608598489437,
-      "rsi_14": 55.222833510227,
-      "atr_pct": 0.0032525960403549017,
-      "atr_14": 160.29999999999927,
-      "market_signal": "NEUTRAL",
+      "trend_strength": 0.21219179270821728,
+      "rsi_14": 54.075451794350066,
+      "atr_pct": 0.0031658430005314852,
+      "atr_14": 155.94857142857083,
+      "market_signal": "BULLISH",
       "signal_status": "OK",
-      "signal_score": 0.11678171539402489,
+      "signal_score": 0.13962229320849848,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
         "POSITIVE_MOMENTUM",
-        "RSI_BULLISH",
-        "LOW_VOLATILITY",
-        "NO_CLEAR_DIRECTIONAL_EDGE"
+        "LOW_VOLATILITY"
       ],
       "backtest": {
         "final_capital": 150.2972405170688,
@@ -1087,35 +1085,22 @@
         "payoff_ratio": 0.4439852194468315,
         "max_consecutive_losses": 68
       },
-      "ema_10": 49166.618953331366,
-      "ema_20": 49144.478060263486,
-      "ema_50": 49264.64884491449,
-      "sma_20": 49099.21200000001,
-      "sma_50": 49346.3816,
-      "macd": -8.013192292753956,
-      "macd_signal": -59.2660254799063,
-      "macd_histogram": 51.25283318715234,
-      "bb_upper": 49391.51005466504,
-      "bb_middle": 49099.21200000001,
-      "bb_lower": 48806.91394533497,
+      "ema_10": 49183.54823454384,
+      "ema_20": 49155.45443547649,
+      "ema_50": 49264.455949035495,
+      "sma_20": 49113.877,
+      "sma_50": 49331.2158,
+      "macd": 1.0315640831540804,
+      "macd_signal": -47.206507567294224,
+      "macd_histogram": 48.238071650448305,
+      "bb_upper": 49407.48370568126,
+      "bb_middle": 49113.877,
+      "bb_lower": 48820.27029431874,
       "support_20": 48688.0,
       "resistance_20": 49468.0,
-      "volume_ratio_20": 0.555096308477913,
-      "closed_candles": 4866,
+      "volume_ratio_20": 0.30061353626868265,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 49717.38,
-          "high": 49859.56,
-          "low": 49673.78,
-          "close": 49738.32,
-          "volume": 285.92819,
-          "ema_20": 49397.10734899653,
-          "sma_50": 49103.8346,
-          "bb_upper": 49703.735982480095,
-          "bb_middle": 49428.8055,
-          "bb_lower": 49153.87501751991
-        },
         {
           "timestamp": 1798177500000,
           "open": 49738.31,
@@ -2662,6 +2647,19 @@
           "bb_upper": 49391.51005466504,
           "bb_middle": 49099.21200000001,
           "bb_lower": 48806.91394533497
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 49283.71,
+          "high": 49310.76,
+          "low": 49230.01,
+          "close": 49259.73,
+          "volume": 47.65805,
+          "ema_20": 49155.45443547649,
+          "sma_50": 49331.2158,
+          "bb_upper": 49407.48370568126,
+          "bb_middle": 49113.877,
+          "bb_lower": 48820.27029431874
         }
       ],
       "data_update_status": "SUCCESS",
@@ -2672,11 +2670,11 @@
       "symbol": "BTC/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -4302,7 +4300,7 @@
           "bb_lower": 48544.59227103185
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -5939,7 +5937,7 @@
           "bb_lower": 48739.31827935527
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -7589,25 +7587,24 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 805.5,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 806.2,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.3277071339330349,
-      "rsi_14": 53.994721789998444,
-      "atr_pct": 0.006358073955839303,
-      "atr_14": 5.121428571428559,
-      "market_signal": "NEUTRAL",
+      "trend_strength": 0.34379416751314346,
+      "rsi_14": 54.942076096662106,
+      "atr_pct": 0.006157635467980295,
+      "atr_14": 4.964285714285714,
+      "market_signal": "BULLISH",
       "signal_status": "OK",
-      "signal_score": 0.06752864249334097,
+      "signal_score": 0.15384492928945429,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
         "POSITIVE_MOMENTUM",
-        "LOW_VOLATILITY",
-        "NO_CLEAR_DIRECTIONAL_EDGE"
+        "LOW_VOLATILITY"
       ],
       "backtest": {
         "final_capital": 428.09743097337673,
@@ -7636,35 +7633,22 @@
         "payoff_ratio": 0.8031365767290412,
         "max_consecutive_losses": 24
       },
-      "ema_10": 804.259320417071,
-      "ema_20": 802.9797208995093,
-      "ema_50": 803.4811443094219,
-      "sma_20": 802.0550000000001,
-      "sma_50": 804.432,
-      "macd": 1.03059250141132,
-      "macd_signal": 0.17120018310808563,
-      "macd_histogram": 0.8593923183032344,
-      "bb_upper": 809.2626279031439,
-      "bb_middle": 802.0550000000001,
-      "bb_lower": 794.8473720968562,
-      "support_20": 794.1,
+      "ema_10": 804.6121712503308,
+      "ema_20": 803.286414147175,
+      "ema_50": 803.5877661012094,
+      "sma_20": 802.5150000000001,
+      "sma_50": 804.1659999999999,
+      "macd": 1.1402595955755714,
+      "macd_signal": 0.36501206560158284,
+      "macd_histogram": 0.7752475299739886,
+      "bb_upper": 809.5455831899039,
+      "bb_middle": 802.5150000000001,
+      "bb_lower": 795.4844168100963,
+      "support_20": 794.7,
       "resistance_20": 811.4,
-      "volume_ratio_20": 0.6471539585377971,
-      "closed_candles": 4866,
+      "volume_ratio_20": 0.3649184201919438,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 812.2,
-          "high": 815.1,
-          "low": 811.3,
-          "close": 812.4,
-          "volume": 431.516,
-          "ema_20": 808.7512912183095,
-          "sma_50": 790.654,
-          "bb_upper": 818.8268563728333,
-          "bb_middle": 811.0150000000001,
-          "bb_lower": 803.2031436271669
-        },
         {
           "timestamp": 1798177500000,
           "open": 812.4,
@@ -9211,6 +9195,19 @@
           "bb_upper": 809.2626279031439,
           "bb_middle": 802.0550000000001,
           "bb_lower": 794.8473720968562
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 805.5,
+          "high": 807.2,
+          "low": 805.3,
+          "close": 806.2,
+          "volume": 233.08,
+          "ema_20": 803.286414147175,
+          "sma_50": 804.1659999999999,
+          "bb_upper": 809.5455831899039,
+          "bb_middle": 802.5150000000001,
+          "bb_lower": 795.4844168100963
         }
       ],
       "data_update_status": "SUCCESS",
@@ -9221,11 +9218,11 @@
       "symbol": "ZEC/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -10850,7 +10847,7 @@
           "bb_lower": 789.3150194102979
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -12486,7 +12483,7 @@
           "bb_lower": 790.8033041739967
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -14135,25 +14132,25 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 118.75,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 118.66,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.606753337555011,
-      "rsi_14": 44.56841136065354,
-      "atr_pct": 0.00316390977443611,
-      "atr_14": 0.3757142857142881,
-      "market_signal": "BEARISH",
+      "trend_strength": 0.5729548562976121,
+      "rsi_14": 43.38096623205042,
+      "atr_pct": 0.00308805470612316,
+      "atr_14": 0.36642857142857416,
+      "market_signal": "NEUTRAL",
       "signal_status": "OK",
-      "signal_score": -0.18492662676669774,
+      "signal_score": -0.10856704564987357,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
         "RSI_BEARISH",
-        "ABOVE_AVERAGE_VOLUME",
-        "LOW_VOLATILITY"
+        "LOW_VOLATILITY",
+        "NO_CLEAR_DIRECTIONAL_EDGE"
       ],
       "backtest": {
         "final_capital": 340.02168644601124,
@@ -14182,35 +14179,22 @@
         "payoff_ratio": 0.8055540937984916,
         "max_consecutive_losses": 21
       },
-      "ema_10": 118.74850646686707,
-      "ema_20": 118.94904098068561,
-      "ema_50": 119.48851817646964,
-      "sma_20": 118.93300000000002,
-      "sma_50": 119.9002,
-      "macd": -0.3065938671151116,
-      "macd_signal": -0.35972406260072565,
-      "macd_histogram": 0.05313019548561404,
-      "bb_upper": 119.75764780372997,
-      "bb_middle": 118.93300000000002,
-      "bb_lower": 118.10835219627008,
+      "ema_10": 118.73241438198214,
+      "ema_20": 118.92151326823937,
+      "ema_50": 119.45602726758848,
+      "sma_20": 118.87650000000001,
+      "sma_50": 119.84540000000001,
+      "macd": -0.2933619861291419,
+      "macd_signal": -0.3464516473064089,
+      "macd_histogram": 0.053089661177267045,
+      "bb_upper": 119.60813583851322,
+      "bb_middle": 118.87650000000001,
+      "bb_lower": 118.1448641614868,
       "support_20": 117.82,
-      "resistance_20": 120.18,
-      "volume_ratio_20": 1.7220136724009294,
-      "closed_candles": 4866,
+      "resistance_20": 119.87,
+      "volume_ratio_20": 0.08737440885819871,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 121.15,
-          "high": 121.5,
-          "low": 120.96,
-          "close": 121.18,
-          "volume": 219.006,
-          "ema_20": 120.02439699296261,
-          "sma_50": 118.9316,
-          "bb_upper": 121.03999753703631,
-          "bb_middle": 120.025,
-          "bb_lower": 119.0100024629637
-        },
         {
           "timestamp": 1798177500000,
           "open": 121.18,
@@ -15757,6 +15741,19 @@
           "bb_upper": 119.75764780372997,
           "bb_middle": 118.93300000000002,
           "bb_lower": 118.10835219627008
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 118.76,
+          "high": 118.86,
+          "low": 118.66,
+          "close": 118.66,
+          "volume": 7.988,
+          "ema_20": 118.92151326823937,
+          "sma_50": 119.84540000000001,
+          "bb_upper": 119.60813583851322,
+          "bb_middle": 118.87650000000001,
+          "bb_lower": 118.1448641614868
         }
       ],
       "data_update_status": "SUCCESS",
@@ -15767,11 +15764,11 @@
       "symbol": "QNT/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -17397,7 +17394,7 @@
           "bb_lower": 117.72822416929417
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -19036,7 +19033,7 @@
           "bb_lower": 118.05002183572377
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -20687,19 +20684,19 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 465.8,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 465.7,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.5416894963279572,
-      "rsi_14": 58.72825816361673,
-      "atr_pct": 0.00269888977488807,
-      "atr_14": 1.257142857142863,
+      "trend_strength": 0.5629023254886776,
+      "rsi_14": 58.01573983228725,
+      "atr_pct": 0.0025307524770698574,
+      "atr_14": 1.1785714285714326,
       "market_signal": "BULLISH",
       "signal_status": "OK",
-      "signal_score": 0.16481482367881614,
+      "signal_score": 0.20400335647056794,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
@@ -20708,61 +20705,48 @@
         "LOW_VOLATILITY"
       ],
       "backtest": {
-        "final_capital": 111.76140115043839,
-        "total_return_pct": -88.82385988495616,
-        "trades_count": 1446,
-        "win_rate_pct": 9.266943291839558,
-        "max_drawdown_pct": 88.82385988495616,
+        "final_capital": 111.56160942088519,
+        "total_return_pct": -88.84383905791148,
+        "trades_count": 1447,
+        "win_rate_pct": 9.260539046302695,
+        "max_drawdown_pct": 88.8438390579115,
         "risk_per_trade_percent": 0.5,
         "stop_loss_atr_multiple": 2.0,
         "max_position_percent": 100.0
       },
       "performance": {
-        "trades_count": 1446,
+        "trades_count": 1447,
         "wins": 134,
-        "losses": 1312,
+        "losses": 1313,
         "breakeven": 0,
-        "win_rate_pct": 9.266943291839558,
+        "win_rate_pct": 9.260539046302695,
         "gross_profit": 44.05028250914358,
-        "gross_loss": 932.2888813587053,
-        "net_profit": -888.2385988495618,
-        "profit_factor": 0.04724960620032847,
+        "gross_loss": 932.4886730882586,
+        "net_profit": -888.438390579115,
+        "profit_factor": 0.04723948266658923,
         "profit_factor_status": "finite",
-        "expectancy_per_trade": -0.6142728899374562,
+        "expectancy_per_trade": -0.6139864482233,
         "average_win": 0.328733451560773,
-        "average_loss": -0.7105860376209644,
-        "payoff_ratio": 0.4626230099614251,
+        "average_loss": -0.7101970092065945,
+        "payoff_ratio": 0.46287642344202734,
         "max_consecutive_losses": 117
       },
-      "ema_10": 464.9587273076791,
-      "ema_20": 464.4703666249507,
-      "ema_50": 464.5916426993518,
-      "sma_20": 464.325,
-      "sma_50": 464.56200000000007,
-      "macd": 0.4319265719682335,
-      "macd_signal": 0.13746931730957274,
-      "macd_histogram": 0.29445725465866074,
-      "bb_upper": 466.36154118503123,
-      "bb_middle": 464.325,
-      "bb_lower": 462.28845881496875,
+      "ema_10": 465.09350416082833,
+      "ema_20": 464.5874745654316,
+      "ema_50": 464.6351076915341,
+      "sma_20": 464.4799999999999,
+      "sma_50": 464.49799999999993,
+      "macd": 0.4705016174611387,
+      "macd_signal": 0.20407577733988594,
+      "macd_histogram": 0.2664258401212528,
+      "bb_upper": 466.4381624034606,
+      "bb_middle": 464.4799999999999,
+      "bb_lower": 462.5218375965392,
       "support_20": 462.0,
       "resistance_20": 467.2,
-      "volume_ratio_20": 0.6779385372103244,
-      "closed_candles": 4866,
+      "volume_ratio_20": 0.5363606276471983,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 467.0,
-          "high": 468.3,
-          "low": 466.8,
-          "close": 467.6,
-          "volume": 770.372,
-          "ema_20": 464.9298741518345,
-          "sma_50": 462.89599999999996,
-          "bb_upper": 467.0215881953192,
-          "bb_middle": 464.88,
-          "bb_lower": 462.73841180468077
-        },
         {
           "timestamp": 1798177500000,
           "open": 467.5,
@@ -22309,6 +22293,19 @@
           "bb_upper": 466.36154118503123,
           "bb_middle": 464.325,
           "bb_lower": 462.28845881496875
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 465.7,
+          "high": 465.8,
+          "low": 465.5,
+          "close": 465.7,
+          "volume": 362.129,
+          "ema_20": 464.5874745654316,
+          "sma_50": 464.49799999999993,
+          "bb_upper": 466.4381624034606,
+          "bb_middle": 464.4799999999999,
+          "bb_lower": 462.5218375965392
         }
       ],
       "data_update_status": "SUCCESS",
@@ -22319,11 +22316,11 @@
       "symbol": "BNB/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -23948,7 +23945,7 @@
           "bb_lower": 460.18898549913484
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -25584,7 +25581,7 @@
           "bb_lower": 461.1647081332217
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -27235,19 +27232,19 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 59.97,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 59.94,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.0916538381679798,
-      "rsi_14": 47.244560700143325,
-      "atr_pct": 0.003358822268276996,
-      "atr_14": 0.20142857142857146,
+      "trend_strength": 0.10212985700765011,
+      "rsi_14": 46.24088226453072,
+      "atr_pct": 0.003265169931836601,
+      "atr_14": 0.19571428571428587,
       "market_signal": "NEUTRAL",
       "signal_status": "OK",
-      "signal_score": -0.06955714125719066,
+      "signal_score": -0.014496997606736579,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
@@ -27282,35 +27279,22 @@
         "payoff_ratio": 0.7515908305225586,
         "max_consecutive_losses": 38
       },
-      "ema_10": 59.97599264553443,
-      "ema_20": 59.9910883214751,
-      "ema_50": 60.27723805148419,
-      "sma_20": 59.92199999999999,
-      "sma_50": 60.368199999999995,
-      "macd": -0.06638808106831107,
-      "macd_signal": -0.11876680039596142,
-      "macd_histogram": 0.052378719327650355,
-      "bb_upper": 60.18011625288687,
-      "bb_middle": 59.92199999999999,
-      "bb_lower": 59.66388374711311,
+      "ema_10": 59.969448528164534,
+      "ema_20": 59.9862227670489,
+      "ema_50": 60.26401302985736,
+      "sma_20": 59.926,
+      "sma_50": 60.3364,
+      "macd": -0.06391828521618237,
+      "macd_signal": -0.10779709736000562,
+      "macd_histogram": 0.04387881214382325,
+      "bb_upper": 60.18262423892601,
+      "bb_middle": 59.926,
+      "bb_lower": 59.669375761073994,
       "support_20": 59.63,
       "resistance_20": 60.36,
-      "volume_ratio_20": 0.328398836017943,
-      "closed_candles": 4866,
+      "volume_ratio_20": 0.3060483012391922,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 61.65,
-          "high": 61.83,
-          "low": 61.6,
-          "close": 61.67,
-          "volume": 61337.619,
-          "ema_20": 61.38863655917488,
-          "sma_50": 60.9508,
-          "bb_upper": 61.68783574560545,
-          "bb_middle": 61.4345,
-          "bb_lower": 61.18116425439455
-        },
         {
           "timestamp": 1798177500000,
           "open": 61.67,
@@ -28857,6 +28841,19 @@
           "bb_upper": 60.18011625288687,
           "bb_middle": 59.92199999999999,
           "bb_lower": 59.66388374711311
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 59.97,
+          "high": 60.0,
+          "low": 59.92,
+          "close": 59.94,
+          "volume": 7517.506,
+          "ema_20": 59.9862227670489,
+          "sma_50": 60.3364,
+          "bb_upper": 60.18262423892601,
+          "bb_middle": 59.926,
+          "bb_lower": 59.669375761073994
         }
       ],
       "data_update_status": "SUCCESS",
@@ -28867,11 +28864,11 @@
       "symbol": "SOL/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -30497,7 +30494,7 @@
           "bb_lower": 59.216602368087955
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -32135,7 +32132,7 @@
           "bb_lower": 59.45104460574344
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -33786,19 +33783,19 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 3.878,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 3.868,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.8175111214775794,
-      "rsi_14": 32.811515338568114,
-      "atr_pct": 0.007459662565387162,
-      "atr_14": 0.028928571428571415,
+      "trend_strength": 0.9416999431677064,
+      "rsi_14": 31.2332844989769,
+      "atr_pct": 0.007146550450583535,
+      "atr_14": 0.02764285714285711,
       "market_signal": "BEARISH",
       "signal_status": "OK",
-      "signal_score": -0.4112476444539958,
+      "signal_score": -0.417232163714539,
       "signal_strength": "MODERATE",
       "signal_reasons": [
         "RANGE_REGIME",
@@ -33832,35 +33829,22 @@
         "payoff_ratio": 0.8528264569098227,
         "max_consecutive_losses": 27
       },
-      "ema_10": 3.9143781872185786,
-      "ema_20": 3.9307411140289683,
-      "ema_50": 3.9957662569253505,
-      "sma_20": 3.9199999999999995,
-      "sma_50": 4.01206,
-      "macd": -0.026810622756550107,
-      "macd_signal": -0.031010082903730685,
-      "macd_histogram": 0.004199460147180579,
-      "bb_upper": 3.975594963800976,
-      "bb_middle": 3.9199999999999995,
-      "bb_lower": 3.864405036199023,
-      "support_20": 3.87,
+      "ema_10": 3.905945789542473,
+      "ema_20": 3.924765769835733,
+      "ema_50": 3.9907558154772977,
+      "sma_20": 3.9156500000000003,
+      "sma_50": 4.00622,
+      "macd": -0.02872998331653731,
+      "macd_signal": -0.030554062986292013,
+      "macd_histogram": 0.0018240796697547024,
+      "bb_upper": 3.9731905074711,
+      "bb_middle": 3.9156500000000003,
+      "bb_lower": 3.8581094925289006,
+      "support_20": 3.858,
       "resistance_20": 3.997,
-      "volume_ratio_20": 0.5563985124763027,
-      "closed_candles": 4866,
+      "volume_ratio_20": 0.5978709937128239,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 4.256,
-          "high": 4.271,
-          "low": 4.24,
-          "close": 4.26,
-          "volume": 6577.98,
-          "ema_20": 4.2456314992075805,
-          "sma_50": 4.16742,
-          "bb_upper": 4.365145939487991,
-          "bb_middle": 4.25925,
-          "bb_lower": 4.153354060512009
-        },
         {
           "timestamp": 1798177500000,
           "open": 4.26,
@@ -35407,6 +35391,19 @@
           "bb_upper": 3.975594963800976,
           "bb_middle": 3.9199999999999995,
           "bb_lower": 3.864405036199023
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 3.877,
+          "high": 3.879,
+          "low": 3.858,
+          "close": 3.868,
+          "volume": 2709.03,
+          "ema_20": 3.924765769835733,
+          "sma_50": 4.00622,
+          "bb_upper": 3.9731905074711,
+          "bb_middle": 3.9156500000000003,
+          "bb_lower": 3.8581094925289006
         }
       ],
       "data_update_status": "SUCCESS",
@@ -35417,11 +35414,11 @@
       "symbol": "PROM/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -37047,7 +37044,7 @@
           "bb_lower": 3.822248352018738
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -38684,7 +38681,7 @@
           "bb_lower": 3.8607185899536867
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -40334,19 +40331,19 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 7.817,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 7.813,
       "market_regime": "RANGE",
       "trend_regime": "RANGE",
       "volatility_regime": "NORMAL",
-      "trend_strength": 0.1215206391533722,
-      "rsi_14": 50.34200992780962,
-      "atr_pct": 0.0036915879310659744,
-      "atr_14": 0.028857142857142724,
+      "trend_strength": 0.08678073739853877,
+      "rsi_14": 49.367582796883916,
+      "atr_pct": 0.0035197747344169793,
+      "atr_14": 0.027499999999999858,
       "market_signal": "NEUTRAL",
       "signal_status": "OK",
-      "signal_score": 0.024340911270393572,
+      "signal_score": 0.07092780726703295,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
@@ -40380,35 +40377,22 @@
         "payoff_ratio": 0.5685859596130121,
         "max_consecutive_losses": 54
       },
-      "ema_10": 7.807556684091111,
-      "ema_20": 7.809932947243625,
-      "ema_50": 7.834757293925794,
-      "sma_20": 7.805499999999999,
-      "sma_50": 7.854220000000001,
-      "macd": -0.007729623795184715,
-      "macd_signal": -0.013834571111812329,
-      "macd_histogram": 0.006104947316627614,
-      "bb_upper": 7.847630748863965,
-      "bb_middle": 7.805499999999999,
-      "bb_lower": 7.763369251136034,
+      "ema_10": 7.808546377892727,
+      "ema_20": 7.810225047506137,
+      "ema_50": 7.833904066713018,
+      "sma_20": 7.807,
+      "sma_50": 7.851459999999999,
+      "macd": -0.006679093963710692,
+      "macd_signal": -0.012403475682192001,
+      "macd_histogram": 0.00572438171848131,
+      "bb_upper": 7.847938978978948,
+      "bb_middle": 7.807,
+      "bb_lower": 7.766061021021053,
       "support_20": 7.739,
       "resistance_20": 7.861,
-      "volume_ratio_20": 0.7810520190670932,
-      "closed_candles": 4866,
+      "volume_ratio_20": 0.3158598134395254,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 7.957,
-          "high": 7.984,
-          "low": 7.949,
-          "close": 7.956,
-          "volume": 11544.46,
-          "ema_20": 7.9253301179265625,
-          "sma_50": 7.898960000000001,
-          "bb_upper": 7.974456759372496,
-          "bb_middle": 7.93155,
-          "bb_lower": 7.888643240627503
-        },
         {
           "timestamp": 1798177500000,
           "open": 7.956,
@@ -41955,6 +41939,19 @@
           "bb_upper": 7.847630748863965,
           "bb_middle": 7.805499999999999,
           "bb_lower": 7.763369251136034
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 7.816,
+          "high": 7.819,
+          "low": 7.811,
+          "close": 7.813,
+          "volume": 2529.09,
+          "ema_20": 7.810225047506137,
+          "sma_50": 7.851459999999999,
+          "bb_upper": 7.847938978978948,
+          "bb_middle": 7.807,
+          "bb_lower": 7.766061021021053
         }
       ],
       "data_update_status": "SUCCESS",
@@ -41965,11 +41962,11 @@
       "symbol": "LINK/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -41983,7 +41980,7 @@
       "atr_14": 0.03764285714285703,
       "market_signal": "BEARISH",
       "signal_status": "OK",
-      "signal_score": -0.18983208443193852,
+      "signal_score": -0.1898320844319385,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
@@ -43595,7 +43592,7 @@
           "bb_lower": 7.724757260663001
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -45232,7 +45229,7 @@
           "bb_lower": 7.743083679419639
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -46883,19 +46880,19 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 2.234,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 2.231,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "RANGE",
       "volatility_regime": "LOW",
-      "trend_strength": 0.6592350227556028,
-      "rsi_14": 44.21699592526675,
-      "atr_pct": 0.0051796904975060865,
-      "atr_14": 0.011571428571428597,
+      "trend_strength": 0.6804211600408727,
+      "rsi_14": 42.626427661781456,
+      "atr_pct": 0.004770442466542871,
+      "atr_14": 0.010642857142857145,
       "market_signal": "BEARISH",
       "signal_status": "OK",
-      "signal_score": -0.1370999322475347,
+      "signal_score": -0.1425985696650658,
       "signal_strength": "WEAK",
       "signal_reasons": [
         "RANGE_REGIME",
@@ -46930,35 +46927,22 @@
         "payoff_ratio": 0.8137050671202851,
         "max_consecutive_losses": 21
       },
-      "ema_10": 2.2369114048770147,
-      "ema_20": 2.241102680222999,
-      "ema_50": 2.2463713658133764,
-      "sma_20": 2.24105,
-      "sma_50": 2.2533000000000003,
-      "macd": -0.005310459132166212,
-      "macd_signal": -0.005236841307364667,
-      "macd_histogram": -7.361782480154542e-05,
-      "bb_upper": 2.260342226412427,
-      "bb_middle": 2.24105,
-      "bb_lower": 2.221757773587573,
+      "ema_10": 2.235836603990285,
+      "ema_20": 2.240140520201761,
+      "ema_50": 2.2457685671540286,
+      "sma_20": 2.23955,
+      "sma_50": 2.25266,
+      "macd": -0.005453652072231918,
+      "macd_signal": -0.005280203460338117,
+      "macd_histogram": -0.0001734486118938009,
+      "bb_upper": 2.256979572569293,
+      "bb_middle": 2.23955,
+      "bb_lower": 2.2221204274307067,
       "support_20": 2.218,
-      "resistance_20": 2.272,
-      "volume_ratio_20": 0.6920663521508326,
-      "closed_candles": 4866,
+      "resistance_20": 2.262,
+      "volume_ratio_20": 0.26071642043623955,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 2.275,
-          "high": 2.286,
-          "low": 2.272,
-          "close": 2.278,
-          "volume": 79348.7,
-          "ema_20": 2.2593498489659467,
-          "sma_50": 2.23548,
-          "bb_upper": 2.276547221960676,
-          "bb_middle": 2.2617000000000003,
-          "bb_lower": 2.2468527780393246
-        },
         {
           "timestamp": 1798177500000,
           "open": 2.278,
@@ -48505,6 +48489,19 @@
           "bb_upper": 2.260342226412427,
           "bb_middle": 2.24105,
           "bb_lower": 2.221757773587573
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 2.234,
+          "high": 2.234,
+          "low": 2.229,
+          "close": 2.231,
+          "volume": 24033.7,
+          "ema_20": 2.240140520201761,
+          "sma_50": 2.25266,
+          "bb_upper": 2.256979572569293,
+          "bb_middle": 2.23955,
+          "bb_lower": 2.2221204274307067
         }
       ],
       "data_update_status": "SUCCESS",
@@ -48515,11 +48512,11 @@
       "symbol": "NEAR/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -50143,7 +50140,7 @@
           "bb_lower": 2.2213959462252357
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -51780,7 +51777,7 @@
           "bb_lower": 2.207967101993683
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -53431,82 +53428,70 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 42.14,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 42.06,
       "market_regime": "LOW_VOLATILITY",
       "trend_regime": "UPTREND",
       "volatility_regime": "LOW",
-      "trend_strength": 1.5712700420592856,
-      "rsi_14": 66.96210903035245,
-      "atr_pct": 0.003559563360227803,
-      "atr_14": 0.1499999999999996,
+      "trend_strength": 1.5517443011125154,
+      "rsi_14": 60.55072309229613,
+      "atr_pct": 0.00356633380884451,
+      "atr_14": 0.1500000000000001,
       "market_signal": "BULLISH",
       "signal_status": "OK",
-      "signal_score": 0.35508276693653157,
-      "signal_strength": "MODERATE",
+      "signal_score": 0.20590968578232563,
+      "signal_strength": "WEAK",
       "signal_reasons": [
         "UPTREND_REGIME",
         "POSITIVE_MOMENTUM",
         "RSI_BULLISH",
+        "ABOVE_AVERAGE_VOLUME",
         "LOW_VOLATILITY"
       ],
       "backtest": {
-        "final_capital": 203.30609462600256,
-        "total_return_pct": -79.66939053739975,
-        "trades_count": 1404,
-        "win_rate_pct": 17.236467236467238,
-        "max_drawdown_pct": 79.66939053739975,
+        "final_capital": 202.81378248331384,
+        "total_return_pct": -79.71862175166862,
+        "trades_count": 1405,
+        "win_rate_pct": 17.22419928825623,
+        "max_drawdown_pct": 79.71862175166862,
         "risk_per_trade_percent": 0.5,
         "stop_loss_atr_multiple": 2.0,
         "max_position_percent": 100.0
       },
       "performance": {
-        "trades_count": 1404,
+        "trades_count": 1405,
         "wins": 242,
-        "losses": 1162,
+        "losses": 1163,
         "breakeven": 0,
-        "win_rate_pct": 17.236467236467238,
+        "win_rate_pct": 17.22419928825623,
         "gross_profit": 87.55087176477133,
-        "gross_loss": 884.2447771387696,
-        "net_profit": -796.6939053739983,
-        "profit_factor": 0.09901203154184023,
+        "gross_loss": 884.7370892814583,
+        "net_profit": -797.186217516687,
+        "profit_factor": 0.09895693627569746,
         "profit_factor_status": "finite",
-        "expectancy_per_trade": -0.5674458015484318,
+        "expectancy_per_trade": -0.5673923256346526,
         "average_win": 0.3617804618378981,
-        "average_loss": -0.7609679665566003,
-        "payoff_ratio": 0.4754214076513155,
+        "average_loss": -0.760736964128511,
+        "payoff_ratio": 0.47556577226709157,
         "max_consecutive_losses": 35
       },
-      "ema_10": 41.981269245330125,
-      "ema_20": 41.89931246676271,
-      "ema_50": 41.90655004346525,
-      "sma_20": 41.8255,
-      "sma_50": 41.9252,
-      "macd": 0.07175609604595223,
-      "macd_signal": 0.01950458584421985,
-      "macd_histogram": 0.05225151020173238,
-      "bb_upper": 42.156224961266005,
-      "bb_middle": 41.8255,
-      "bb_lower": 41.49477503873399,
+      "ema_10": 41.99558392799737,
+      "ema_20": 41.91461604135674,
+      "ema_50": 41.91256768881956,
+      "sma_20": 41.847,
+      "sma_50": 41.917199999999994,
+      "macd": 0.07469920064674085,
+      "macd_signal": 0.030543508804724052,
+      "macd_histogram": 0.0441556918420168,
+      "bb_upper": 42.17999249241447,
+      "bb_middle": 41.847,
+      "bb_lower": 41.51400750758553,
       "support_20": 41.55,
       "resistance_20": 42.26,
-      "volume_ratio_20": 0.6178547497551673,
-      "closed_candles": 4866,
+      "volume_ratio_20": 1.669362209456768,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 42.36,
-          "high": 42.59,
-          "low": 42.36,
-          "close": 42.58,
-          "volume": 3003.967,
-          "ema_20": 42.3803221293284,
-          "sma_50": 42.319,
-          "bb_upper": 42.61553988407574,
-          "bb_middle": 42.393,
-          "bb_lower": 42.170460115924264
-        },
         {
           "timestamp": 1798177500000,
           "open": 42.57,
@@ -55053,6 +55038,19 @@
           "bb_upper": 42.156224961266005,
           "bb_middle": 41.8255,
           "bb_lower": 41.49477503873399
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 42.14,
+          "high": 42.14,
+          "low": 41.98,
+          "close": 42.06,
+          "volume": 3024.942,
+          "ema_20": 41.91461604135674,
+          "sma_50": 41.917199999999994,
+          "bb_upper": 42.17999249241447,
+          "bb_middle": 41.847,
+          "bb_lower": 41.51400750758553
         }
       ],
       "data_update_status": "SUCCESS",
@@ -55063,11 +55061,11 @@
       "symbol": "LTC/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -56693,7 +56691,7 @@
           "bb_lower": 41.44283845561251
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -58331,7 +58329,7 @@
           "bb_lower": 41.437145125900095
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -59981,24 +59979,25 @@
         "target_timeframe": "15m",
         "aligned": true
       },
-      "timestamp": 1798283700000,
-      "candle_close_time": "2026-12-26T11:30:00+00:00",
-      "close": 1.021,
-      "market_regime": "DOWNTREND",
-      "trend_regime": "DOWNTREND",
-      "volatility_regime": "NORMAL",
-      "trend_strength": 1.0030331587854822,
-      "rsi_14": 37.12296636114049,
-      "atr_pct": 0.004267524835595367,
-      "atr_14": 0.004357142857142869,
+      "timestamp": 1798284600000,
+      "candle_close_time": "2026-12-26T11:45:00+00:00",
+      "close": 1.022,
+      "market_regime": "LOW_VOLATILITY",
+      "trend_regime": "RANGE",
+      "volatility_regime": "LOW",
+      "trend_strength": 0.9409254676018651,
+      "rsi_14": 39.539027578850146,
+      "atr_pct": 0.004053676265026578,
+      "atr_14": 0.0041428571428571625,
       "market_signal": "BEARISH",
       "signal_status": "OK",
-      "signal_score": -0.26669207484589685,
+      "signal_score": -0.12154754083152473,
       "signal_strength": "WEAK",
       "signal_reasons": [
-        "DOWNTREND_REGIME",
+        "RANGE_REGIME",
         "NEGATIVE_MOMENTUM",
-        "RSI_BEARISH"
+        "RSI_BEARISH",
+        "LOW_VOLATILITY"
       ],
       "backtest": {
         "final_capital": 259.8807901937049,
@@ -60027,35 +60026,22 @@
         "payoff_ratio": 0.6661917506001852,
         "max_consecutive_losses": 33
       },
-      "ema_10": 1.0228172986281416,
-      "ema_20": 1.0255183349978405,
-      "ema_50": 1.0326889869476692,
-      "sma_20": 1.0257,
-      "sma_50": 1.0356999999999998,
-      "macd": -0.003856252360642687,
-      "macd_signal": -0.004047534824976487,
-      "macd_histogram": 0.0001912824643337998,
-      "bb_upper": 1.0340689903810942,
-      "bb_middle": 1.0257,
-      "bb_lower": 1.0173310096189059,
+      "ema_10": 1.0226686988775704,
+      "ema_20": 1.0251832554742366,
+      "ema_50": 1.032269810988937,
+      "sma_20": 1.0251,
+      "sma_50": 1.03508,
+      "macd": -0.0036759200539964176,
+      "macd_signal": -0.003973211870780473,
+      "macd_histogram": 0.0002972918167840552,
+      "bb_upper": 1.0326868306952817,
+      "bb_middle": 1.0251,
+      "bb_lower": 1.0175131693047181,
       "support_20": 1.017,
       "resistance_20": 1.034,
-      "volume_ratio_20": 0.3518784979598026,
-      "closed_candles": 4866,
+      "volume_ratio_20": 0.13705303965367768,
+      "closed_candles": 4867,
       "candles": [
-        {
-          "timestamp": 1798176600000,
-          "open": 1.056,
-          "high": 1.06,
-          "low": 1.055,
-          "close": 1.057,
-          "volume": 10394.16,
-          "ema_20": 1.051899100126605,
-          "sma_50": 1.05066,
-          "bb_upper": 1.0564383203412668,
-          "bb_middle": 1.0512,
-          "bb_lower": 1.045961679658733
-        },
         {
           "timestamp": 1798177500000,
           "open": 1.055,
@@ -61602,6 +61588,19 @@
           "bb_upper": 1.0340689903810942,
           "bb_middle": 1.0257,
           "bb_lower": 1.0173310096189059
+        },
+        {
+          "timestamp": 1798284600000,
+          "open": 1.021,
+          "high": 1.022,
+          "low": 1.02,
+          "close": 1.022,
+          "volume": 1646.81,
+          "ema_20": 1.0251832554742366,
+          "sma_50": 1.03508,
+          "bb_upper": 1.0326868306952817,
+          "bb_middle": 1.0251,
+          "bb_lower": 1.0175131693047181
         }
       ],
       "data_update_status": "SUCCESS",
@@ -61612,11 +61611,11 @@
       "symbol": "RENDER/USDT",
       "timeframe": "30m",
       "timeframe_sync": {
-        "status": "aligned",
+        "status": "waiting_for_close",
         "source_timeframe": "15m",
         "target_timeframe": "30m",
-        "timestamp": 1798282800000,
-        "aligned": true
+        "timestamp": 1798284600000,
+        "aligned": null
       },
       "timestamp": 1798282800000,
       "candle_close_time": "2026-12-26T11:30:00+00:00",
@@ -63242,7 +63241,7 @@
           "bb_lower": 1.0149190923519733
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -64880,7 +64879,7 @@
           "bb_lower": 1.0195550758324525
         }
       ],
-      "data_update_status": "SUCCESS",
+      "data_update_status": "NO_NEW_DATA",
       "catch_up_complete": true,
       "status": "ok"
     },
@@ -66526,21 +66525,6 @@
     "status": "ok",
     "items": [
       {
-        "source": "Google News · Equities",
-        "source_group": "equities",
-        "title": "META_TITLE_QUOTE - Yahoo Finance",
-        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5oRWFDOUk5RnFwTHd2QWxnZnYwNXZRTEtYaDRVUXZZVEJrSW5aWGdPZ1BwSFJtQ2RXWGY2OGJiTzU5MGZrbjZhUlNQdGZmUQ?oc=5",
-        "published_at": "2026-12-26T10:35:09+00:00",
-        "topics": [
-          "crypto_market"
-        ],
-        "sentiment": "neutral",
-        "impact_level": "low",
-        "affected_assets": [],
-        "analysis_type": "keyword_heuristic",
-        "impact_assessment": "potential_not_causal"
-      },
-      {
         "source": "Google News · Funds and ETFs",
         "source_group": "institutional",
         "title": "Crypto: Zcash Crushes XRP and Solana in ETF Inflows - Cointribune",
@@ -66733,21 +66717,6 @@
         "title": "The 4 Best Stocks to Hold If the Market Gets Rough in 2027 - The Motley Fool",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNUnVCZEEzUmZfa2xySG9pUW1HX0czZHk2ekV1UkNQZF9VZmJqWDZaT2F6dlNQZVVlb1ZpbzlwMWdRd1RpVUdObVdBUGxqazZGMHVVYUI3X083U3BtUUd1c2xWQTViN1RMMTlYWXZQMHI5dG5WdkFCWmxXemRMaVJrUjVNX0FHS3RMR1FtbVNEc3FnWW9FQnlhMEs3cFV3Mnh2VzE4?oc=5",
         "published_at": "2026-12-26T07:26:02+00:00",
-        "topics": [
-          "equities_cross_market"
-        ],
-        "sentiment": "neutral",
-        "impact_level": "medium",
-        "affected_assets": [],
-        "analysis_type": "keyword_heuristic",
-        "impact_assessment": "potential_not_causal"
-      },
-      {
-        "source": "Google News · Equities",
-        "source_group": "equities",
-        "title": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control? - www.stonex.com",
-        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNYVVwN3Vuck1UUW5fRF80d3YyOWNxdm9EQ3FTNy03aEtKNTJ2UTZwNWlSc1VROGdSM001SDViZ3JLRFh0VWtQN1NjdEEyWjR2R3NyemZ1NjFyelR5X21FZGxQOF85Z016eHhFMWxjVDZjX3ZyNm43QTQyc0tfV3NPbUxBMFpKTG1QUU9jSE84ajc4YVlpendpUjRNRlNwN0ZmdWpIQU1valN3bkREZGVzM0Zfc1lQU2ZtOTRSZjQ4em1ZV0x4N3hLMnBxZm1NQVVSZ2l5aFBiMmt5dw?oc=5",
-        "published_at": "2026-12-26T05:26:50+00:00",
         "topics": [
           "equities_cross_market"
         ],
@@ -67150,6 +67119,38 @@
         "affected_assets": [],
         "analysis_type": "keyword_heuristic",
         "impact_assessment": "potential_not_causal"
+      },
+      {
+        "source": "Google News · Crypto Arabic",
+        "source_group": "crypto",
+        "title": "أفضل تطبيق 2026: 5 منصات وسعت انتشار العملات المشفرة - Bitcoin News",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRmRXSkotTjU0RDZXb0dOblJ5UVV0Ql9hSnFwZ2c0aVp3TDlsdzlaOXdUZU40SnhqWkJVVTItMmVJbkg2cTVlYWpLU0lsT3RCcVVQZ1d5WFljcm9BR1RUTzBLVEVzYVR2aHpVZ1NGeUNzblZqb1hzSHRQSXA3RjdVMmh2bks4bmNFWUh2ZUkzZ2dfQXZpcklLUXBWNTRaTzV1Zjlv?oc=5",
+        "published_at": "2026-12-25T20:17:55+00:00",
+        "topics": [
+          "crypto_market"
+        ],
+        "sentiment": "neutral",
+        "impact_level": "low",
+        "affected_assets": [
+          "BTC"
+        ],
+        "analysis_type": "keyword_heuristic",
+        "impact_assessment": "potential_not_causal"
+      },
+      {
+        "source": "Google News · Equities",
+        "source_group": "equities",
+        "title": "3 AI Chip Stocks to Watch After the $250 Billion Nvidia Demand Report - Yahoo Finance",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNbVJIdXNUSW03a1N3cURQLXQxZTVPc2VldXdkVW96TjRqc0llVjQzUTRoUkJtWEsxek96Q2RFQTFCRVJTU21fNlJtSTZXMHloc1VRWGxVcjE4bUhrNDBzNjRWd004YlJFWFRGVC1uTTlCWldIZTMwR0ZOYkI2anJwUjBHSkR0N3UxUTdoblhEdw?oc=5",
+        "published_at": "2026-12-25T20:09:45+00:00",
+        "topics": [
+          "equities_cross_market"
+        ],
+        "sentiment": "neutral",
+        "impact_level": "medium",
+        "affected_assets": [],
+        "analysis_type": "keyword_heuristic",
+        "impact_assessment": "potential_not_causal"
       }
     ],
     "sources": [
@@ -67163,7 +67164,7 @@
     ],
     "source_count": 7,
     "failed_sources": [],
-    "fetched_at": "2026-12-26T11:30:28.803196+00:00",
+    "fetched_at": "2026-12-26T11:47:08.034025+00:00",
     "analysis_disclaimer": "Keyword-based topic and sentiment tags are informational, not verified causal price-impact analysis.",
     "fear_greed": {
       "status": "ok",
