@@ -18,6 +18,7 @@ def generate():
     generated_at = datetime.now(timezone.utc).isoformat()
     snapshot = {
         "project": "RL-k6",
+        "model_quality": {},
         "status": "ok",
         "generated_at": generated_at,
         "live_orders": False,
@@ -31,6 +32,18 @@ def generate():
     for timeframe in TIMEFRAMES:
         model_path = PROJECT_ROOT / "storage" / "models" / f"forecast_model_{timeframe}.pkl"
         model = load_model(model_path)
+        report_path = PROJECT_ROOT / "reports" / f"forecast_model_{timeframe}.json"
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+        metrics = report.get("metrics", {})
+        snapshot["model_quality"][timeframe] = {
+            "evaluation": report.get("evaluation"),
+            "training_rows": report.get("training_rows"),
+            "test_rows": metrics.get("rows"),
+            "accuracy": metrics.get("accuracy"),
+            "log_loss": metrics.get("log_loss"),
+            "brier_score": metrics.get("brier_score"),
+            "generated_at": generated_at,
+        }
         frame_result = {"generated_at": generated_at, "symbols": {}}
         required = list(model.feature_columns_)
 
