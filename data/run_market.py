@@ -106,10 +106,6 @@ def _market_result(symbol, timeframe):
     # Historical simulation only: signals act on the following candle.
     backtest_result = backtest(signalled, timeframe)
     performance_result = calculate_performance_report(backtest_result["trades"])
-    profit_factor = performance_result["profit_factor"]
-    if not math.isfinite(profit_factor):
-        profit_factor = None
-
     interval_close_ms = {
         "15m": 15 * 60 * 1000,
         "30m": 30 * 60 * 1000,
