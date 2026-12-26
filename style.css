@@ -330,13 +330,30 @@ body { /* تنسيق هذا العنصر */
   overflow: hidden; /* المحتوى الزائد */
 } /* نهاية التنسيق */
 
-.news-track { /* تنسيق هذا العنصر */
-  width: 100%; /* العرض */
+@keyframes news-scroll-rtl {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+.news-track { /* نص الأخبار المتحرك من اليمين إلى اليسار */
+  display: inline-block; /* يسمح بتحريك النص كاملاً */
+  flex: 0 0 auto; /* يمنع ضغط عرض النص */
+  width: max-content; /* عرض بحسب طول العناوين */
+  max-width: none; /* لا يقص العناوين الطويلة */
   color: var(--text-color); /* لون النص */
-  white-space: nowrap; /* التفاف النص */
-  overflow: hidden; /* المحتوى الزائد */
-  text-overflow: ellipsis; /* شكل النص الطويل */
-} /* نهاية التنسيق */
+  direction: rtl; /* اتجاه قراءة الأخبار */
+  text-align: right; /* محاذاة النص العربي */
+  white-space: nowrap; /* إبقاء العناوين في سطر واحد */
+  overflow: visible; /* إظهار النص أثناء الحركة */
+  text-overflow: clip; /* عدم استبدال النص بنقاط */
+  animation: news-scroll-rtl 42s linear infinite; /* تمرير مستمر من اليمين لليسار */
+  will-change: transform; /* تحسين حركة الشريط */
+}
+
+.news-ticker:hover .news-track { animation-play-state: paused; } /* إيقاف الحركة عند تمرير المؤشر */
+@media (prefers-reduced-motion: reduce) {
+  .news-track { animation: none; width: 100%; white-space: normal; }
+}
 
 /* ─── القسم 4: الخوف والطمع ─── */
 .section-fear { /* تنسيق هذا العنصر */
