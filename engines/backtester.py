@@ -5,8 +5,11 @@ import pandas as pd
 from config.risk_config import FEE_RATE, INITIAL_CAPITAL, SLIPPAGE_RATE
 from data.candle_time import filter_closed_candles
 
-def backtest(candles, timeframe, initial_capital=INITIAL_CAPITAL, now_ms=None, signal_column="market_signal"):
+def backtest(candles, timeframe, initial_capital=INITIAL_CAPITAL, now_ms=None, signal_column="market_signal", allow_short=False):
     """Simulate one-candle trades from directional signals.
+
+    Bearish signals are ignored by default for Spot-compatible long-only results.
+    Set allow_short=True only for explicitly requested long/short research.
 
     A signal on a closed candle is acted on at the next candle's open, and
     the position is closed at that candle's close.
@@ -20,6 +23,8 @@ def backtest(candles, timeframe, initial_capital=INITIAL_CAPITAL, now_ms=None, s
             raise TypeError(f"{name} must be a number")
         if not math.isfinite(value) or not 0 <= value < 1:
             raise ValueError(f"{name} must be in [0, 1)")
+    if not isinstance(allow_short, bool):
+        raise TypeError("allow_short must be a boolean")
     closed = filter_closed_candles(candles, timeframe, now_ms=now_ms)
     required = {"timestamp", "open", "close", signal_column}
     missing = required - set(closed.columns)
@@ -38,7 +43,8 @@ def backtest(candles, timeframe, initial_capital=INITIAL_CAPITAL, now_ms=None, s
     trades = []
     for i in range(len(closed) - 1):
         signal = closed.iloc[i][signal_column]
-        side = 1 if signal == "BULLISH" else -1 if signal == "BEARISH" else 0
+        # Binance Spot is long-only by default; short simulation is explicit research mode.
+        side = 1 if signal == "BULLISH" else -1 if allow_short and signal == "BEARISH" else 0
         if not side:
             continue
         entry = float(prices.iloc[i + 1]["open"])
