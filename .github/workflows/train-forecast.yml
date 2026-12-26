@@ -1,0 +1,109 @@
+name: RL-K6 Forecast Model Training
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/replace-dashboard-with-approved-ui
+    paths:
+      - ".github/workflows/train-forecast.yml"
+      - "engines/train_forecast.py"
+      - "engines/forecast_dataset.py"
+      - "engines/forecast_targets.py"
+      - "engines/model_trainer.py"
+      - "engines/data_splitter.py"
+      - "config/settings.py"
+      - "config/markets.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rl-k6-market-update
+  cancel-in-progress: false
+
+jobs:
+  train-forecast-models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout RL-K6 source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          path: source
+
+      - name: Checkout persistent market data
+        uses: actions/checkout@v4
+        with:
+          ref: market-data
+          path: market-data-store
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: source/requirements.txt
+
+      - name: Install dependencies
+        working-directory: source
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Restore validated candle history
+        run: |
+          mkdir -p source/storage source/reports
+          if [ -d market-data-store/storage ]; then
+            cp -a market-data-store/storage/. source/storage/
+          fi
+
+      - name: Train and validate all timeframe models
+        working-directory: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          for timeframe in 15m 30m 1h 4h; do
+            echo "Training forecast model for ${timeframe}"
+            python -m engines.train_forecast --timeframe "${timeframe}"
+            model="storage/models/forecast_model_${timeframe}.pkl"
+            report="reports/forecast_model_${timeframe}.json"
+            test -s "${model}"
+            test -s "${report}"
+            python - "${report}" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          metrics = report.get("metrics", {})
+          if report.get("evaluation") != "chronological_out_of_sample_test":
+              raise SystemExit("Forecast report is missing chronological out-of-sample evaluation")
+          if report.get("training_rows", 0) < 2 or metrics.get("rows", 0) < 1:
+              raise SystemExit("Forecast report contains insufficient train/test rows")
+          if not report.get("feature_columns") or len(report.get("training_classes", [])) < 2:
+              raise SystemExit("Forecast report is missing fitted features or classes")
+          print("Validated report:", sys.argv[1])
+          PY
+          done
+
+      - name: Persist trained models and evaluation reports
+        run: |
+          set -euo pipefail
+          mkdir -p market-data-store/storage/models market-data-store/reports
+          cp source/storage/models/forecast_model_*.pkl market-data-store/storage/models/
+          cp source/reports/forecast_model_*.json market-data-store/reports/
+          cd market-data-store
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f storage/models reports/forecast_model_*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Train RL-K6 forecast models $(date -u +'%Y-%m-%dT%H:%MZ')"
+            git push origin market-data
+          else
+            echo "Forecast models and reports are already up to date."
+          fi
