@@ -74,7 +74,7 @@
     if (!tickerWidth || !textWidth) return;
     newsTrack.style.setProperty("--news-ticker-width", tickerWidth + "px");
     /* سرعة ثابتة منخفضة حتى لا تتسارع الأخبار الطويلة */
-    const duration = Math.max(70, (textWidth + tickerWidth) / 12);
+    const duration = Math.max(45, (textWidth + tickerWidth) / 32);
     newsTrack.style.setProperty("--news-duration", duration.toFixed(1) + "s");
   }
 
