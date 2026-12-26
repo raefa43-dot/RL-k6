@@ -185,18 +185,21 @@ function renderModules(market,forecast) {
   }
 
   const updates=Array.isArray(market.data_updates)?market.data_updates:[];
-  const successful=updates.filter(x=>x.status==="SUCCESS").length;
+  // NO_NEW_DATA is healthy: the stored series is already current.
+  const successful=updates.filter(x=>["SUCCESS","NO_NEW_DATA"].includes(x.status)).length;
+  const partial=updates.filter(x=>x.status==="PARTIAL").length;
+  const failed=updates.filter(x=>x.status==="FAILED").length;
   const gaps=updates.reduce((sum,x)=>sum+(Number(x.gaps)||0),0);
   const caught=updates.filter(x=>x.catch_up_complete===true).length;
   const syncRows=results.filter(x=>x.timeframe!=="15m"&&x.timeframe_sync);
   const aligned=syncRows.filter(x=>x.timeframe_sync.status==="aligned").length;
   const syncIssues=syncRows.filter(x=>["mismatch","target_candle_missing"].includes(x.timeframe_sync.status)).length;
   setModule("data-integrity",{
-    status:"فحص بيانات موصول · "+successful+"/"+updates.length+" تحديث ناجح",
+    status:"فحص بيانات موصول · "+successful+"/"+updates.length+" سلسلة سليمة",
     values:[updates.length?fmt(successful/updates.length*100,1)+"%":"—",fmt(gaps,0),
       syncRows.length?aligned+"/"+syncRows.length+" متزامن":"بانتظار الفحص"],
-    note:"اكتمال اللحاق بالتاريخ: "+caught+"/"+updates.length+
-      " سلسلة. مزامنة 15m مع الأطر الأعلى: "+aligned+"/"+syncRows.length+
+    note:"السلاسل قيد اللحاق: "+partial+"، الفاشلة: "+failed+"، المكتملة حتى آخر شمعة مغلقة: "+
+      caught+"/"+updates.length+". مزامنة 15m مع الأطر الأعلى: "+aligned+"/"+syncRows.length+
       " متزامن، و"+syncIssues+" حالات اختلاف. لا تُحتسب الفواصل التي لم تغلق بعد كاختلاف."
   });
 
