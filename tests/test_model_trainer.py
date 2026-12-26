@@ -89,6 +89,39 @@ class ModelTrainerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             with self.assertRaisesRegex(ValueError, "absent from training"):
                 train_model(split, model_path=Path(temp) / "m.pkl", report_path=Path(temp) / "r.json", epochs=2)
+    def test_rejects_empty_or_misaligned_training_and_test_partitions(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            base = {
+                "train": {
+                    "features": pd.DataFrame({"x": [1, 2]}),
+                    "targets": pd.DataFrame({"target": ["A", "B"]}),
+                },
+                "test": {
+                    "features": pd.DataFrame({"x": [3, 4]}),
+                    "targets": pd.DataFrame({"target": ["A", "B"]}),
+                },
+            }
+            mismatched = {
+                **base,
+                "test": {
+                    "features": pd.DataFrame({"x": [3, 4]}),
+                    "targets": pd.DataFrame({"target": ["A"]}),
+                },
+            }
+            with self.assertRaisesRegex(ValueError, "matching row counts"):
+                train_model(mismatched, model_path=root / "m.pkl", report_path=root / "r.json", epochs=2)
+
+            empty_test = {
+                **base,
+                "test": {
+                    "features": pd.DataFrame({"x": []}),
+                    "targets": pd.DataFrame({"target": []}),
+                },
+            }
+            with self.assertRaisesRegex(ValueError, "non-empty DataFrame"):
+                train_model(empty_test, model_path=root / "m.pkl", report_path=root / "r.json", epochs=2)
+
     def test_rejects_invalid_optimizer_configuration(self):
         for kwargs in (
             {"learning_rate": float("nan")}, {"learning_rate": float("inf")},

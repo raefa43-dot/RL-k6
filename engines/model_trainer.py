@@ -124,8 +124,17 @@ class ProbabilisticClassifier:
         return np.asarray(self.classes_, dtype=object)[probabilities.argmax(axis=1)]
 
 def _metrics(model, features, targets):
-    actual = pd.Series(targets).astype(str).to_numpy()
+    if not isinstance(features, pd.DataFrame) or features.empty:
+        raise ValueError("evaluation features must be a non-empty DataFrame")
+    actual_series = pd.Series(targets).reset_index(drop=True)
+    if actual_series.empty or len(features) != len(actual_series):
+        raise ValueError("evaluation features and targets must be non-empty and aligned")
+    if actual_series.isna().any():
+        raise ValueError("evaluation targets must not contain missing values")
+    actual = actual_series.astype(str).to_numpy()
     probabilities = model.predict_proba(features)
+    if probabilities.shape != (len(actual), len(model.classes_)) or not np.isfinite(probabilities).all():
+        raise ValueError("model produced invalid evaluation probabilities")
     predicted = np.asarray(model.classes_, dtype=object)[probabilities.argmax(axis=1)]
     class_index = {name: index for index, name in enumerate(model.classes_)}
     matrix = np.zeros((len(model.classes_), len(model.classes_)), dtype=int)
@@ -174,8 +183,14 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
     for name, part in (("train", train_part), ("test", test_part)):
         if not isinstance(part, dict) or "features" not in part or "targets" not in part:
             raise ValueError(f"{name} partition must contain features and targets")
+        if not isinstance(part["features"], pd.DataFrame) or part["features"].empty:
+            raise ValueError(f"{name} features must be a non-empty DataFrame")
+        if not isinstance(part["targets"], pd.DataFrame) or part["targets"].empty:
+            raise ValueError(f"{name} targets must be a non-empty DataFrame")
         if target_column not in part["targets"]:
             raise ValueError(f"target column not found in {name}: {target_column}")
+        if len(part["features"]) != len(part["targets"]):
+            raise ValueError(f"{name} features and targets must have matching row counts")
     model = ProbabilisticClassifier(learning_rate, epochs, l2)
     model.fit(train_part["features"], train_part["targets"][target_column])
     metrics = _metrics(model, test_part["features"], test_part["targets"][target_column])
