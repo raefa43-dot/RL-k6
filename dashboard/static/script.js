@@ -65,17 +65,21 @@
     button.addEventListener("click", () => selectTab(button.dataset.tab)); // عند وقوع الحدث نفّذ
   }); // نهاية الكتلة
 
-  /* إبراز الأرقام داخل الخبر نفسه مع إبقاء النص آمناً */
+  /* شريط الأخبار: اتجاه حركة LTR مع إبقاء اتجاه قراءة كل عنوان RTL */
   const newsTicker = document.querySelector(".news-ticker");
   function updateNewsTickerMotion() {
-    if (!newsTrack || !newsTicker) return;
+    if (!newsTrack || !newsTicker || !newsTrack.childElementCount) return;
     const tickerWidth = newsTicker.clientWidth;
     const textWidth = newsTrack.scrollWidth;
-    if (!tickerWidth || !textWidth) return;
+    if (tickerWidth <= 0 || textWidth <= 0) return;
     newsTrack.style.setProperty("--news-ticker-width", tickerWidth + "px");
-    /* سرعة ثابتة منخفضة حتى لا تتسارع الأخبار الطويلة */
+    /* سرعة ثابتة محسوبة من طول الأخبار والمسافة الكاملة */
     const duration = Math.max(45, (textWidth + tickerWidth) / 32);
     newsTrack.style.setProperty("--news-duration", duration.toFixed(1) + "s");
+    /* إعادة بدء الحركة بعد إعادة القياس أو وصول عناوين جديدة */
+    newsTrack.style.animation = "none";
+    void newsTrack.offsetWidth;
+    newsTrack.style.animation = "";
   }
 
   function renderNewsTicker(text) {
@@ -84,7 +88,6 @@
     newsTrack.replaceChildren();
     let numberIndex = 0;
     const numberPattern = /[+\-−]?\s?(?:[$€£])?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s?%?/gu;
-
     headlines.forEach((headline, index) => {
       const item = document.createElement("span");
       item.className = "news-item";
@@ -110,7 +113,14 @@
         newsTrack.appendChild(separator);
       }
     });
-    requestAnimationFrame(updateNewsTickerMotion); // قياس عرض الأخبار بعد اكتمال تحديث DOM
+    if (!headlines.length) {
+      const empty = document.createElement("span");
+      empty.className = "news-item news-status";
+      empty.dir = "rtl";
+      empty.textContent = "لا توجد أخبار منشورة حالياً";
+      newsTrack.appendChild(empty);
+    }
+    requestAnimationFrame(updateNewsTickerMotion); // قياس المسار وإعادة تشغيله بعد الرسم
   }
 
   if (newsTicker && typeof ResizeObserver !== "undefined") {
