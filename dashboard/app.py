@@ -443,15 +443,17 @@ def gauges_api():
         return jsonify({
             "project": "RL-k6", "status": "ok", "source": "closed_local_candles",
             "symbol": symbol, "timeframe": timeframe,
-            "btc": {"price": f"{btc['close']:.4f}", "change": pct(btc["change"]),
-                    "trend": btc_label, "strength": strength_label(btc["strength"])},
+            "btc": {"price": f"{selected['close']:.4f}", "change": pct(selected["change"]),
+                    "trend": selected_label, "strength": strength_label(selected["strength"])},
             "compare": {"value": pct(relative), "change": pct(selected["change"]),
                         "trend": relative_label, "strength": "مقارنة 20 شمعة"},
             "trend": {"value": selected_label, "change": pct(selected["change"]),
                       "dir": selected_label, "power": strength_label(selected["strength"])},
             "rs": {"value": pct(relative), "change": pct(selected["change"]),
-                   "trend": relative_label, "level": strength_label(
-                       abs(relative) if relative is not None else None)},
+                   "trend": relative_label, "level": (
+                       "تفوق" if relative is not None and relative > 0.05 else
+                       "تراجع" if relative is not None and relative < -0.05 else
+                       "متوازن" if relative is not None else "غير متاح")},
             "live_orders": False, "paper_trading": False,
         })
     except FileNotFoundError as exc:
