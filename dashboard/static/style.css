@@ -336,14 +336,15 @@ body { /* تنسيق هذا العنصر */
   color: var(--text-color); /* لون النص */
   white-space: nowrap; /* منع التفاف العناوين */
   overflow: hidden; /* إخفاء النص خارج حدود الشريط */
-  direction: rtl; /* بدء ظهور العناوين من اليمين */
+  direction: ltr; /* ضبط مسار حركة النص من اليمين إلى اليسار */
+  text-align: left; /* محاذاة النص مع اتجاه الحركة */
 }
 
 .news-track-content { /* النص الفعلي الذي يتحرك داخل الشريط */
   display: inline-block; /* جعل النص قابلاً للتحريك */
   width: max-content; /* الاحتفاظ بعرض جميع العناوين */
   max-width: none; /* منع قص النص */
-  padding-inline-start: 100%; /* بدء الحركة من خارج الطرف الأيمن */
+  padding-left: 100%; /* دفع النص ليبدأ خارج الطرف الأيمن */
   font-size: 11px; /* حجم صغير مناسب لارتفاع شريط الأخبار */
   line-height: 1.4; /* ضبط ارتفاع السطر */
   white-space: nowrap; /* إبقاء العناوين في سطر واحد */
