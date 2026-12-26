@@ -83,10 +83,12 @@ def portfolio_backtest(
     peak_concurrent = 0
     last_marks = {}
 
-    def marked_equity():
+    def marked_equity(exclude_symbol=None):
         # Spot equity = available cash + liquidation value of owned assets.
         value = cash_equity
         for symbol, position in positions.items():
+            if symbol == exclude_symbol:
+                continue
             mark = last_marks.get(symbol, position["entry"])
             exit_fill = mark * (1 - SLIPPAGE_RATE)
             value += position["qty"] * exit_fill * (1 - FEE_RATE)
@@ -124,7 +126,7 @@ def portfolio_backtest(
             "fees_paid": fees, "pnl": pnl, "return_pct": pnl / position["notional"] * 100,
             "entry_cost": entry_cost, "exit_proceeds": exit_proceeds,
             "capital_before": before,
-            "capital_after": marked_equity() - position["qty"] * exit_fill * (1 - FEE_RATE),
+            "capital_after": marked_equity(exclude_symbol=symbol),
         }
         trades.append(trade)
         last_marks[symbol] = raw_exit
