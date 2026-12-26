@@ -36,9 +36,13 @@ def _data_freshness(exchange, timeframe, last_timestamp):
     if latest_closed is None:
         return {"status": "unknown", "age_intervals": None, "latest_closed_timestamp": None}
     interval = TIMEFRAME_MS[timeframe]
-    age = max(0, (int(latest_closed) - int(last_timestamp)) // interval)
+    age = (int(latest_closed) - int(last_timestamp)) // interval
+    if int(last_timestamp) > int(latest_closed):
+        freshness_status = "future"
+    else:
+        freshness_status = "fresh" if age == 0 else "stale"
     return {
-        "status": "fresh" if age == 0 else "stale",
+        "status": freshness_status,
         "age_intervals": int(age),
         "latest_closed_timestamp": int(latest_closed),
     }
@@ -129,6 +133,13 @@ def update_market_data(exchange, symbols=None, timeframes=None, limit=100):
                     if local_data.empty:
                         raise ValueError("Local candle storage is empty")
                     last_timestamp = int(local_data["timestamp"].iloc[-1])
+                    latest_closed = _latest_closed_timestamp(exchange, timeframe)
+                    if latest_closed is not None and last_timestamp > latest_closed:
+                        raise ValueError(
+                            "Stored latest candle is ahead of the latest closed "
+                            f"{timeframe} candle: stored={last_timestamp}, "
+                            f"latest_closed={latest_closed}"
+                        )
                 except FileNotFoundError:
                     local_data = None
                     last_timestamp = None

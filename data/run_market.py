@@ -91,6 +91,28 @@ def _timeframe_sync_result(symbol, timeframe, target_candles):
         }
 
 
+def _market_data_status(update_status):
+    """Only label a market result healthy when its stored candles are current."""
+    if not isinstance(update_status, dict):
+        return "stale"
+
+    update_state = update_status.get("status")
+    if update_state == "FAILED":
+        return "stale"
+    if update_state == "PARTIAL" or update_status.get("catch_up_complete") is not True:
+        return "catching_up"
+
+    freshness = update_status.get("freshness")
+    freshness_status = (
+        freshness.get("status") if isinstance(freshness, dict) else None
+    )
+    if freshness_status != "fresh":
+        return "stale"
+    if update_state in {"SUCCESS", "NO_NEW_DATA"}:
+        return "ok"
+    return "stale"
+
+
 def _market_result(symbol, timeframe):
     candles = load_candles(symbol, timeframe)
     candles = filter_closed_candles(candles, timeframe)
@@ -233,12 +255,7 @@ def main():
                     update_status.get("catch_up_complete")
                     if update_status else None
                 )
-                if update_state == "FAILED":
-                    result["status"] = "stale"
-                elif update_state == "PARTIAL":
-                    result["status"] = "catching_up"
-                else:
-                    result["status"] = "ok"
+                result["status"] = _market_data_status(update_status)
                 market_results.append(result)
             except Exception as exc:
                 market_results.append({
