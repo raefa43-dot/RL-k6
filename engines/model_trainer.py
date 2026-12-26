@@ -111,13 +111,54 @@ class ProbabilisticClassifier:
             gradient[1:] += self.l2 * weights[1:]
             weights -= self.learning_rate * gradient
         self.weights_ = weights
+        self.temperature_ = 1.0
         return self
 
-    def predict_proba(self, features):
+    def _logits(self, features):
         if not hasattr(self, "weights_"):
             raise ValueError("model is not fitted")
         matrix = self._transform(features)
-        return _softmax(np.column_stack([np.ones(len(matrix)), matrix]) @ self.weights_)
+        return np.column_stack([np.ones(len(matrix)), matrix]) @ self.weights_
+
+    def predict_proba(self, features):
+        temperature = float(getattr(self, "temperature_", 1.0))
+        if not np.isfinite(temperature) or temperature <= 0:
+            raise ValueError("model calibration temperature is invalid")
+        return _softmax(self._logits(features) / temperature)
+
+    def fit_temperature(self, features, targets):
+        """Fit scalar temperature on a chronological validation partition only."""
+        logits = self._logits(features)
+        actual_series = pd.Series(targets).reset_index(drop=True)
+        if len(actual_series) != len(logits) or actual_series.empty or actual_series.isna().any():
+            raise ValueError("validation features and targets must be non-empty and aligned")
+        actual = actual_series.astype(str).to_numpy()
+        class_index = {name: index for index, name in enumerate(self.classes_)}
+        if set(actual) != set(self.classes_):
+            raise ValueError("validation partition must contain every training class")
+        y = np.asarray([class_index[label] for label in actual], dtype=int)
+
+        def nll(log_temperature):
+            temperature = float(np.exp(log_temperature))
+            scaled = logits / temperature
+            shifted = scaled - np.max(scaled, axis=1, keepdims=True)
+            log_normalizer = np.log(np.exp(shifted).sum(axis=1))
+            log_prob = shifted[np.arange(len(y)), y] - log_normalizer
+            return float(-np.mean(log_prob))
+
+        baseline = nll(0.0)
+        grid = np.linspace(np.log(0.05), np.log(20.0), 241)
+        best_log_temperature = min(grid, key=nll)
+        best_loss = nll(best_log_temperature)
+        self.temperature_ = float(np.exp(best_log_temperature))
+        return {
+            "status": "fitted",
+            "method": "scalar_temperature_scaling",
+            "temperature": self.temperature_,
+            "validation_rows": int(len(y)),
+            "validation_log_loss_before": baseline,
+            "validation_log_loss_after": best_loss,
+        }
 
     def predict(self, features):
         probabilities = self.predict_proba(features)
@@ -163,11 +204,25 @@ def _metrics(model, features, targets):
             "f1_score": float(f1),
         }
         predicted_counts[label] = predicted_count
+    confidence = probabilities.max(axis=1)
+    correct = (actual == predicted).astype(float)
+    calibration_error = 0.0
+    bin_edges = np.linspace(0.0, 1.0, 11)
+    for bin_index in range(10):
+        lower, upper = bin_edges[bin_index], bin_edges[bin_index + 1]
+        in_bin = (confidence >= lower) & (
+            confidence <= upper if bin_index == 9 else confidence < upper
+        )
+        if in_bin.any():
+            calibration_error += float(in_bin.mean()) * abs(
+                float(correct[in_bin].mean()) - float(confidence[in_bin].mean())
+            )
     return {
         "rows": int(len(actual)),
         "accuracy": float(np.mean(actual == predicted)),
         "log_loss": float(-np.mean(np.log(chosen))),
         "brier_score": float(np.mean(np.sum((probabilities - one_hot) ** 2, axis=1))),
+        "expected_calibration_error_10_bins": float(calibration_error),
         "classes": list(model.classes_),
         "confusion_matrix": matrix.tolist(),
         "class_metrics": class_metrics,
@@ -191,8 +246,34 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
             raise ValueError(f"target column not found in {name}: {target_column}")
         if len(part["features"]) != len(part["targets"]):
             raise ValueError(f"{name} features and targets must have matching row counts")
+    validation_part = split.get("validation")
+    if validation_part is not None:
+        if (not isinstance(validation_part, dict)
+                or "features" not in validation_part or "targets" not in validation_part
+                or not isinstance(validation_part["features"], pd.DataFrame)
+                or validation_part["features"].empty
+                or not isinstance(validation_part["targets"], pd.DataFrame)
+                or validation_part["targets"].empty
+                or target_column not in validation_part["targets"]
+                or len(validation_part["features"]) != len(validation_part["targets"])):
+            raise ValueError("validation partition must contain non-empty aligned features and targets")
+
     model = ProbabilisticClassifier(learning_rate, epochs, l2)
     model.fit(train_part["features"], train_part["targets"][target_column])
+    calibration = {"status": "not_available", "method": None, "temperature": 1.0}
+    if validation_part is not None:
+        try:
+            calibration = model.fit_temperature(
+                validation_part["features"], validation_part["targets"][target_column]
+            )
+        except ValueError as exc:
+            calibration = {
+                "status": "unavailable",
+                "reason": str(exc),
+                "method": None,
+                "temperature": 1.0,
+            }
+            model.temperature_ = 1.0
     metrics = _metrics(model, test_part["features"], test_part["targets"][target_column])
     model_file, report_file = Path(model_path), Path(report_path)
     model_file.parent.mkdir(parents=True, exist_ok=True)
@@ -217,6 +298,7 @@ def train_model(split, target_column="target", model_path=DEFAULT_MODEL_PATH,
             },
         },
         "metrics": metrics,
+        "calibration": calibration,
         "preprocessing_fit_partition": "train",
         "live_trading": False,
     }
