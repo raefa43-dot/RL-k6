@@ -25,6 +25,7 @@ def home():
 
 
 @app.get("/research")
+@app.get("/research.html")
 def research():
     return render_template("research.html")
 
