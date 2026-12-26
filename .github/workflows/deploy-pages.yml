@@ -27,6 +27,8 @@ jobs:
           mkdir -p site/static
           cp dashboard/templates/index.html site/index.html
           cp dashboard/templates/research.html site/research.html
+          cp gauge-btc.png site/gauge-btc.png
+          cp gauge-fg.png site/gauge-fg.png
           cp dashboard/static/style.css site/static/style.css
           cp dashboard/static/script.js site/static/script.js
           cp dashboard/static/chart.js site/static/chart.js
