@@ -105,6 +105,18 @@ class PortfolioBacktesterTests(unittest.TestCase):
         self.assertEqual(result["trades_count"], 0)
         self.assertEqual(result["final_capital"], 1000.0)
 
+    def test_equity_curve_marks_open_positions_to_market(self):
+        data = candles(
+            ["BULLISH", "NEUTRAL", "NEUTRAL", "NEUTRAL"],
+            opens=[100, 101, 102, 103],
+            closes=[100.5, 110, 112, 115],
+        )
+        result = portfolio_backtest({"BTC/USDT": data}, "15m", now_ms=4000000)
+        by_timestamp = {point["timestamp"]: point["equity"] for point in result["equity_curve"] if point["timestamp"] is not None}
+        self.assertGreater(by_timestamp[900000], 1000.0)
+        self.assertGreater(result["max_drawdown_pct"], 0.0)
+        self.assertAlmostEqual(result["final_equity"], result["final_capital"])
+
     def test_trade_accounts_for_fees_slippage_and_equity(self):
         result = portfolio_backtest({
             "BTC/USDT": candles(["BULLISH", "NEUTRAL", "NEUTRAL"]),
