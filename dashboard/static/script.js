@@ -282,6 +282,65 @@
     return el.innerHTML; // إرجاع النتيجة
   } // نهاية الكتلة
 
+
+  /* ربط العدادات بمخرجات /api/gauges المحسوبة من الشموع المغلقة */
+  let gaugePair = "BTC/USDT";
+  let gaugeTimeframe = "15m";
+  let gaugeRequestId = 0;
+
+  async function refreshMarketGauges() {
+    const requestId = ++gaugeRequestId;
+    const query = new URLSearchParams({
+      symbol: gaugePair,
+      timeframe: gaugeTimeframe
+    });
+    try {
+      const response = await fetch("/api/gauges?" + query.toString(), {
+        cache: "no-store"
+      });
+      const payload = await response.json();
+      if (requestId !== gaugeRequestId) return;
+      if (!response.ok || payload.project !== "RL-k6" ||
+          payload.live_orders !== false || payload.status !== "ok") {
+        throw new Error(payload.message || "تعذر تحديث العدادات");
+      }
+      document.dispatchEvent(new CustomEvent("rlk6:gauges-update", {
+        detail: {
+          btc: payload.btc,
+          compare: payload.compare,
+          trend: payload.trend,
+          rs: payload.rs
+        }
+      }));
+    } catch (error) {
+      if (requestId !== gaugeRequestId) return;
+      console.warn("RL-K6 market gauges unavailable:", error);
+      ["gaugeBtcPrice", "gaugeCompareValue", "gaugeTrendValue", "gaugeRsValue"]
+        .forEach(id => setText(id, "غير متاح"));
+    }
+  }
+
+  document.addEventListener("rlk6:pair-change", (event) => {
+    const raw = String(event.detail?.pair || "");
+    const normalized = raw.includes("/") ? raw : raw.replace(/(USDT)$/, "/$1");
+    if (!normalized) return;
+    gaugePair = normalized;
+    refreshMarketGauges();
+  });
+
+  document.addEventListener("rlk6:timeframe-change", (event) => {
+    const timeframe = String(event.detail?.timeframe || "");
+    if (!["15m", "30m", "1h", "4h"].includes(timeframe)) {
+      gaugeTimeframe = timeframe;
+    } else {
+      gaugeTimeframe = timeframe;
+    }
+    refreshMarketGauges();
+  });
+
+  refreshMarketGauges();
+  window.setInterval(refreshMarketGauges, 60000);
+
   /* ═══════════════════════════════════════
      3) شاشة الشموع — الأدوات والجدول
      ═══════════════════════════════════════ */
