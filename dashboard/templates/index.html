@@ -1,56 +1,353 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d12">
-<title>RL-k6 — Quant Terminal</title>
-<link rel="stylesheet" href="./static/style.css?v=f0a9ac4">
-</head>
-<body>
-<header class="masthead">
-  <a class="wordmark" href="./research.html#current" aria-label="فتح صفحة RL-k6 للتحليلات"><span class="mark">RL<span>6</span></span><span><b>RL-k6</b><small>QUANT RESEARCH TERMINAL</small></span></a>
-  <nav class="main-nav" aria-label="التنقل"><a class="active" href="#market">الأسواق</a><a href="./research.html#current">السوق الحالي</a><a href="./research.html#forecast">التنبؤات</a><a href="./research.html#comparison">القوة النسبية</a></nav>
-  <div class="mast-actions"><span class="venue"><i></i> BINANCE SPOT</span><span class="connection"><i></i><span id="data-health">بانتظار البيانات</span></span><button id="refresh" aria-label="تحديث البيانات" title="تحديث البيانات">↻</button></div>
-</header>
-<div class="market-tape" aria-label="شريط السوق"><div class="tape-label">MARKET WATCH</div><div class="tape-items"><span>BTC / USDT <b>SPOT</b></span><span>ETH / USDT <b>SPOT</b></span><span>SOL / USDT <b>SPOT</b></span><span>BNB / USDT <b>SPOT</b></span><span class="tape-status">PUBLIC MARKET DATA · READ ONLY</span></div></div>
-<div class="news-line" id="news"><span class="news-tag"><i></i> آخر الأخبار</span><div class="ticker-window"><div id="news-headlines" class="news-headlines">جارٍ تحميل الأخبار...</div></div><span class="news-en">NEWS WIRE</span></div>
-<main id="overview">
-  <section class="instrument-bar" id="market">
-    <div class="instrument-name"><span class="coin-avatar">₿</span><div><small>BINANCE · SPOT MARKET</small><h1 id="selected-symbol">BTC/USDT</h1></div><span id="selected-regime" class="regime-chip">بانتظار البيانات</span></div>
-    <div class="last-price"><small>آخر إغلاق متاح · USDT</small><b id="selected-price">—</b></div>
-    <div class="instrument-meta"><span>الفاصل</span><select id="timeframe"><option value="15m">15m</option><option value="30m">30m</option><option value="1h">1h</option><option value="4h">4h</option></select><span class="closed-tag">● شموع مغلقة فقط</span></div>
-  </section>
-  <section class="workspace">
-    <aside class="watch-column">
-      <div class="panel-title"><div><small>WATCHLIST</small><h2>الأصول</h2></div><span id="coin-count">—</span></div>
-      <div class="watch-head"><span>زوج التداول</span><span>السعر</span></div>
-      <div id="coin-list" class="coin-list"><p class="placeholder">جارٍ تحميل الأسواق...</p></div>
-      <div class="watch-note">الأسعار من آخر شمعة مغلقة</div>
-    </aside>
-    <section class="chart-column">
-      <div class="chart-head"><div><small>PRICE ACTION</small><b>مخطط السعر</b></div><div class="chart-tools"><label><input id="show-ema20" type="checkbox" checked> EMA 20</label><label><input id="show-sma50" type="checkbox"> SMA 50</label><label><input id="show-bbands" type="checkbox"> Bollinger</label></div></div>
-      <div class="chart-stage"><div class="chart-axis-label">PRICE · USDT</div><canvas id="price-chart" role="img" aria-label="مخطط الشموع اليابانية"></canvas><div id="chart-empty" class="chart-empty" hidden><b>لا توجد شموع متاحة</b><span>بانتظار بيانات OHLC المغلقة</span></div></div>
-      <div class="chart-legend"><span><i class="up"></i> صاعد</span><span><i class="down"></i> هابط</span><span id="candle-time">وقت إغلاق آخر شمعة: —</span></div>
-      <div class="selected-candle" id="selected-candle"><b>تفاصيل الشمعة</b><span>اختر شمعة من الرسم لعرض بيانات OHLCV.</span></div>
-      <div class="indicator-strip">
-        <div><small>الاتجاه</small><b id="metric-trend">—</b></div><div><small>قوة الاتجاه</small><b id="metric-strength">—</b></div><div><small>RSI · 14</small><b id="metric-rsi">—</b></div><div><small>ATR %</small><b id="metric-atr">—</b></div><div><small>MACD</small><b id="metric-macd">—</b></div><div><small>نشاط الحجم</small><b id="metric-volume">—</b></div><div><small>الدعم · 20</small><b id="metric-support">—</b></div><div><small>المقاومة · 20</small><b id="metric-resistance">—</b></div>
-      </div>
-    </section>
-    <aside class="right-column">
-      <section class="side-module">
-        <div class="panel-title"><div><small>MARKET DEPTH</small><h2>دفتر الأوامر</h2></div><span class="module-glyph">≋</span></div>
-        <div class="empty-depth"><b>غير متاح</b><p>لقطة البيانات الحالية لا تحتوي على مستويات دفتر الأوامر. لن نعرض أرقاماً تقديرية.</p></div>
-        <div class="module-foot">Binance Public API · قراءة عامة</div>
-      </section>
-      <section class="side-module system-module">
-        <div class="panel-title"><div><small>SYSTEM INTEGRITY</small><h2>حالة النظام</h2></div><span class="integrity">●</span></div>
-        <div class="integrity-row"><span>التداول الحقيقي</span><b>متوقف</b></div><div class="integrity-row"><span>التداول الورقي</span><b>متوقف</b></div><div class="integrity-row"><span>الشموع المفتوحة</span><b>مستبعدة</b></div>
-        <p id="data-summary">بانتظار ملخص حالة البيانات.</p>
-      </section>
-      <section class="sync-module"><span>آخر مزامنة</span><b id="updated-at">لم يصل تحديث بعد</b></section>
-    </aside>
-  </section>
-  <footer><b>RL-k6</b><span>QUANTITATIVE RESEARCH</span><span class="footer-sep">·</span><span>بيانات عامة فقط — لا تنفيذ صفقات</span><span class="footer-spacer"></span><span id="stat-symbols">—</span><span>أصول</span><span id="stat-frames">—</span><span>أطر زمنية</span><span id="stat-results">—</span><span>نتائج</span></footer>
-</main>
-<script src="./static/app.js"></script>
-</body></html>
+<!doctype html> <!-- نوع الملف: صفحة ويب -->
+<html lang="ar" dir="rtl"> <!-- بداية الصفحة -->
+<!--
+دليل الأقسام والأدوات (RL-K6)
+  1) الهيدر: زر 𝕽𝕷 يفتح القائمة الجانبية، وبجانبه اسم المنصة.
+  2) القائمة الجانبية: روابط الأقسام.
+  3) أزرار التنقل: الأسواق، السوق الحالي، التنبؤات، القوة النسبية.
+  4) شريط الأخبار: يعرض أخبار السوق.
+  5) الخوف والطمع: قيمة ومقياس.
+  6) العدادات: اختيار العملة يعمل، وكل عداد يعرض رقماً وتغيره.
+  7) الفريمات: تغيير إطار الشمعة الزمني.
+  8) المقياسان: صورتان ثابتتان.
+  9) قائمة الأدوات: مؤشرات، رسم، إعدادات، إظهار الجدول.
+ 10) المؤشرات المرسومة: EMA وSMA وBollinger وVolume فقط.
+ 11) الشموع: تكبير وسحب وتقاطع، والبيانات من Binance.
+ 12) الجدول الكمي: OHLCV وRSI وEMA وSMA، والاتجاه والإشارة والتوقع.
+ملفات المشروع: index.html (الهيكل) · style.css (الشكل) · script.js (الأزرار) · chart.js (الشموع)
+-->
+<head> <!-- بداية رأس الصفحة -->
+  <meta charset="utf-8"> <!-- إعدادات الصفحة -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- إعدادات الصفحة -->
+  <meta name="theme-color" content="#101722"> <!-- إعدادات الصفحة -->
+  <title>RL-K6</title> <!-- عنوان الصفحة -->
+  <link rel="stylesheet" href="/static/style.css"> <!-- ربط ملف التنسيق -->
+  <script src="/static/script.js" defer></script> <!-- ربط ملف البرمجة -->
+  <script src="/static/chart.js" defer></script> <!-- محرك الشموع: يُحمّل بعد script.js -->
+</head> <!-- نهاية رأس الصفحة -->
+<body> <!-- بداية محتوى الصفحة -->
+  <main class="terminal" aria-label="واجهة RL-K6"> <!-- المحتوى الرئيسي -->
+
+    <!-- ═══════════════════════════════════════════
+         القسم 1: الهيدر المختصر وزر القائمة الجانبية
+         ═══════════════════════════════════════════ -->
+    <section class="section section-header" data-section="header"> <!-- بداية قسم -->
+      <header class="site-header"> <!-- بداية رأس الصفحة -->
+        <div class="brand"> <!-- حاوية -->
+          <button class="brand-badge" id="menuToggle" type="button"
+                  aria-label="فتح القائمة الجانبية" aria-expanded="false"
+                  aria-controls="sideDrawer">𝕽𝕷</button> <!-- زر فتح القائمة الجانبية -->
+          <h1 class="brand-title">𝚁𝙻-𝙺𝟼</h1> <!-- العنوان الرئيسي -->
+        </div> <!-- نهاية العنصر -->
+      </header> <!-- نهاية رأس الصفحة -->
+    </section> <!-- نهاية العنصر -->
+
+    <!-- القائمة الجانبية -->
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div> <!-- خلفية معتمة تغلق القائمة عند الضغط -->
+    <aside class="side-drawer" id="sideDrawer" aria-label="القائمة الجانبية"
+           aria-hidden="true" inert> <!-- القائمة الجانبية -->
+      <div class="drawer-head"> <!-- حاوية -->
+        <span class="drawer-title">RL-K6</span> <!-- نص صغير -->
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="إغلاق القائمة">×</button> <!-- زر إغلاق القائمة -->
+      </div> <!-- نهاية العنصر -->
+      <nav class="drawer-nav" aria-label="التنقل"> <!-- شريط تنقل -->
+        <button type="button" data-tab="markets">الأسواق<small class="hint">قائمة العملات</small></button> <!-- قسم الأسواق -->
+        <button type="button" data-tab="current">السوق الحالي<small class="hint">تفاصيل عملتك</small></button> <!-- قسم السوق الحالي -->
+        <button type="button" data-tab="predictions">التنبؤات<small class="hint">توقع الحركة</small></button> <!-- قسم التنبؤات -->
+        <button type="button" data-tab="strength">القوة النسبية<small class="hint">مقارنة العملات</small></button> <!-- قسم القوة النسبية -->
+        <a class="drawer-next-page" href="/research" aria-label="الانتقال إلى صفحة التحليل الكمي">
+          <span>التحليل الكمي</span><span class="drawer-next-arrow" aria-hidden="true">←</span>
+          <small class="hint">المحركات والتقارير والتحقق</small>
+        </a> <!-- سهم الانتقال إلى الصفحة المستقلة -->
+      </nav> <!-- نهاية العنصر -->
+    </aside> <!-- نهاية العنصر -->
+
+    <!-- ═══════════════════════════════════════════
+         القسم 2: أزرار التنقل المختصرة
+         ═══════════════════════════════════════════ -->
+    <section class="section section-markets" data-section="markets" aria-label="أقسام السوق"> <!-- بداية قسم -->
+      <nav class="market-tabs" role="tablist" aria-label="أقسام RL-K6"> <!-- شريط تنقل -->
+        <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-tab="markets">الأسواق<small class="hint">قائمة العملات</small></button> <!-- قسم الأسواق -->
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="current">السوق الحالي<small class="hint">تفاصيل عملتك</small></button> <!-- قسم السوق الحالي -->
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="predictions">التنبؤات<small class="hint">توقع الحركة</small></button> <!-- قسم التنبؤات -->
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="strength">القوة النسبية<small class="hint">مقارنة العملات</small></button> <!-- قسم القوة النسبية -->
+      </nav> <!-- نهاية العنصر -->
+    </section> <!-- نهاية العنصر -->
+
+    <!-- ═══════════════════════════════════════════
+         القسم 3: شريط الأخبار
+         ═══════════════════════════════════════════ -->
+    <section class="section section-news" data-section="news" aria-label="شريط الأخبار"> <!-- بداية قسم -->
+      <div class="news-bar"> <!-- حاوية -->
+        <div class="news-label"> <!-- حاوية -->
+          <span class="live-dot" aria-hidden="true"></span> <!-- نص صغير -->
+          <span class="news-label-text" id="newsLabelText">الأخبار</span> <!-- عنوان شريط الأخبار -->
+        </div> <!-- نهاية العنصر -->
+        <div class="news-ticker" aria-live="polite"> <!-- حاوية -->
+          <div class="news-track" id="newsTrack"></div> <!-- نص الأخبار المتحرك -->
+        </div> <!-- نهاية العنصر -->
+      </div> <!-- نهاية العنصر -->
+    </section> <!-- نهاية العنصر -->
+
+    <!-- ═══════════════════════════════════════════
+         القسم 4: مؤشر الخوف والطمع
+         ═══════════════════════════════════════════ -->
+    <section class="section section-fear" data-section="fear-greed" aria-label="مؤشر الخوف والطمع"> <!-- بداية قسم -->
+      <div class="fear-strip"> <!-- حاوية -->
+        <div class="fear-label">الخوف والطمع<small class="hint">مزاج السوق</small></div> <!-- حاوية -->
+        <div class="fear-reading"> <!-- حاوية -->
+          <span class="fear-value" id="gFearValue">--</span> <!-- رقم الخوف والطمع -->
+          <span class="fear-status" id="fearStatus"></span> <!-- وصف حالة السوق -->
+        </div> <!-- نهاية العنصر -->
+        <div class="fear-meter" role="img" aria-label="مقياس الخوف والطمع"> <!-- حاوية -->
+          <div class="meter-track"><span class="meter-fill" id="fearMeterFill"></span></div> <!-- شريط المقياس -->
+          <div class="meter-labels"><span>خوف</span><span>محايد</span><span>طمع</span></div> <!-- حاوية -->
+        </div> <!-- نهاية العنصر -->
+      </div> <!-- نهاية العنصر -->
+    </section> <!-- نهاية العنصر -->
+
+    <!-- ═══════════════════════════════════════════
+         القسم 5: شريط العدادات الكمية
+         شريط أفقي مدمج — مستقل عن شاشة الشموع
+         ═══════════════════════════════════════════ -->
+    <section class="section section-gauges" data-section="gauges" aria-label="شريط العدادات الكمية"> <!-- بداية قسم -->
+      <div class="gauges-strip" id="gaugesStrip"> <!-- حاوية -->
+
+        <!-- عداد BTC الرئيسي — اختيار العملة الرئيسي -->
+        <div class="gauge-item gauge-btc" data-gauge="btc" id="gaugeBtc"> <!-- عداد العملة المختارة -->
+          <div class="gauge-head gauge-pair-wrap"> <!-- حاوية -->
+            <button class="pair-btn gauge-pair-btn" id="pairSelect" type="button"
+                    aria-haspopup="listbox" aria-expanded="false" aria-label="اختيار زوج التداول"> <!-- زر اختيار العملة -->
+              <span class="pair-text" dir="ltr" id="pairText">BTC/USDT</span> <!-- نص صغير -->
+              <span class="pair-caret">▾</span> <!-- نص صغير -->
+            </button> <!-- نهاية العنصر -->
+<small class="hint">اختيار العملة</small> <!-- شرح ظاهر للأداة -->
+            <div class="pair-menu" id="pairMenu" hidden role="listbox" aria-label="اختيار زوج التداول"> <!-- حاوية -->
+              <button type="button" role="option" data-pair="BTCUSDT" data-label="BTC/USDT">BTC/USDT</button> <!-- اختيار هذه العملة -->
+              <button type="button" role="option" data-pair="ETHUSDT" data-label="ETH/USDT">ETH/USDT</button> <!-- اختيار هذه العملة -->
+              <button type="button" role="option" data-pair="BNBUSDT" data-label="BNB/USDT">BNB/USDT</button> <!-- اختيار هذه العملة -->
+              <button type="button" role="option" data-pair="SOLUSDT" data-label="SOL/USDT">SOL/USDT</button> <!-- اختيار هذه العملة -->
+              <button type="button" role="option" data-pair="XRPUSDT" data-label="XRP/USDT">XRP/USDT</button> <!-- اختيار هذه العملة -->
+            </div> <!-- نهاية العنصر -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-body"> <!-- حاوية -->
+            <span class="gauge-price" id="gaugeBtcPrice">--</span> <!-- نص صغير -->
+            <span class="gauge-change" id="gaugeBtcChange">--</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-meta"> <!-- حاوية -->
+            <span class="gauge-trend" id="gaugeBtcTrend">—</span> <!-- نص صغير -->
+            <span class="gauge-strength" id="gaugeBtcStrength">—</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+        </div> <!-- نهاية العنصر -->
+
+        <div class="gauge-divider" aria-hidden="true"></div> <!-- حاوية -->
+
+        <!-- عداد المقارنة مع BTC -->
+        <div class="gauge-item gauge-compare" data-gauge="compare" id="gaugeCompare"> <!-- عداد المقارنة مع البيتكوين -->
+          <div class="gauge-head"> <!-- حاوية -->
+            <span class="gauge-symbol">مقارنة</span> <!-- نص صغير -->
+            <span class="gauge-pair">vs BTC</span> <!-- نص صغير -->
+<small class="hint">أداء العملة مقابل BTC</small> <!-- شرح ظاهر للأداة -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-body"> <!-- حاوية -->
+            <span class="gauge-price" id="gaugeCompareValue">--</span> <!-- نص صغير -->
+            <span class="gauge-change" id="gaugeCompareChange">--</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-meta"> <!-- حاوية -->
+            <span class="gauge-trend" id="gaugeCompareTrend">—</span> <!-- نص صغير -->
+            <span class="gauge-strength" id="gaugeCompareStrength">—</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+        </div> <!-- نهاية العنصر -->
+
+        <div class="gauge-divider" aria-hidden="true"></div> <!-- حاوية -->
+
+        <!-- عداد الاتجاه العام -->
+        <div class="gauge-item gauge-trend" data-gauge="trend" id="gaugeTrend"> <!-- عداد الاتجاه -->
+          <div class="gauge-head"> <!-- حاوية -->
+            <span class="gauge-symbol">الاتجاه</span> <!-- نص صغير -->
+            <span class="gauge-pair">Trend</span> <!-- نص صغير -->
+<small class="hint">صاعد أو هابط</small> <!-- شرح ظاهر للأداة -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-body"> <!-- حاوية -->
+            <span class="gauge-price" id="gaugeTrendValue">--</span> <!-- نص صغير -->
+            <span class="gauge-change" id="gaugeTrendChange">--</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-meta"> <!-- حاوية -->
+            <span class="gauge-trend" id="gaugeTrendDir">—</span> <!-- نص صغير -->
+            <span class="gauge-strength" id="gaugeTrendPower">—</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+        </div> <!-- نهاية العنصر -->
+
+        <div class="gauge-divider" aria-hidden="true"></div> <!-- حاوية -->
+
+        <!-- عداد القوة النسبية -->
+        <div class="gauge-item gauge-rs" data-gauge="rs" id="gaugeRs"> <!-- عداد القوة النسبية -->
+          <div class="gauge-head"> <!-- حاوية -->
+            <span class="gauge-symbol">القوة</span> <!-- نص صغير -->
+            <span class="gauge-pair">RS</span> <!-- نص صغير -->
+<small class="hint">قوة العملة</small> <!-- شرح ظاهر للأداة -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-body"> <!-- حاوية -->
+            <span class="gauge-price" id="gaugeRsValue">--</span> <!-- نص صغير -->
+            <span class="gauge-change" id="gaugeRsChange">--</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+          <div class="gauge-meta"> <!-- حاوية -->
+            <span class="gauge-trend" id="gaugeRsTrend">—</span> <!-- نص صغير -->
+            <span class="gauge-strength" id="gaugeRsLevel">—</span> <!-- نص صغير -->
+          </div> <!-- نهاية العنصر -->
+        </div> <!-- نهاية العنصر -->
+
+        <!-- مساحة لإضافة عدادات مستقبلية عبر JS -->
+        <div class="gauges-extra" id="gaugesExtra" aria-label="عدادات إضافية"></div> <!-- مكان العدادات الإضافية -->
+      </div> <!-- نهاية العنصر -->
+    </section> <!-- نهاية العنصر -->
+
+    <!-- ═══════════════════════════════════════════
+         القسم 6: شاشة الشموع والتحليل الاحترافي
+         رسم بياني + جدول كمي داخل إطار واحد
+         ═══════════════════════════════════════════ -->
+    <section class="section section-chart" data-section="chart" aria-label="شاشة الشموع والتحليل"> <!-- بداية قسم -->
+
+      <!-- شريط الأدوات: فريمات + قائمة الأدوات داخلها -->
+      <div class="chart-toolbar" id="chartToolbar"> <!-- حاوية -->
+        <div class="toolbar-row toolbar-row-tf"> <!-- حاوية -->
+          <div class="toolbar-group toolbar-timeframes" role="group" aria-label="الإطار الزمني"> <!-- حاوية -->
+            <button class="tf-btn" type="button" data-tf="1m">1m<small class="hint">دقيقة</small></button> <!-- شمعة كل دقيقة -->
+            <button class="tf-btn" type="button" data-tf="5m">5m<small class="hint">5 دقائق</small></button> <!-- شمعة كل 5 دقائق -->
+            <button class="tf-btn is-active" type="button" data-tf="15m">15m<small class="hint">ربع ساعة</small></button> <!-- شمعة كل 15 دقيقة -->
+            <button class="tf-btn" type="button" data-tf="30m">30m<small class="hint">نص ساعة</small></button> <!-- شمعة كل 30 دقيقة -->
+            <button class="tf-btn" type="button" data-tf="1h">1h<small class="hint">ساعة</small></button> <!-- شمعة كل ساعة -->
+            <button class="tf-btn" type="button" data-tf="4h">4h<small class="hint">4 ساعات</small></button> <!-- شمعة كل 4 ساعات -->
+            <button class="tf-btn" type="button" data-tf="1D">1D<small class="hint">يوم</small></button> <!-- شمعة كل يوم -->
+            <button class="tf-btn" type="button" data-tf="1W">1W<small class="hint">أسبوع</small></button> <!-- شمعة كل أسبوع -->
+          </div> <!-- نهاية العنصر -->
+
+          <!-- المقياسان: بين الفريمات وقائمة الأدوات -->
+          <div class="tf-gauges"> <!-- حاوية المقياسين -->
+            <span class="img-tool"><img class="gauge-img" src="gauge-btc.png" alt="مقياس BTC"><small class="hint">مقياس BTC</small></span> <!-- مقياس البيتكوين -->
+            <span class="img-tool"><img class="gauge-img" src="gauge-fg.png" alt="مقياس الخوف والطمع"><small class="hint">الخوف والطمع</small></span> <!-- مقياس الخوف والطمع -->
+          </div> <!-- نهاية حاوية المقياسين -->
+
+          <!-- قائمة الأدوات داخل صف الفريمات (ليست قائمة جديدة منفصلة) -->
+          <div class="toolbar-group toolbar-tools-menu"> <!-- حاوية -->
+            <button class="tool-menu-btn" id="toolsMenuBtn" type="button"
+                    aria-haspopup="true" aria-expanded="false" aria-controls="toolsMenu"
+                    title="الأدوات" aria-label="قائمة الأدوات">☰<small class="hint">أدوات</small></button> <!-- زر قائمة الأدوات -->
+            <div class="tools-menu" id="toolsMenu" hidden> <!-- حاوية -->
+              <button class="tool-btn" id="btnIndicators" type="button" title="المؤشرات الفنية" aria-label="المؤشرات الفنية"> <!-- فتح المؤشرات الفنية -->
+                <span class="tool-icon">◈</span> <!-- نص صغير -->
+                <span class="tool-label">مؤشرات</span> <small class="hint">اختيار خطوط التحليل</small> <!-- نص صغير -->
+              </button> <!-- نهاية العنصر -->
+              <button class="tool-btn" id="btnDrawing" type="button" title="أدوات الرسم" aria-label="أدوات الرسم"> <!-- أدوات الرسم: لرسم خطوط الاتجاه والدعم والمقاومة -->
+                <span class="tool-icon">╱</span> <!-- نص صغير -->
+                <span class="tool-label">رسم</span> <small class="hint">رسم خطوط الدعم والمقاومة</small> <!-- نص صغير -->
+              </button> <!-- نهاية العنصر -->
+              <button class="tool-btn" id="btnSettings" type="button" title="إعدادات الرسم" aria-label="إعدادات الرسم"> <!-- إعدادات الرسم: للتحكم في ألوان الشموع وشكلها -->
+                <span class="tool-icon">⚙</span> <!-- نص صغير -->
+                <span class="tool-label">إعدادات</span> <small class="hint">ألوان وشكل الشموع</small> <!-- نص صغير -->
+              </button> <!-- نهاية العنصر -->
+              <button class="tool-btn" id="btnToggleTable" type="button" title="إظهار/إخفاء الجدول الكمي" aria-label="تبديل الجدول الكمي" aria-pressed="true"> <!-- إظهار أو إخفاء الجدول -->
+                <span class="tool-icon">☰</span> <!-- نص صغير -->
+                <span class="tool-label">جدول</span> <small class="hint">إظهار أو إخفاء الأرقام</small> <!-- نص صغير -->
+              </button> <!-- نهاية العنصر -->
+            </div> <!-- نهاية العنصر -->
+          </div> <!-- نهاية العنصر -->
+        </div> <!-- نهاية العنصر -->
+      </div> <!-- نهاية العنصر -->
+
+      <!-- قائمة المؤشرات المنسدلة -->
+      <div class="indicators-panel" id="indicatorsPanel" hidden> <!-- حاوية -->
+        <div class="ind-head">المؤشرات الفنية</div> <!-- حاوية -->
+        <div class="ind-list" id="indicatorsList"> <!-- حاوية -->
+          <label class="ind-item"><input type="checkbox" data-ind="RSI" checked> RSI <small class="hint">تشبع الشراء والبيع</small></label> <!-- القوة النسبية: تظهر في الجدول -->
+          <label class="ind-item"><input type="checkbox" data-ind="MACD" checked> MACD <small class="hint">قوة الزخم</small></label> <!-- MACD: يقيس قوة الزخم وتغير الاتجاه -->
+          <label class="ind-item"><input type="checkbox" data-ind="EMA"> EMA <small class="hint">متوسط يتأثر بالأسعار الأخيرة</small></label> <!-- المتوسط الأسي 20 -->
+          <label class="ind-item"><input type="checkbox" data-ind="SMA"> SMA <small class="hint">متوسط السعر البسيط</small></label> <!-- المتوسط البسيط 50 -->
+          <label class="ind-item"><input type="checkbox" data-ind="BB"> Bollinger Bands <small class="hint">حدود تقلب السعر</small></label> <!-- نطاقات بولينجر -->
+          <label class="ind-item"><input type="checkbox" data-ind="ATR"> ATR <small class="hint">مدى حركة السعر</small></label> <!-- ATR: يقيس متوسط مدى حركة السعر (التقلب) -->
+          <label class="ind-item"><input type="checkbox" data-ind="VWAP"> VWAP <small class="hint">السعر المرجح بالحجم</small></label> <!-- VWAP: متوسط السعر المرجح بحجم التداول -->
+          <label class="ind-item"><input type="checkbox" data-ind="Volume" checked> Volume <small class="hint">كمية التداول</small></label> <!-- أعمدة حجم التداول -->
+          <label class="ind-item"><input type="checkbox" data-ind="Ichimoku"> Ichimoku Cloud <small class="hint">الاتجاه والدعم والمقاومة</small></label> <!-- إيشيموكو: سحابة تبين الاتجاه والدعم والمقاومة -->
+        </div> <!-- نهاية العنصر -->
+      </div> <!-- نهاية العنصر -->
+
+      <!-- جسم الشاشة: رسم + جدول -->
+      <div class="chart-body" id="chartBody"> <!-- حاوية -->
+
+        <!-- منطقة الرسم البياني (~76%) -->
+        <div class="chart-area" id="chartArea"> <!-- حاوية -->
+          <!-- حاوية الشموع — جاهزة لربط مكتبة الرسوم -->
+          <div class="candle-container" id="candleContainer"> <!-- حاوية -->
+            <div class="chart-placeholder" id="chartPlaceholder"> <!-- حاوية -->
+              <div class="placeholder-icon">◈</div> <!-- حاوية -->
+              <div class="placeholder-title">منطقة الشموع اليابانية</div> <!-- حاوية -->
+              <div class="placeholder-desc">جاهزة للربط بمحرك البيانات · Lightweight Charts / Binance</div> <!-- حاوية -->
+              <div class="placeholder-meta"> <!-- حاوية -->
+                <span>Zoom · Pan · Grid · Volume</span> <!-- نص صغير -->
+              </div> <!-- نهاية العنصر -->
+            </div> <!-- نهاية العنصر -->
+            <!-- عنصر يستقبل المكتبة لاحقاً -->
+            <div id="candleChart" class="candle-chart" aria-label="رسم الشموع"></div> <!-- رسم الشموع -->
+          </div> <!-- نهاية العنصر -->
+
+          <!-- شريط معلومات السعر الحالي أسفل الرسم -->
+          <div class="chart-ohlc" id="chartOhlc"> <!-- شريط أسعار الشمعة -->
+            <span class="ohlc-item"><b>O</b> فتح <span id="ohlcOpen">--</span></span> <!-- سعر الافتتاح -->
+            <span class="ohlc-item"><b>H</b> أعلى <span id="ohlcHigh">--</span></span> <!-- أعلى سعر -->
+            <span class="ohlc-item"><b>L</b> أدنى <span id="ohlcLow">--</span></span> <!-- أدنى سعر -->
+            <span class="ohlc-item"><b>C</b> إغلاق <span id="ohlcClose">--</span></span> <!-- سعر الإغلاق -->
+            <span class="ohlc-item"><b>Vol</b> حجم <span id="ohlcVol">--</span></span> <!-- حجم التداول -->
+          </div> <!-- نهاية العنصر -->
+        </div> <!-- نهاية العنصر -->
+
+        <!-- الجدول الكمي (~24%) -->
+        <aside class="quant-panel" id="quantPanel" aria-label="الجدول الكمي"> <!-- الجدول الكمي -->
+          <div class="quant-head"> <!-- حاوية -->
+            <span class="quant-title">البيانات الكمية</span> <!-- نص صغير -->
+            <button class="quant-collapse" id="quantCollapse" type="button" aria-label="طي الجدول">‹</button> <!-- زر طي الجدول -->
+          </div> <!-- نهاية العنصر -->
+
+          <div class="quant-scroll" id="quantScroll"> <!-- حاوية -->
+            <!-- مجموعة OHLCV -->
+            <div class="quant-group"> <!-- حاوية -->
+              <div class="quant-group-title">OHLCV</div> <!-- حاوية -->
+              <div class="quant-row"><span>Open <small class="hint">سعر البداية</small></span><span id="qOpen">--</span></div> <!-- الافتتاح -->
+              <div class="quant-row"><span>High <small class="hint">أعلى سعر</small></span><span id="qHigh">--</span></div> <!-- الأعلى -->
+              <div class="quant-row"><span>Low <small class="hint">أدنى سعر</small></span><span id="qLow">--</span></div> <!-- الأدنى -->
+              <div class="quant-row"><span>Close <small class="hint">سعر النهاية</small></span><span id="qClose">--</span></div> <!-- الإغلاق -->
+              <div class="quant-row"><span>Volume <small class="hint">كمية التداول</small></span><span id="qVolume">--</span></div> <!-- الحجم -->
+            </div> <!-- نهاية العنصر -->
+
+            <!-- المؤشرات -->
+            <div class="quant-group"> <!-- حاوية -->
+              <div class="quant-group-title">المؤشرات</div> <!-- حاوية -->
+              <div class="quant-row"><span>RSI <small class="hint">تشبع الشراء والبيع</small></span><span id="qRsi">--</span></div> <!-- مؤشر RSI -->
+              <div class="quant-row"><span>MACD <small class="hint">قوة الزخم</small></span><span id="qMacd">--</span></div> <!-- MACD: قوة الزخم -->
+              <div class="quant-row"><span>EMA <small class="hint">المتوسط الأسي</small></span><span id="qEma">--</span></div> <!-- المتوسط الأسي -->
+              <div class="quant-row"><span>SMA <small class="hint">المتوسط البسيط</small></span><span id="qSma">--</span></div> <!-- المتوسط البسيط -->
+              <div class="quant-row"><span>ATR <small class="hint">مقدار التقلب</small></span><span id="qAtr">--</span></div> <!-- ATR: مقدار تقلب السعر -->
+            </div> <!-- نهاية العنصر -->
+
+            <!-- الحالة السوقية -->
+            <div class="quant-group"> <!-- حاوية -->
+              <div class="quant-group-title">الحالة السوقية</div> <!-- حاوية -->
+              <div class="quant-row"><span>Trend <small class="hint">اتجاه السوق</small></span><span id="qTrend">--</span></div> <!-- الاتجاه: صاعد أو هابط أو عرضي -->
+              <div class="quant-row"><span>Volatility <small class="hint">شدة الحركة</small></span><span id="qVolat">--</span></div> <!-- التقلب: شدة حركة السعر -->
+              <div class="quant-row"><span>Regime <small class="hint">حالة السوق</small></span><span id="qRegime">--</span></div> <!-- حالة السوق: اتجاهي أو متذبذب -->
+            </div> <!-- نهاية العنصر -->
+
+            <!-- الإشارات الكمية -->
+            <div class="quant-group"> <!-- حاوية -->
+              <div class="quant-group-title">الإشارات الكمية</div> <!-- حاوية -->
+              <div class="quant-row"><span>Signal <small class="hint">شراء أو بيع أو انتظار</small></span><span id="qSignal">--</span></div> <!-- الإشارة: شراء أو بيع أو انتظار -->
+              <div class="quant-row"><span>Forecast <small class="hint">الحركة المحتملة</small></span><span id="qForecast">--</span></div> <!-- التوقع: الحركة المحتملة القادمة -->
+              <div class="quant-row"><span>Confidence <small class="hint">قوة التوقع</small></span><span id="qConfidence">--</span></div> <!-- الثقة: مدى قوة التوقع -->
+            </div> <!-- نهاية العنصر -->
+          </div> <!-- نهاية العنصر -->
+        </aside> <!-- نهاية العنصر -->
+      </div> <!-- نهاية العنصر -->
+    </section> <!-- نهاية العنصر -->
+
+  </main> <!-- نهاية العنصر -->
+</body> <!-- نهاية المحتوى -->
+</html> <!-- نهاية الصفحة -->
