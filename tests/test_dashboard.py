@@ -22,7 +22,7 @@ class DashboardTests(unittest.TestCase):
             "close": [101.0] * 4,
             "volume": [10.0] * 4,
         })
-        with patch.object(dashboard, "load_candles", return_value=candles), \\
+        with patch.object(dashboard, "load_candles", return_value=candles), \
              patch("data.candle_time.time.time", return_value=fixed_now / 1000):
             response = dashboard.app.test_client().get(
                 "/api/candles?symbol=BTC%2FUSDT&timeframe=15m&limit=500"
