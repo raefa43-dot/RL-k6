@@ -65,10 +65,23 @@
     button.addEventListener("click", () => selectTab(button.dataset.tab)); // عند وقوع الحدث نفّذ
   }); // نهاية الكتلة
 
+  /* بناء نص متحرك لشريط الأخبار مع الحفاظ على النص كاملاً */
+  function renderNewsTicker(text) {
+    if (!newsTrack || typeof text !== "string") return;
+    const tickerText = document.createElement("span");
+    tickerText.className = "news-track-content";
+    tickerText.textContent = text;
+    newsTrack.replaceChildren(tickerText);
+    // إعادة الحركة من البداية عند وصول عناوين جديدة
+    tickerText.style.animation = "none";
+    void tickerText.offsetWidth;
+    tickerText.style.animation = "";
+  }
+
   /* استقبال نص الأخبار من محرك الأخبار الحقيقي */
-  document.addEventListener("rlk6:news-update", (event) => { // عند وقوع الحدث نفّذ
-    const text = event.detail?.text; // تعريف متغير
-    if (newsTrack && typeof text === "string") newsTrack.textContent = text; // شرط التنفيذ
+  document.addEventListener("rlk6:news-update", (event) => {
+    const text = event.detail?.text;
+    if (typeof text === "string") renderNewsTicker(text);
   });
 
   /* جلب الأخبار المنشورة في لقطة السوق الدورية وعرضها في الشريط الرئيسي */
