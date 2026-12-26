@@ -188,12 +188,16 @@ function renderModules(market,forecast) {
   const successful=updates.filter(x=>x.status==="SUCCESS").length;
   const gaps=updates.reduce((sum,x)=>sum+(Number(x.gaps)||0),0);
   const caught=updates.filter(x=>x.catch_up_complete===true).length;
+  const syncRows=results.filter(x=>x.timeframe!=="15m"&&x.timeframe_sync);
+  const aligned=syncRows.filter(x=>x.timeframe_sync.status==="aligned").length;
+  const syncIssues=syncRows.filter(x=>["mismatch","target_candle_missing"].includes(x.timeframe_sync.status)).length;
   setModule("data-integrity",{
     status:"فحص بيانات موصول · "+successful+"/"+updates.length+" تحديث ناجح",
     values:[updates.length?fmt(successful/updates.length*100,1)+"%":"—",fmt(gaps,0),
-      updates.length&&caught===updates.length?"مكتمل":"مراجعة مطلوبة"],
+      syncRows.length?aligned+"/"+syncRows.length+" متزامن":"بانتظار الفحص"],
     note:"اكتمال اللحاق بالتاريخ: "+caught+"/"+updates.length+
-      " سلسلة. مصدر الأرقام هو تقرير تنزيل وتحديث بيانات Binance Spot."
+      " سلسلة. مزامنة 15m مع الأطر الأعلى: "+aligned+"/"+syncRows.length+
+      " متزامن، و"+syncIssues+" حالات اختلاف. لا تُحتسب الفواصل التي لم تغلق بعد كاختلاف."
   });
 
   const news=market.news||{};
