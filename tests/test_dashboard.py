@@ -30,6 +30,29 @@ class DashboardTests(unittest.TestCase):
         }), (timestamps[-1] + interval + 1) / 1000
 
 
+
+    def test_gauges_api_returns_values_from_closed_candles(self):
+        candles, fixed_now = self.forecast_candles(count=300)
+        with patch.object(dashboard, "load_candles", return_value=candles), \
+             patch("data.candle_time.time.time", return_value=fixed_now):
+            response = dashboard.app.test_client().get(
+                "/api/gauges?symbol=BTC%2FUSDT&timeframe=15m"
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["status"], "ok")
+        self.assertEqual(response.json["source"], "closed_local_candles")
+        self.assertEqual(response.json["symbol"], "BTC/USDT")
+        self.assertIn("price", response.json["btc"])
+        self.assertIn("value", response.json["compare"])
+        self.assertFalse(response.json["live_orders"])
+        self.assertFalse(response.json["paper_trading"])
+
+    def test_gauges_api_rejects_unsupported_pair(self):
+        response = dashboard.app.test_client().get(
+            "/api/gauges?symbol=ETH%2FUSDT&timeframe=15m"
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_candles_api_returns_only_closed_stored_candles(self):
         interval = 15 * 60 * 1000
         base = (1_800_000_000_000 // interval) * interval
