@@ -359,7 +359,7 @@ body { /* تنسيق هذا العنصر */
 .news-number-yellow { color: #ffe58a; font-weight: 700; } /* بعض الأرقام بالأصفر الفاتح */
 .news-separator { color: #aeb8c4; } /* فاصل محايد بين الأخبار */
 
-.news-ticker:hover .news-track { animation-play-state: paused; } /* إيقاف الحركة عند تمرير المؤشر */
+/* لا نوقف الحركة عند اللمس أو hover حتى لا يعلق الشريط على الهواتف. */
 
 /* ─── القسم 4: الخوف والطمع ─── */
 .section-fear { /* تنسيق هذا العنصر */
