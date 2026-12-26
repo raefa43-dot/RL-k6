@@ -360,9 +360,6 @@ body { /* تنسيق هذا العنصر */
 .news-separator { color: #aeb8c4; } /* فاصل محايد بين الأخبار */
 
 .news-ticker:hover .news-track { animation-play-state: paused; } /* إيقاف الحركة عند تمرير المؤشر */
-@media (prefers-reduced-motion: reduce) {
-  .news-track { animation: none; width: 100%; white-space: normal; }
-}
 
 /* ─── القسم 4: الخوف والطمع ─── */
 .section-fear { /* تنسيق هذا العنصر */
