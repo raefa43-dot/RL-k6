@@ -47,6 +47,69 @@ def health():
     })
 
 
+@app.get("/api/candles")
+def candles_api():
+    """Serve validated, closed OHLCV candles from RL-K6 local storage."""
+    symbol = request.args.get("symbol", "BTC/USDT")
+    timeframe = request.args.get("timeframe", "15m")
+
+    if symbol not in SYMBOLS:
+        return jsonify({
+            "status": "error",
+            "message": "زوج التداول غير مدعوم",
+            "allowed_symbols": SYMBOLS,
+        }), 400
+
+    if timeframe not in TIMEFRAMES:
+        return jsonify({
+            "status": "error",
+            "message": "الفاصل الزمني غير مدعوم",
+            "allowed_timeframes": TIMEFRAMES,
+        }), 400
+
+    try:
+        limit = int(request.args.get("limit", "500"))
+    except (TypeError, ValueError):
+        return jsonify({"status": "error", "message": "قيمة limit غير صالحة"}), 400
+
+    if not 1 <= limit <= 500:
+        return jsonify({"status": "error", "message": "limit يجب أن يكون بين 1 و500"}), 400
+
+    try:
+        candles = load_candles(symbol, timeframe)
+        candles = filter_closed_candles(candles, timeframe).tail(limit)
+        if candles.empty:
+            return jsonify({"status": "error", "message": "لا توجد شموع مغلقة متاحة"}), 503
+
+        rows = []
+        for row in candles.itertuples(index=False):
+            rows.append({
+                "timestamp": int(row.timestamp),
+                "open": float(row.open),
+                "high": float(row.high),
+                "low": float(row.low),
+                "close": float(row.close),
+                "volume": float(row.volume),
+            })
+
+        return jsonify({
+            "project": "RL-k6",
+            "status": "ok",
+            "source": "local_storage",
+            "symbol": symbol,
+            "timeframe": timeframe,
+            "count": len(rows),
+            "candles": rows,
+            "live_orders": False,
+            "paper_trading": False,
+        })
+    except FileNotFoundError as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 503
+    except Exception as exc:
+        app.logger.exception("Failed to serve stored candles")
+        return jsonify({"status": "error", "message": str(exc)}), 500
+
+
 @app.get("/api/market")
 def market_api():
     timeframe = request.args.get("timeframe", "15m")
