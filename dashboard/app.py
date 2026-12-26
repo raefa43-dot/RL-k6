@@ -248,6 +248,30 @@ def forecast_api():
 
         model_input = regimes.iloc[[-1]][required]
         probabilities = model.predict_proba(model_input)[0]
+        calibration_status = "not_available"
+        calibration_method = None
+        calibration_temperature = float(getattr(model, "temperature_", 1.0))
+        calibration_report_path = (
+            PROJECT_ROOT / "reports" / f"forecast_model_{timeframe}.json"
+        )
+        if calibration_report_path.is_file():
+            try:
+                calibration_report = __import__("json").loads(
+                    calibration_report_path.read_text(encoding="utf-8")
+                )
+                calibration = calibration_report.get("calibration", {})
+                calibration_status = str(calibration.get("status", "not_available"))
+                calibration_method = calibration.get("method")
+                calibration_temperature = calibration.get(
+                    "temperature", calibration_temperature
+                )
+            except (OSError, ValueError, TypeError):
+                calibration_status = "not_available"
+        confidence_type = (
+            "temperature_scaled_class_probability"
+            if calibration_status == "fitted"
+            else "uncalibrated_class_probability"
+        )
         classes = list(model.classes_)
         if len(classes) != len(probabilities) or not classes:
             raise ValueError("Model returned an invalid probability vector")
@@ -274,7 +298,12 @@ def forecast_api():
             "timestamp": int(latest["timestamp"]),
             "forecast": forecast,
             "confidence": confidence,
-            "confidence_type": "uncalibrated_class_probability",
+            "confidence_type": confidence_type,
+            "calibration": {
+                "status": calibration_status,
+                "method": calibration_method,
+                "temperature": calibration_temperature,
+            },
             "probabilities": probability_map,
             "horizon": FORECAST_HORIZON,
             "horizon_unit": "candles",
