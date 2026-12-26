@@ -35,6 +35,10 @@ class ModelTrainerTests(unittest.TestCase):
             self.assertIn("accuracy", report["metrics"])
             self.assertIn("log_loss", report["metrics"])
             self.assertIn("brier_score", report["metrics"])
+            self.assertIn("expected_calibration_error_10_bins", report["metrics"])
+            self.assertEqual(report["calibration"]["status"], "fitted")
+            self.assertGreater(report["calibration"]["temperature"], 0.0)
+            self.assertTrue(np.isfinite(report["metrics"]["expected_calibration_error_10_bins"]))
             self.assertEqual(
                 sum(report["class_distribution"]["train"].values()),
                 report["training_rows"],
@@ -62,6 +66,40 @@ class ModelTrainerTests(unittest.TestCase):
             probabilities = model.predict_proba(split["test"]["features"])
             self.assertEqual(probabilities.shape[0], len(split["test"]["features"]))
             np.testing.assert_allclose(probabilities.sum(axis=1), 1.0)
+
+    def test_temperature_calibration_requires_all_training_classes(self):
+        features = pd.DataFrame({"x": [0.0, 1.0, 2.0, 3.0]})
+        model = ProbabilisticClassifier(epochs=50).fit(features, ["A", "A", "B", "B"])
+        validation = pd.DataFrame({"x": [0.2, 2.8, 0.4, 2.6]})
+        result = model.fit_temperature(validation, ["A", "B", "A", "B"])
+        self.assertEqual(result["status"], "fitted")
+        self.assertGreater(result["temperature"], 0.0)
+        probabilities = model.predict_proba(validation)
+        self.assertTrue(np.isfinite(probabilities).all())
+        np.testing.assert_allclose(probabilities.sum(axis=1), 1.0)
+
+        with self.assertRaisesRegex(ValueError, "every training class"):
+            model.fit_temperature(validation, ["A", "A", "A", "A"])
+
+    def test_missing_validation_partition_keeps_model_explicitly_uncalibrated(self):
+        split = {
+            "train": {
+                "features": pd.DataFrame({"x": [0.0, 1.0, 2.0, 3.0]}),
+                "targets": pd.DataFrame({"target": ["A", "A", "B", "B"]}),
+            },
+            "test": {
+                "features": pd.DataFrame({"x": [0.5, 2.5]}),
+                "targets": pd.DataFrame({"target": ["A", "B"]}),
+            },
+        }
+        with tempfile.TemporaryDirectory() as temp:
+            result = train_model(
+                split, model_path=Path(temp) / "m.pkl",
+                report_path=Path(temp) / "r.json", epochs=20,
+            )
+        self.assertEqual(result["calibration"]["status"], "not_available")
+        self.assertEqual(result["calibration"]["temperature"], 1.0)
+
     def test_preprocessing_is_fit_only_on_training_rows(self):
         train = pd.DataFrame({"number": [1.0, 3.0], "kind": ["seen", "seen"]})
         model = ProbabilisticClassifier(epochs=5).fit(train, ["A", "B"])
