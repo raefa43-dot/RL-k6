@@ -15,6 +15,9 @@ from data.pipeline import update_market_data
 from data.storage import load_candles
 from engines.features import build_features
 from engines.market_regime import classify_market
+from engines.market_signal import generate_market_signal
+from engines.backtester import backtest
+from engines.performance_report import calculate_performance_report
 
 
 def _json_value(value):
@@ -34,7 +37,15 @@ def _market_result(symbol, timeframe):
 
     features = build_features(candles, timeframe)
     classified = classify_market(features)
-    last = classified.iloc[-1]
+    signalled = generate_market_signal(classified)
+    last = signalled.iloc[-1]
+
+    # Historical simulation only: signals act on the following candle.
+    backtest_result = backtest(signalled, timeframe)
+    performance_result = calculate_performance_report(backtest_result["trades"])
+    profit_factor = performance_result["profit_factor"]
+    if not math.isfinite(profit_factor):
+        profit_factor = None
 
     interval_close_ms = {
         "15m": 15 * 60 * 1000,
@@ -58,6 +69,24 @@ def _market_result(symbol, timeframe):
         "trend_strength": _json_value(last["trend_strength"]),
         "rsi_14": _json_value(last["rsi_14"]),
         "atr_pct": _json_value(last["atr_pct"]),
+        "atr_14": _json_value(last["atr_14"]),
+        "market_signal": str(last["market_signal"]),
+        "signal_status": str(last["signal_status"]),
+        "signal_score": _json_value(last["signal_score"]),
+        "signal_strength": str(last["signal_strength"]),
+        "signal_reasons": list(last["signal_reasons"]) if isinstance(last["signal_reasons"], list) else [],
+        "backtest": {
+            "final_capital": _json_value(backtest_result["final_capital"]),
+            "total_return_pct": _json_value(backtest_result["total_return_pct"]),
+            "trades_count": int(backtest_result["trades_count"]),
+            "win_rate_pct": _json_value(backtest_result["win_rate_pct"]),
+            "max_drawdown_pct": _json_value(backtest_result["max_drawdown_pct"]),
+        },
+        "performance": {
+            "profit_factor": _json_value(profit_factor),
+            "expectancy_per_trade": _json_value(performance_result["expectancy_per_trade"]),
+            "max_consecutive_losses": int(performance_result["max_consecutive_losses"]),
+        },
         "ema_10": _json_value(last["ema_10"]),
         "ema_20": _json_value(last["ema_20"]),
         "ema_50": _json_value(last["ema_50"]),
