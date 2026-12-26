@@ -348,7 +348,7 @@ body { /* تنسيق هذا العنصر */
   font-size: 11px; /* حجم صغير مناسب لارتفاع شريط الأخبار */
   line-height: 1.4; /* ضبط ارتفاع السطر */
   white-space: nowrap; /* إبقاء العناوين في سطر واحد */
-  animation: newsTickerMove 55s linear infinite; /* حركة مستمرة من اليمين إلى اليسار */
+  animation: newsTickerMove 32s linear infinite !important; /* حركة مستمرة من اليمين إلى اليسار */
   will-change: transform; /* تحسين سلاسة الحركة */
 }
 
@@ -361,9 +361,8 @@ body { /* تنسيق هذا العنصر */
   animation-play-state: paused; /* إيقاف مؤقت عند تمرير المؤشر */
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .news-track-content { animation: none; padding-inline-start: 0; }
-}
+/* شريط الأخبار يتحرك حتى عند تفعيل تقليل الحركة في إعدادات الجهاز،
+   لأن الحركة هنا جزء أساسي من وظيفة الواجهة المطلوبة. */
 
 /* ─── القسم 4: الخوف والطمع ─── */
 .section-fear { /* تنسيق هذا العنصر */
