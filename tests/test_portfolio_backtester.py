@@ -9,7 +9,7 @@ def candles(signals, lows=None, opens=None, closes=None):
     timestamps = [i * 900000 for i in range(n)]
     opens = opens or [100.0 + i for i in range(n)]
     closes = closes or [x + 0.5 for x in opens]
-    lows = lows or [x - 1.0 for x in opens]
+    lows = lows or [min(o, c) - 1.0 for o, c in zip(opens, closes)]
     highs = [max(o, c) + 1.0 for o, c in zip(opens, closes)]
     return pd.DataFrame({
         "timestamp": timestamps, "open": opens, "high": highs,
@@ -50,7 +50,7 @@ class PortfolioBacktesterTests(unittest.TestCase):
         trade = result["trades"][0]
         self.assertEqual(trade["exit_reason"], "stop_loss")
         self.assertEqual(trade["exit_timestamp"], 1800000)
-        self.assertEqual(trade["exit_price"], 96.0)
+        self.assertEqual(trade["exit_price"], 97.0)
 
     def test_bearish_closed_signal_exits_at_following_open(self):
         data = candles(
