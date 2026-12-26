@@ -1,7 +1,10 @@
 import unittest
+from unittest.mock import patch
+
+import pandas as pd
 
 from data.candle_validator import TIMEFRAME_MS
-from data.pipeline import _data_freshness
+from data.pipeline import _data_freshness, update_market_data
 
 
 class FakeExchange:
@@ -32,6 +35,30 @@ class PipelineFreshnessTests(unittest.TestCase):
         result = _data_freshness(object(), "15m", 9 * self.interval)
         self.assertEqual(result["status"], "unknown")
         self.assertIsNone(result["age_intervals"])
+
+    @patch("data.pipeline.save_candles")
+    @patch("data.pipeline.fetch_candles")
+    @patch("data.pipeline.load_candles")
+    def test_update_result_exposes_stale_age_and_quality_summary(
+        self, mock_load, mock_fetch, mock_save
+    ):
+        mock_load.return_value = pd.DataFrame({
+            "timestamp": [6 * self.interval],
+            "open": [100.0], "high": [102.0], "low": [98.0],
+            "close": [101.0], "volume": [10.0],
+        })
+        mock_fetch.return_value = (pd.DataFrame(), {"valid_rows": 0})
+        result = update_market_data(
+            FakeExchange(10 * self.interval + 123),
+            symbols=["BTC/USDT"], timeframes=["15m"],
+        )[0]
+        self.assertEqual(result["status"], "PARTIAL")
+        self.assertEqual(result["freshness"]["status"], "stale")
+        self.assertEqual(result["freshness"]["age_intervals"], 3)
+        self.assertIn("quality", result)
+        self.assertEqual(result["gaps"], 0)
+        self.assertEqual(result["duplicates"], 0)
+        mock_save.assert_not_called()
 
 
 if __name__ == "__main__":
