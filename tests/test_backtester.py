@@ -33,6 +33,18 @@ class BacktesterTests(unittest.TestCase):
         self.assertGreater(result["final_capital"], 1000)
         self.assertEqual(len(result["equity_curve"]), 2)
 
+
+    def test_max_position_exposure_cap_is_enforced(self):
+        result = backtest(
+            self.make_candles(), "15m", now_ms=4000000,
+            risk_per_trade_percent=0.5,
+            stop_loss_atr_multiple=0.01,
+            max_position_percent=25.0,
+        )
+        trade = result["trades"][0]
+        self.assertAlmostEqual(trade["position_notional"], 250.0)
+        self.assertLessEqual(trade["planned_stop_risk"], trade["risk_budget"])
+
     def test_atr_stop_loss_is_triggered_by_next_candle_low(self):
         data = self.make_candles()
         data.loc[1, "low"] = 95.0
