@@ -8,6 +8,43 @@ import dashboard.app as dashboard
 
 class DashboardTests(unittest.TestCase):
 
+
+    def test_candles_api_returns_only_closed_stored_candles(self):
+        interval = 15 * 60 * 1000
+        base = (1_800_000_000_000 // interval) * interval
+        fixed_now = base + 60_000
+        candles = pd.DataFrame({
+            "timestamp": [base - 3 * interval, base - 2 * interval,
+                          base - interval, base],
+            "open": [100.0] * 4,
+            "high": [102.0] * 4,
+            "low": [99.0] * 4,
+            "close": [101.0] * 4,
+            "volume": [10.0] * 4,
+        })
+        with patch.object(dashboard, "load_candles", return_value=candles), \\
+             patch("data.candle_time.time.time", return_value=fixed_now / 1000):
+            response = dashboard.app.test_client().get(
+                "/api/candles?symbol=BTC%2FUSDT&timeframe=15m&limit=500"
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["source"], "local_storage")
+        self.assertEqual(response.json["count"], 3)
+        self.assertEqual(response.json["candles"][-1]["timestamp"], base - interval)
+        self.assertFalse(response.json["live_orders"])
+
+    def test_candles_api_rejects_unknown_symbol(self):
+        response = dashboard.app.test_client().get(
+            "/api/candles?symbol=UNKNOWN%2FUSDT&timeframe=15m"
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_candles_api_rejects_invalid_limit(self):
+        response = dashboard.app.test_client().get(
+            "/api/candles?symbol=BTC%2FUSDT&timeframe=15m&limit=501"
+        )
+        self.assertEqual(response.status_code, 400)
+
     def test_market_api_excludes_open_candle(self):
         interval = 15 * 60 * 1000
         base = (1_800_000_000_000 // interval) * interval
