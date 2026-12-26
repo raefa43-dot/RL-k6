@@ -1,38 +1,65 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d12">
-<title>RL-k6 — Research & Analysis</title>
-<link rel="stylesheet" href="./static/style.css?v=f0a9ac4">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>RL-K6 | مركز التحليل الكمي</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header class="masthead">
-  <a class="wordmark" href="./index.html#market" aria-label="العودة إلى لوحة الأسواق"><span class="mark">RL<span>6</span></span><span><b>RL-k6</b><small>QUANT RESEARCH TERMINAL</small></span></a>
-  <nav class="main-nav" aria-label="التنقل"><a href="./index.html#market">الأسواق</a><a class="active" href="#current">السوق الحالي</a><a href="#forecast">التنبؤات</a><a href="#comparison">القوة النسبية</a></nav>
-  <div class="mast-actions"><span class="venue"><i></i> BINANCE SPOT</span><span class="connection"><i></i><span id="research-health">بيانات عامة · قراءة فقط</span></span></div>
-</header>
-<div class="market-tape" aria-label="شريط السوق"><div class="tape-label">RESEARCH DESK</div><div class="tape-items"><span>MARKET SCAN <b>LIVE SNAPSHOT</b></span><span>20-CANDLE FORECAST <b>PROBABILISTIC</b></span><span>BTC RELATIVE STRENGTH <b>ANALYTICS</b></span><span class="tape-status">PUBLIC MARKET DATA · READ ONLY</span></div></div>
-<div class="news-line" id="news"><span class="news-tag"><i></i> آخر الأخبار</span><div class="ticker-window"><div id="news-headlines" class="news-headlines">جارٍ تحميل الأخبار...</div></div><span class="news-en">NEWS WIRE</span></div>
-<main class="research-page">
-  <div class="research-page-head"><div><h1>مركز التحليلات والأبحاث</h1><p>قراءة السوق، التنبؤات الاحتمالية، ومقارنة أداء الأصول مع BTC.</p></div><div class="research-page-nav"><a href="./index.html#market">العودة للأسواق</a><a class="active" href="#current">السوق الحالي</a></div></div>
-  <section class="lower-workspace">
-    <section class="market-table-panel" id="current">
-      <div class="section-heading"><div><small>LIVE MARKET SCAN · 15M</small><h2>السوق الحالي</h2></div><span id="market-status">جارٍ التحميل</span></div>
-      <div class="table-scroll"><table><thead><tr><th>الأصل</th><th>حالة السوق</th><th>الاتجاه</th><th>التذبذب</th><th>آخر سعر</th><th>RSI</th></tr></thead><tbody id="market-rows"><tr><td colspan="6">جارٍ تحميل البيانات...</td></tr></tbody></table></div>
-    </section>
-    <section class="research-panel" id="forecast">
-      <div class="section-heading"><div><small>20-CANDLE PROBABILISTIC MODEL</small><h2>التنبؤات</h2></div><span class="research-symbol">⌁</span></div>
-      <div class="research-empty"><b>محرك التنبؤ الاحتمالي غير منشور بعد</b><p>لن نعرض نسبة صعود أو هبوط قبل توفر نموذج مدرّب ومخرجات تقييم خارج العينة.</p></div>
-      <small class="disclaimer">أي تنبؤ مستقبلي احتمالي وليس يقيناً أو ضماناً للنتائج.</small>
-    </section>
-    <section class="research-panel" id="comparison">
-      <div class="section-heading"><div><small>20 CLOSED CANDLES · BTC BENCHMARK</small><h2>القوة النسبية مقابل BTC</h2></div><span id="relative-status" class="research-symbol">⇄</span></div>
-      <div class="research-empty"><b id="relative-message">جارٍ حساب الأداء من الشموع المغلقة...</b><p>العائد خلال 20 شمعة، الفرق عن عائد BTC، وارتباط العوائد خلال النافذة المتاحة.</p></div>
-      <div class="table-scroll"><table><thead><tr><th>الأصل</th><th>عائد 20 شمعة</th><th>عائد BTC</th><th>التفوق على BTC</th><th>الارتباط</th></tr></thead><tbody id="relative-rows"><tr><td colspan="5">بانتظار بيانات الشموع...</td></tr></tbody></table></div>
-    </section>
-  </section>
-  <footer><b>RL-k6</b><span>QUANTITATIVE RESEARCH</span><span class="footer-sep">·</span><span>بيانات عامة فقط — لا تنفيذ صفقات</span><span class="footer-spacer"></span><span>تحليلات السوق</span></footer>
-</main>
-<script src="./static/research.js"></script>
-</body></html>
+  <main class="terminal" aria-label="مركز التحليل الكمي">
+    <header class="quant-page-head">
+      <div>
+        <h1 class="quant-page-title">مركز التحليل الكمي</h1>
+        <p class="quant-page-subtitle">المحركات والتحليلات التاريخية وجودة البيانات والنموذج</p>
+      </div>
+      <a class="quant-back-link" href="/">←</a>
+    </header>
+    <div class="quant-sections">
+      <section class="quant-module" id="market-signals">
+        <div class="quant-module-head"><h2>1. إشارات السوق — Market Signals</h2><span class="quant-state">المحرك غير موصول بالواجهة</span></div>
+        <p>عرض إشارة المحرك: شراء أو بيع أو انتظار، مع درجة الإشارة وقوتها والأسباب والمؤشرات التي دعمت القرار.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>الإشارة الحالية</span><b>—</b></div><div class="quant-metric"><span>درجة الإشارة</span><b>—</b></div><div class="quant-metric"><span>قوة الإشارة</span><b>—</b></div></div>
+        <p class="quant-note">ملف المحرك موجود في المشروع، لكن لا توجد نتائج إشارات منشورة في لقطة بيانات السوق الحالية؛ لذلك لا نعرض قيماً افتراضية.</p>
+      </section>
+      <section class="quant-module" id="ai-forecast">
+        <div class="quant-module-head"><h2>2. التنبؤات الذكية — AI Forecast</h2><span class="quant-state">بانتظار نموذج مدرّب ومخرجاته</span></div>
+        <p>عرض اتجاه التوقع، الاحتمالات، أفق التنبؤ، وثقة النموذج، مع توضيح آخر تدريب ونسخة النموذج.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>الاتجاه المتوقع</span><b>—</b></div><div class="quant-metric"><span>احتمال الصعود</span><b>—</b></div><div class="quant-metric"><span>ثقة النموذج</span><b>—</b></div></div>
+        <p class="quant-note">توجد ملفات تجهيز بيانات وأهداف وتدريب، لكن لا توجد حالياً مخرجات نموذج مدرّب موصولة بواجهة العرض.</p>
+      </section>
+      <section class="quant-module" id="backtesting">
+        <div class="quant-module-head"><h2>3. الاختبارات التاريخية — Backtesting</h2><span class="quant-state">المحرك موجود؛ النتائج غير معروضة</span></div>
+        <p>تشغيل الاستراتيجية على بيانات تاريخية مع تحديد العملة والفريم والفترة ورأس المال والرسوم، ثم عرض منحنى رأس المال وسجل الصفقات.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>رأس المال النهائي</span><b>—</b></div><div class="quant-metric"><span>العائد الكلي</span><b>—</b></div><div class="quant-metric"><span>عدد الصفقات</span><b>—</b></div></div>
+        <p class="quant-note">لا توجد نتائج Backtest محفوظة أو مربوطة بهذه الصفحة في النسخة الحالية.</p>
+      </section>
+      <section class="quant-module" id="performance">
+        <div class="quant-module-head"><h2>4. تحليل الأداء والتقارير — Performance Analytics</h2><span class="quant-state">بانتظار ربط التقرير بنتائج الاختبار</span></div>
+        <p>تحليل العائد والمخاطرة وجودة الصفقات، بما يشمل Profit Factor وDrawdown ومتوسط الربح والخسارة وسلاسل الخسارة.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>Profit Factor</span><b>—</b></div><div class="quant-metric"><span>أقصى تراجع</span><b>—</b></div><div class="quant-metric"><span>متوسط الصفقة</span><b>—</b></div></div>
+        <p class="quant-note">ملف تقرير الأداء موجود، لكن لا توجد بيانات نتائج فعلية موصولة لملء هذه المؤشرات.</p>
+      </section>
+      <section class="quant-module" id="engine-quality">
+        <div class="quant-module-head"><h2>5. جودة المحركات والنموذج — Engine &amp; Model Quality</h2><span class="quant-state">حالة القياس غير متاحة</span></div>
+        <p>مراقبة حالة كل محرك، نجاح التنفيذ، مدة التشغيل، جودة التدريب والاختبار، ومقاييس التقييم مثل Log Loss وBrier Score ومصفوفة الالتباس عند توفرها.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>حالة التدريب</span><b>—</b></div><div class="quant-metric"><span>Log Loss</span><b>—</b></div><div class="quant-metric"><span>Brier Score</span><b>—</b></div></div>
+        <p class="quant-note">لن تُعرض حالة نجاح أو فشل أو دقة نموذج قبل وجود سجل تشغيل ونتائج تقييم فعلية.</p>
+      </section>
+      <section class="quant-module" id="data-integrity">
+        <div class="quant-module-head"><h2>6. سلامة البيانات ومزامنة الأطر — Data Integrity &amp; Timeframe Sync</h2><span class="quant-state is-ready">طبقة التحقق موجودة</span></div>
+        <p>عرض اكتمال الشموع لكل عملة وفريم، الشموع المفقودة أو غير الصالحة، آخر تحديث، جودة التنزيل، وحالة مزامنة الأطر الزمنية.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>اكتمال البيانات</span><b>—</b></div><div class="quant-metric"><span>الشموع غير الصالحة</span><b>—</b></div><div class="quant-metric"><span>حالة المزامنة</span><b>—</b></div></div>
+        <p class="quant-note">توجد أدوات تحقق وجودة ومزامنة في المشروع؛ يلزم توصيل مخرجاتها التفصيلية بهذه الصفحة قبل عرض أرقام.</p>
+      </section>
+      <section class="quant-module" id="news-analysis">
+        <div class="quant-module-head"><h2>7. الأخبار والتحليل الإخباري — News Analysis</h2><span class="quant-state is-ready">مصدر RSS واحد حالياً</span></div>
+        <p>تجميع الأخبار المؤثرة على سوق العملات، مع تصنيف المصدر والوقت والأصل المتأثر، وتحليل أثر الأخبار على الاتجاه والسيولة والمخاطر.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>مصادر الأخبار</span><b>1 حالياً</b></div><div class="quant-metric"><span>تصنيف الأثر</span><b>—</b></div><div class="quant-metric"><span>آخر تحليل</span><b>—</b></div></div>
+        <p class="quant-note">النسخة الحالية تجمع عناوين من موجز RSS واحد ضمن تحديث السوق؛ لا يوجد بعد محرك أخبار مستقل متعدد المصادر وتحليل أثر متكامل.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
