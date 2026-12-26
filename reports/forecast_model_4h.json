@@ -44,8 +44,8 @@
   "metrics": {
     "rows": 4530,
     "accuracy": 0.5986754966887418,
-    "log_loss": 0.7964129206917945,
-    "brier_score": 0.5078154944367715,
+    "log_loss": 0.7964129206917944,
+    "brier_score": 0.5078154944367717,
     "classes": [
       "DOWN",
       "NEUTRAL",
