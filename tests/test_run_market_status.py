@@ -34,12 +34,12 @@ class MarketDataStatusTests(unittest.TestCase):
                     "freshness": {"status": freshness},
                 }), "stale")
 
-    def test_incomplete_catchup_is_not_healthy(self):
+    def test_incomplete_catchup_remains_in_progress(self):
         self.assertEqual(_market_data_status({
             "status": "PARTIAL",
             "catch_up_complete": False,
             "freshness": {"status": "stale"},
-        }), "stale")
+        }), "catching_up")
 
     def test_failed_update_is_not_healthy(self):
         self.assertEqual(_market_data_status({
