@@ -33,7 +33,7 @@
     "rows": 4530,
     "accuracy": 0.5993377483443708,
     "log_loss": 0.7964600893078492,
-    "brier_score": 0.5079090823380762,
+    "brier_score": 0.507909082338076,
     "classes": [
       "DOWN",
       "NEUTRAL",
