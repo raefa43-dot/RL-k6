@@ -36,6 +36,7 @@ class MarketSnapshotEngineIntegrationTests(unittest.TestCase):
         self.assertIn(result["signal_status"], {"OK", "INSUFFICIENT_DATA"})
         self.assertIn(result["market_signal"], {"BULLISH", "BEARISH", "NEUTRAL", "INSUFFICIENT_DATA"})
         self.assertIn("signal_score", result)
+        self.assertEqual(result["timeframe_sync"]["status"], "base_timeframe")
         self.assertIn("backtest", result)
         self.assertIn("performance", result)
         self.assertIn("trades_count", result["backtest"])
