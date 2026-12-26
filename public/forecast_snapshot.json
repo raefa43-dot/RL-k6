@@ -1,14 +1,52 @@
 {
   "project": "RL-k6",
+  "model_quality": {
+    "15m": {
+      "evaluation": "chronological_out_of_sample_test",
+      "training_rows": 32940,
+      "test_rows": 7110,
+      "accuracy": 0.4081575246132208,
+      "log_loss": 1.055219043126267,
+      "brier_score": 0.6445508770769784,
+      "generated_at": "2026-12-26T03:41:13.701884+00:00"
+    },
+    "30m": {
+      "evaluation": "chronological_out_of_sample_test",
+      "training_rows": 26520,
+      "test_rows": 5730,
+      "accuracy": 0.468760907504363,
+      "log_loss": 0.9798489195954665,
+      "brier_score": 0.601012348005499,
+      "generated_at": "2026-12-26T03:41:13.701884+00:00"
+    },
+    "1h": {
+      "evaluation": "chronological_out_of_sample_test",
+      "training_rows": 23320,
+      "test_rows": 5040,
+      "accuracy": 0.4744047619047619,
+      "log_loss": 0.9206856808788898,
+      "brier_score": 0.5731094031601849,
+      "generated_at": "2026-12-26T03:41:13.701884+00:00"
+    },
+    "4h": {
+      "evaluation": "chronological_out_of_sample_test",
+      "training_rows": 20910,
+      "test_rows": 4530,
+      "accuracy": 0.5988962472406181,
+      "log_loss": 0.7967735829247411,
+      "brier_score": 0.5079200728167562,
+      "generated_at": "2026-12-26T03:41:13.701884+00:00"
+    }
+  },
   "status": "ok",
-  "generated_at": "2026-12-26T03:28:20.588188+00:00",
+  "generated_at": "2026-12-26T03:41:13.701884+00:00",
   "live_orders": false,
   "paper_trading": false,
   "horizon": 20,
   "horizon_unit": "candles",
   "timeframes": {
     "15m": {
-      "generated_at": "2026-12-26T03:28:20.588188+00:00",
+      "generated_at": "2026-12-26T03:41:13.701884+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
@@ -153,7 +191,7 @@
       }
     },
     "30m": {
-      "generated_at": "2026-12-26T03:28:20.588188+00:00",
+      "generated_at": "2026-12-26T03:41:13.701884+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
@@ -298,7 +336,7 @@
       }
     },
     "1h": {
-      "generated_at": "2026-12-26T03:28:20.588188+00:00",
+      "generated_at": "2026-12-26T03:41:13.701884+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
@@ -443,7 +481,7 @@
       }
     },
     "4h": {
-      "generated_at": "2026-12-26T03:28:20.588188+00:00",
+      "generated_at": "2026-12-26T03:41:13.701884+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",

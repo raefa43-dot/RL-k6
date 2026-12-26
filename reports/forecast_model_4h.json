@@ -29,6 +29,18 @@
     "NEUTRAL",
     "UP"
   ],
+  "class_distribution": {
+    "train": {
+      "DOWN": 10849,
+      "UP": 9132,
+      "NEUTRAL": 929
+    },
+    "test": {
+      "DOWN": 2862,
+      "UP": 1496,
+      "NEUTRAL": 172
+    }
+  },
   "metrics": {
     "rows": 4530,
     "accuracy": 0.5988962472406181,
@@ -55,7 +67,35 @@
         0,
         441
       ]
-    ]
+    ],
+    "class_metrics": {
+      "DOWN": {
+        "support": 2862,
+        "predicted_count": 3467,
+        "precision": 0.6553216036919527,
+        "recall": 0.7938504542278128,
+        "f1_score": 0.7179649233686207
+      },
+      "NEUTRAL": {
+        "support": 172,
+        "predicted_count": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0
+      },
+      "UP": {
+        "support": 1496,
+        "predicted_count": 1063,
+        "precision": 0.41486359360301034,
+        "recall": 0.2947860962566845,
+        "f1_score": 0.3446658851113716
+      }
+    },
+    "predicted_class_counts": {
+      "DOWN": 3467,
+      "NEUTRAL": 0,
+      "UP": 1063
+    }
   },
   "preprocessing_fit_partition": "train",
   "live_trading": false
