@@ -45,7 +45,7 @@
     "rows": 7120,
     "accuracy": 0.4174157303370786,
     "log_loss": 1.0504111329021404,
-    "brier_score": 0.640413628327554,
+    "brier_score": 0.6404136283275539,
     "expected_calibration_error_10_bins": 0.05813100335851407,
     "classes": [
       "DOWN",
@@ -104,7 +104,7 @@
     "temperature": 1.051196323410978,
     "validation_rows": 6910,
     "validation_log_loss_before": 1.0258537019193423,
-    "validation_log_loss_after": 1.0256181494477996
+    "validation_log_loss_after": 1.0256181494477994
   },
   "preprocessing_fit_partition": "train",
   "live_trading": false
