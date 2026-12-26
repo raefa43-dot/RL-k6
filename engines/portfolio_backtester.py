@@ -160,7 +160,7 @@ def portfolio_backtest(
             meta[symbol] = {
                 "entry": entry, "stop": stop, "qty": qty, "notional": notional,
                 "budget": budget, "risk": risk, "signal_timestamp": int(previous.timestamp),
-                "entry_timestamp": timestamp, "holding_candles": 1, "exit_signal": False,
+                "entry_timestamp": timestamp, "holding_candles": 1, "exit_signal": row.market_signal == "BEARISH",
             }
 
         if candidates:
