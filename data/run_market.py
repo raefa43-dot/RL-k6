@@ -106,10 +106,6 @@ def _market_result(symbol, timeframe):
     # Historical simulation only: signals act on the following candle.
     backtest_result = backtest(signalled, timeframe)
     performance_result = calculate_performance_report(backtest_result["trades"])
-    profit_factor = performance_result["profit_factor"]
-    if not math.isfinite(profit_factor):
-        profit_factor = None
-
     interval_close_ms = {
         "15m": 15 * 60 * 1000,
         "30m": 30 * 60 * 1000,
@@ -150,9 +146,8 @@ def _market_result(symbol, timeframe):
             "max_position_percent": _json_value(backtest_result["max_position_percent"]),
         },
         "performance": {
-            "profit_factor": _json_value(profit_factor),
-            "expectancy_per_trade": _json_value(performance_result["expectancy_per_trade"]),
-            "max_consecutive_losses": int(performance_result["max_consecutive_losses"]),
+            key: _json_value(value)
+            for key, value in performance_result.items()
         },
         "ema_10": _json_value(last["ema_10"]),
         "ema_20": _json_value(last["ema_20"]),
