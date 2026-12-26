@@ -114,5 +114,73 @@ class DashboardTests(unittest.TestCase):
         )
 
 
+    def test_quant_api_returns_real_engine_values(self):
+        interval = 15 * 60 * 1000
+        count = 160
+        base = (1_800_000_000_000 // interval) * interval
+        timestamps = [base - (count - 1 - i) * interval for i in range(count)]
+        closes = [100.0 + i * 0.08 + __import__("math").sin(i / 4) for i in range(count)]
+        opens = [closes[i - 1] if i else closes[i] - 0.1 for i in range(count)]
+        candles = pd.DataFrame({
+            "timestamp": timestamps,
+            "open": opens,
+            "high": [max(opens[i], closes[i]) + 0.4 for i in range(count)],
+            "low": [min(opens[i], closes[i]) - 0.4 for i in range(count)],
+            "close": closes,
+            "volume": [100.0 + (i % 11) for i in range(count)],
+        })
+        fixed_now = (base + interval + 1) / 1000
+        with patch.object(dashboard, "load_candles", return_value=candles), \
+             patch("data.candle_time.time.time", return_value=fixed_now):
+            response = dashboard.app.test_client().get(
+                "/api/quant?symbol=BTC%2FUSDT&timeframe=15m"
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["source"], "local_storage")
+        self.assertEqual(response.json["timestamp"], timestamps[-1])
+        self.assertIsNotNone(response.json["rsi"])
+        self.assertIsNotNone(response.json["macd"])
+        self.assertEqual(response.json["signal_status"], "OK")
+        self.assertIn(response.json["signal"], ["BULLISH", "BEARISH", "NEUTRAL"])
+        self.assertFalse(response.json["live_orders"])
+        self.assertFalse(response.json["paper_trading"])
+
+    def test_quant_api_reports_warmup_without_fabricating_signal(self):
+        interval = 15 * 60 * 1000
+        count = 40
+        base = (1_800_000_000_000 // interval) * interval
+        timestamps = [base - (count - 1 - i) * interval for i in range(count)]
+        closes = [100.0 + i * 0.1 for i in range(count)]
+        candles = pd.DataFrame({
+            "timestamp": timestamps,
+            "open": [value - 0.05 for value in closes],
+            "high": [value + 0.5 for value in closes],
+            "low": [value - 0.5 for value in closes],
+            "close": closes,
+            "volume": [100.0] * count,
+        })
+        fixed_now = (base + interval + 1) / 1000
+        with patch.object(dashboard, "load_candles", return_value=candles), \
+             patch("data.candle_time.time.time", return_value=fixed_now):
+            response = dashboard.app.test_client().get(
+                "/api/quant?symbol=BTC%2FUSDT&timeframe=15m"
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["status"], "insufficient_data")
+        self.assertEqual(response.json["signal_status"], "INSUFFICIENT_DATA")
+        self.assertEqual(response.json["signal"], "INSUFFICIENT_DATA")
+        self.assertIsNone(response.json["signal_score"])
+
+    def test_quant_api_returns_service_unavailable_without_closed_candles(self):
+        empty = pd.DataFrame(columns=[
+            "timestamp", "open", "high", "low", "close", "volume"
+        ])
+        with patch.object(dashboard, "load_candles", return_value=empty):
+            response = dashboard.app.test_client().get(
+                "/api/quant?symbol=BTC%2FUSDT&timeframe=15m"
+            )
+        self.assertEqual(response.status_code, 503)
+
+
 if __name__ == "__main__":
     unittest.main()
