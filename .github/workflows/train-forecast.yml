@@ -91,19 +91,27 @@ jobs:
           PY
           done
 
-      - name: Persist trained models and evaluation reports
+      - name: Generate static forecasts for all symbols and timeframes
+        working-directory: source
         run: |
           set -euo pipefail
-          mkdir -p market-data-store/storage/models market-data-store/reports
+          python -m engines.generate_forecast_snapshot
+          test -s public/forecast_snapshot.json
+
+      - name: Persist models, reports, and public forecast snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p market-data-store/storage/models market-data-store/reports market-data-store/public
           cp source/storage/models/forecast_model_*.pkl market-data-store/storage/models/
           cp source/reports/forecast_model_*.json market-data-store/reports/
+          cp source/public/forecast_snapshot.json market-data-store/public/forecast_snapshot.json
           cd market-data-store
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f storage/models reports/forecast_model_*.json
+          git add -f storage/models reports/forecast_model_*.json public/forecast_snapshot.json
           if ! git diff --cached --quiet; then
-            git commit -m "Train RL-K6 forecast models $(date -u +'%Y-%m-%dT%H:%MZ')"
+            git commit -m "Publish RL-K6 forecast snapshot $(date -u +'%Y-%m-%dT%H:%MZ')"
             git push origin market-data
           else
-            echo "Forecast models and reports are already up to date."
+            echo "Forecast snapshot and models are already up to date."
           fi
