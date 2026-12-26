@@ -111,6 +111,50 @@
 
   refreshNewsTicker();
   window.setInterval(refreshNewsTicker, 60000);
+
+  /* جلب مؤشر الخوف والطمع اليومي من Alternative.me مع إظهار مصدر البيانات */
+  const FEAR_GREED_URL = "https://api.alternative.me/fng/?limit=1";
+  const fearGreedLabels = {
+    "Extreme Fear": "خوف شديد",
+    "Fear": "خوف",
+    "Neutral": "محايد",
+    "Greed": "طمع",
+    "Extreme Greed": "طمع شديد"
+  };
+
+  async function refreshFearGreed() {
+    try {
+      const response = await fetch(FEAR_GREED_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const payload = await response.json();
+      const item = payload.data?.[0];
+      const value = Number(item?.value);
+      if (
+        payload.metadata?.error ||
+        !Number.isFinite(value) ||
+        value < 0 ||
+        value > 100
+      ) {
+        throw new Error("قراءة مؤشر الخوف والطمع غير صالحة");
+      }
+      const sourceLabel = fearGreedLabels[item.value_classification]
+        || item.value_classification
+        || "غير محدد";
+      document.dispatchEvent(new CustomEvent("rlk6:fear-greed-update", {
+        detail: {
+          value,
+          label: sourceLabel + " · Alternative.me",
+          timestamp: item.timestamp
+        }
+      }));
+    } catch (error) {
+      console.warn("RL-K6 Fear & Greed update unavailable:", error);
+    }
+  }
+
+  refreshFearGreed();
+  window.setInterval(refreshFearGreed, 1800000);
+
  // نهاية الكتلة
 
   /* استقبال قراءة الخوف والطمع من المحرك الحقيقي فقط */
