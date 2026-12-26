@@ -2,7 +2,7 @@
   "engine": "model_trainer",
   "target_column": "target",
   "evaluation": "chronological_out_of_sample_test",
-  "training_rows": 26540,
+  "training_rows": 26550,
   "feature_columns": [
     "return_1",
     "return_5",
@@ -31,21 +31,22 @@
   ],
   "class_distribution": {
     "train": {
-      "DOWN": 12877,
-      "UP": 10012,
+      "DOWN": 12884,
+      "UP": 10015,
       "NEUTRAL": 3651
     },
     "test": {
-      "DOWN": 2654,
-      "UP": 2457,
-      "NEUTRAL": 619
+      "DOWN": 2664,
+      "UP": 2456,
+      "NEUTRAL": 620
     }
   },
   "metrics": {
-    "rows": 5730,
-    "accuracy": 0.4694589877835951,
-    "log_loss": 0.9796068521101381,
-    "brier_score": 0.6008207513371862,
+    "rows": 5740,
+    "accuracy": 0.47073170731707314,
+    "log_loss": 0.9788272369214837,
+    "brier_score": 0.5996000476779692,
+    "expected_calibration_error_10_bins": 0.026679902959147277,
     "classes": [
       "DOWN",
       "NEUTRAL",
@@ -53,49 +54,57 @@
     ],
     "confusion_matrix": [
       [
-        2380,
+        2392,
         0,
-        274
+        272
       ],
       [
-        557,
+        558,
         0,
         62
       ],
       [
-        2147,
+        2146,
         0,
         310
       ]
     ],
     "class_metrics": {
       "DOWN": {
-        "support": 2654,
-        "predicted_count": 5084,
-        "precision": 0.46813532651455547,
-        "recall": 0.8967596081386586,
-        "f1_score": 0.6151460325665548
+        "support": 2664,
+        "predicted_count": 5096,
+        "precision": 0.46938775510204084,
+        "recall": 0.8978978978978979,
+        "f1_score": 0.6164948453608248
       },
       "NEUTRAL": {
-        "support": 619,
+        "support": 620,
         "predicted_count": 0,
         "precision": 0.0,
         "recall": 0.0,
         "f1_score": 0.0
       },
       "UP": {
-        "support": 2457,
-        "predicted_count": 646,
-        "precision": 0.47987616099071206,
-        "recall": 0.12617012617012616,
-        "f1_score": 0.1998066387367064
+        "support": 2456,
+        "predicted_count": 644,
+        "precision": 0.4813664596273292,
+        "recall": 0.1262214983713355,
+        "f1_score": 0.2
       }
     },
     "predicted_class_counts": {
-      "DOWN": 5084,
+      "DOWN": 5096,
       "NEUTRAL": 0,
-      "UP": 646
+      "UP": 644
     }
+  },
+  "calibration": {
+    "status": "fitted",
+    "method": "scalar_temperature_scaling",
+    "temperature": 1.0777691541520114,
+    "validation_rows": 5530,
+    "validation_log_loss_before": 0.9369783066071746,
+    "validation_log_loss_after": 0.9361860731286791
   },
   "preprocessing_fit_partition": "train",
   "live_trading": false
