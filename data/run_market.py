@@ -145,6 +145,9 @@ def _market_result(symbol, timeframe):
             "trades_count": int(backtest_result["trades_count"]),
             "win_rate_pct": _json_value(backtest_result["win_rate_pct"]),
             "max_drawdown_pct": _json_value(backtest_result["max_drawdown_pct"]),
+            "risk_per_trade_percent": _json_value(backtest_result["risk_per_trade_percent"]),
+            "stop_loss_atr_multiple": _json_value(backtest_result["stop_loss_atr_multiple"]),
+            "max_position_percent": _json_value(backtest_result["max_position_percent"]),
         },
         "performance": {
             "profit_factor": _json_value(profit_factor),
