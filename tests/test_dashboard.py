@@ -306,5 +306,11 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(response.status_code, 400)
 
 
+    def test_research_static_route_alias(self):
+        response = dashboard.app.test_client().get("/research.html")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"research.js", response.data)
+
+
 if __name__ == "__main__":
     unittest.main()
