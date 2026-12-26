@@ -18,6 +18,7 @@ from engines.market_regime import classify_market
 from engines.market_signal import generate_market_signal
 from engines.backtester import backtest
 from engines.performance_report import calculate_performance_report
+from engines.timeframe_sync import aggregate_asof
 
 
 def _json_value(value):
@@ -26,6 +27,71 @@ def _json_value(value):
     if isinstance(value, float) and not math.isfinite(value):
         return None
     return value
+
+
+def _timeframe_sync_result(symbol, timeframe, target_candles):
+    if timeframe == "15m":
+        return {
+            "status": "base_timeframe",
+            "source_timeframe": "15m",
+            "target_timeframe": "15m",
+            "aligned": True,
+        }
+
+    try:
+        as_of_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
+        source_candles = filter_closed_candles(
+            load_candles(symbol, "15m"), "15m"
+        )
+        aggregate = aggregate_asof(
+            source_candles, "15m", timeframe, as_of_ms
+        )
+        if not aggregate["is_complete"]:
+            return {
+                "status": "waiting_for_close",
+                "source_timeframe": "15m",
+                "target_timeframe": timeframe,
+                "timestamp": int(aggregate["timestamp"]),
+                "aligned": None,
+            }
+
+        matching = target_candles[
+            target_candles["timestamp"] == aggregate["timestamp"]
+        ]
+        if matching.empty:
+            return {
+                "status": "target_candle_missing",
+                "source_timeframe": "15m",
+                "target_timeframe": timeframe,
+                "timestamp": int(aggregate["timestamp"]),
+                "aligned": False,
+            }
+
+        target = matching.iloc[-1]
+        aligned = all(
+            math.isclose(
+                float(target[column]),
+                float(aggregate[column]),
+                rel_tol=1e-6,
+                abs_tol=1e-8,
+            )
+            for column in ("open", "high", "low", "close", "volume")
+        )
+        return {
+            "status": "aligned" if aligned else "mismatch",
+            "source_timeframe": "15m",
+            "target_timeframe": timeframe,
+            "timestamp": int(aggregate["timestamp"]),
+            "aligned": aligned,
+        }
+    except Exception as exc:
+        return {
+            "status": "unavailable",
+            "source_timeframe": "15m",
+            "target_timeframe": timeframe,
+            "aligned": None,
+            "message": f"{type(exc).__name__}: {exc}",
+        }
 
 
 def _market_result(symbol, timeframe):
@@ -58,6 +124,7 @@ def _market_result(symbol, timeframe):
     return {
         "symbol": symbol,
         "timeframe": timeframe,
+        "timeframe_sync": _timeframe_sync_result(symbol, timeframe, candles),
         "timestamp": int(last["timestamp"]),
         "candle_close_time": datetime.fromtimestamp(
             close_time / 1000, tz=timezone.utc
