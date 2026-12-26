@@ -110,10 +110,19 @@ def backtest(
         stop_price = entry - stop_distance if side == 1 else entry + stop_distance
 
         risk_budget = capital * float(risk_per_trade_percent) / 100.0
-        risk_limited_notional = risk_budget * entry / stop_distance
+        estimated_entry = entry * (1 + SLIPPAGE_RATE if side == 1 else 1 - SLIPPAGE_RATE)
+        estimated_stop_exit = stop_price * (1 - SLIPPAGE_RATE if side == 1 else 1 + SLIPPAGE_RATE)
+        estimated_stop_loss_per_unit = (
+            side * (estimated_entry - estimated_stop_exit)
+            + FEE_RATE * (estimated_entry + estimated_stop_exit)
+        )
+        if not math.isfinite(estimated_stop_loss_per_unit) or estimated_stop_loss_per_unit <= 0:
+            raise ValueError("Estimated stop-loss cost per unit must be finite and positive")
+        risk_limited_notional = risk_budget * entry / estimated_stop_loss_per_unit
         exposure_cap = capital * float(max_position_percent) / 100.0
         position_notional = min(risk_limited_notional, exposure_cap)
         quantity = position_notional / entry
+        planned_stop_risk = quantity * estimated_stop_loss_per_unit
         if not math.isfinite(quantity) or quantity <= 0:
             raise ValueError("Calculated position size is invalid")
 
@@ -145,6 +154,7 @@ def backtest(
             "quantity": quantity,
             "position_notional": position_notional,
             "risk_budget": risk_budget,
+            "planned_stop_risk": planned_stop_risk,
             "stop_loss_price": stop_price,
             "fees_paid": fees_paid,
             "return_pct": net_pnl / position_notional * 100.0,
