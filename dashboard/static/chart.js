@@ -80,12 +80,45 @@
   function publish() { // تحديث شريط OHLC والجدول
     const d = data[data.length - 1]; // آخر شمعة
     send("rlk6:ohlc-update", { open: fmt(d.o), high: fmt(d.h), low: fmt(d.l), close: fmt(d.c), volume: fmt(d.v) }); // إرسال OHLC
-    send("rlk6:quant-update", { rsi: rsi().toFixed(1), ema: fmt(ema(20).at(-1)), sma: data.length >= 50 ? fmt(sma(50).at(-1)) : "--" }); // إرسال المؤشرات
+  } // نهاية الكتلة
+
+  async function loadQuant(id) { // جلب نتائج محركات Python
+    const symbol = pair.replace(/(USDT)$/, "/$1"); // تحويل رمز الرسم إلى صيغة RL-K6
+    try {
+      const res = await fetch("/api/quant?symbol=" + encodeURIComponent(symbol) + "&timeframe=" + encodeURIComponent(tf), { cache: "no-store" });
+      if (id !== run) return; // تجاهل نتيجة طلب قديم
+      if (res.status === 404) {
+        send("rlk6:quant-update", { rsi: "—", macd: "—", ema: "—", sma: "—", atr: "—", trend: "—", volatility: "—", regime: "غير متاح", signal: "يتطلب خادم RL-K6" });
+        return;
+      }
+      if (!res.ok) {
+        let detail = "";
+        try { detail = (await res.json()).message || ""; } catch {}
+        throw new Error(detail || ("تعذر جلب التحليل الكمي: HTTP " + res.status));
+      }
+      const q = await res.json();
+      if (id !== run) return;
+      if (q.project !== "RL-k6" || q.live_orders !== false || q.paper_trading !== false) {
+        throw new Error("استجابة التحليل الكمي غير صالحة");
+      }
+      const show = value => value == null || !Number.isFinite(Number(value)) ? "—" : fmt(Number(value));
+      const volatility = q.volatility == null ? "—" : (Number(q.volatility) * 100).toFixed(2) + "%";
+      send("rlk6:quant-update", {
+        rsi: show(q.rsi), macd: show(q.macd), ema: show(q.ema), sma: show(q.sma), atr: show(q.atr),
+        trend: q.trend || "—", volatility: volatility + (q.volatility_regime ? " · " + q.volatility_regime : ""),
+        regime: q.regime || "—",
+        signal: q.signal_status === "OK" ? (q.signal + " · " + q.signal_strength) : "بيانات غير كافية"
+      });
+    } catch (error) {
+      if (id !== run) return;
+      send("rlk6:quant-update", { rsi: "—", macd: "—", ema: "—", sma: "—", atr: "—", trend: "—", volatility: "—", regime: "—", signal: "تعذر التحليل" });
+      send("rlk6:quant-error", { message: error?.message || "تعذر التحليل الكمي" });
+    }
   } // نهاية الكتلة
 
   async function load() { // جلب البيانات
     const id = ++run; // رقم الطلب لتجاهل القديم
-    ws?.close(); ws = null; data = []; offset = 0; demo = false; note.textContent = "جارٍ التحميل…"; draw(); // تصفير
+    ws?.close(); ws = null; data = []; offset = 0; note.textContent = "جارٍ التحميل…"; draw(); // تصفير
     try { // محاولة الاتصال
       let res = await fetch(`/api/candles?symbol=${encodeURIComponent(pair.replace(/(USDT)$/, "/$1"))}&timeframe=${encodeURIComponent(tf)}&limit=500`, { cache: "no-store" }); // طلب البيانات من محرك RL-K6 أولاً
       let rows;
@@ -108,12 +141,14 @@
       if (id !== run) return; // تجاهل الرد القديم
       if (!rows.length) throw new Error("لا توجد شموع متاحة لهذا الزوج والفاصل");
       data = rows; note.textContent = ""; // حفظ الشموع
+      loadQuant(id); // جلب المؤشرات والإشارات من محركات Python
       ws = new WebSocket(`wss://data-stream.binance.vision/ws/${pair.toLowerCase()}@kline_${tf.toLowerCase()}`); // البث المباشر
       ws.onmessage = e => { // عند وصول تحديث
         if (id !== run) return; // بث قديم
         const k = JSON.parse(e.data).k, n = bar([k.t, k.o, k.h, k.l, k.c, k.v]); // الشمعة الحالية
         if (data.at(-1).t === n.t) data[data.length - 1] = n; else { data.push(n); if (offset) offset++; } // تعديل أو إضافة
         publish(); draw(); // تحديث الشاشة
+        if (k.x) loadQuant(id); // إعادة الحساب عند إغلاق الشمعة فقط
       }; // نهاية الكتلة
       ws.onclose = () => { if (id === run) note.textContent = "انقطع البث المباشر، غيّر الفريم لإعادة الاتصال"; }; // تنبيه الانقطاع
     } catch (error) { // عند فشل الاتصال لا نعرض بيانات وهمية
