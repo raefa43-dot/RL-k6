@@ -65,16 +65,43 @@
     button.addEventListener("click", () => selectTab(button.dataset.tab)); // عند وقوع الحدث نفّذ
   }); // نهاية الكتلة
 
-  /* عرض الأخبار بعناوين منفصلة وألوان متناوبة، مع إبقاء النص آمناً */
+  /* إبراز الأرقام داخل الخبر نفسه مع إبقاء النص آمناً */
+  const newsTicker = document.querySelector(".news-ticker");
+  function updateNewsTickerMotion() {
+    if (!newsTrack || !newsTicker) return;
+    const tickerWidth = newsTicker.clientWidth;
+    const textWidth = newsTrack.scrollWidth;
+    if (!tickerWidth || !textWidth) return;
+    newsTrack.style.setProperty("--news-ticker-width", tickerWidth + "px");
+    /* سرعة ثابتة منخفضة حتى لا تتسارع الأخبار الطويلة */
+    const duration = Math.max(70, (textWidth + tickerWidth) / 12);
+    newsTrack.style.setProperty("--news-duration", duration.toFixed(1) + "s");
+  }
+
   function renderNewsTicker(text) {
     if (!newsTrack || typeof text !== "string") return;
     const headlines = text.split(/\s*(?:◈|•)\s*/).map((item) => item.trim()).filter(Boolean);
     newsTrack.replaceChildren();
+    let numberIndex = 0;
+    const numberPattern = /[+\-−]?\s?(?:[$€£])?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s?%?/gu;
+
     headlines.forEach((headline, index) => {
       const item = document.createElement("span");
-      item.className = "news-item news-color-" + ((index % 3) + 1);
+      item.className = "news-item";
       item.dir = "auto";
-      item.textContent = headline;
+      let cursor = 0;
+      for (const match of headline.matchAll(numberPattern)) {
+        const value = match[0];
+        const start = match.index;
+        if (start > cursor) item.appendChild(document.createTextNode(headline.slice(cursor, start)));
+        const number = document.createElement("span");
+        number.className = numberIndex % 4 === 3 ? "news-number-yellow" : "news-number-green";
+        number.textContent = value;
+        item.appendChild(number);
+        numberIndex += 1;
+        cursor = start + value.length;
+      }
+      if (cursor < headline.length) item.appendChild(document.createTextNode(headline.slice(cursor)));
       newsTrack.appendChild(item);
       if (index < headlines.length - 1) {
         const separator = document.createElement("span");
@@ -83,7 +110,13 @@
         newsTrack.appendChild(separator);
       }
     });
+    updateNewsTickerMotion();
   }
+
+  if (newsTicker && typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(updateNewsTickerMotion).observe(newsTicker);
+  }
+  window.addEventListener("resize", updateNewsTickerMotion);
 
   /* استقبال نص الأخبار من محرك الأخبار الحقيقي */
   document.addEventListener("rlk6:news-update", (event) => {
@@ -307,37 +340,34 @@
   let gaugePair = "BTC/USDT";
   let gaugeTimeframe = "15m";
   let gaugeRequestId = 0;
-  let gaugeSnapshotPromise = null;
 
+  /* قراءة لقطة حديثة في كل تحديث حتى لا تبقى العدادات على بيانات قديمة */
   async function loadGaugeSnapshot() {
-    if (!gaugeSnapshotPromise) {
-      gaugeSnapshotPromise = (async () => {
-        const response = await fetch(MARKET_SNAPSHOT_URL + "?v=" + Date.now(), {
-          cache: "no-store"
-        });
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        const snapshot = await response.json();
-        if (snapshot.project !== "RL-k6" || snapshot.live_orders !== false ||
-            !Array.isArray(snapshot.results)) {
-          throw new Error("لقطة بيانات السوق غير صالحة");
-        }
-        return snapshot;
-      })();
+    const response = await fetch(MARKET_SNAPSHOT_URL + "?v=" + Date.now(), {
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const snapshot = await response.json();
+    if (snapshot.project !== "RL-k6" || snapshot.live_orders !== false ||
+        !Array.isArray(snapshot.results)) {
+      throw new Error("لقطة بيانات السوق غير صالحة");
     }
-    return gaugeSnapshotPromise;
+    return snapshot;
   }
 
   function gaugeFromSnapshot(record) {
     const candles = Array.isArray(record.candles) ? record.candles : [];
     const last = candles[candles.length - 1];
     const prior = candles.length >= 21 ? candles[candles.length - 21] : null;
-    const change = prior && Number(prior.close) > 0
+    const change = last && prior && Number(prior.close) > 0
       ? (Number(last.close) / Number(prior.close) - 1) * 100 : null;
     return {
-      price: Number(last?.close).toLocaleString("en-US", { maximumFractionDigits: 4 }),
+      price: last && Number.isFinite(Number(last.close))
+        ? Number(last.close).toLocaleString("en-US", { maximumFractionDigits: 4 })
+        : "غير متاح",
       change: change == null ? "غير متاح" : (change >= 0 ? "+" : "") + change.toFixed(2) + "%",
       trend: ({ UPTREND: "صاعد", DOWNTREND: "هابط", RANGE: "عرضي" })[record.trend_regime] || "غير متاح",
-      strength: Number.isFinite(Number(record.trend_strength))
+      strength: record.trend_strength != null && Number.isFinite(Number(record.trend_strength))
         ? (Number(record.trend_strength) >= 1.5 ? "قوي" : Number(record.trend_strength) >= 1 ? "متوسط" : "ضعيف")
         : "غير متاح",
       rawChange: change
@@ -355,7 +385,9 @@
         cache: "no-store"
       });
       let payload;
+      let usedSnapshotFallback = false;
       if (response.status === 404) {
+        usedSnapshotFallback = true;
         const snapshot = await loadGaugeSnapshot();
         const selectedRecord = snapshot.results.find(x =>
           x.symbol === gaugePair && x.timeframe === gaugeTimeframe && x.status === "ok"
@@ -383,7 +415,7 @@
         payload = await response.json();
       }
       if (requestId !== gaugeRequestId) return;
-      if (!response.ok || payload.project !== "RL-k6" ||
+      if ((!usedSnapshotFallback && !response.ok) || payload.project !== "RL-k6" ||
           payload.live_orders !== false || payload.status !== "ok") {
         throw new Error(payload.message || "تعذر تحديث العدادات");
       }
@@ -398,7 +430,10 @@
     } catch (error) {
       if (requestId !== gaugeRequestId) return;
       console.warn("RL-K6 market gauges unavailable:", error);
-      ["gaugeBtcPrice", "gaugeCompareValue", "gaugeTrendValue", "gaugeRsValue"]
+      ["gaugeBtcPrice", "gaugeBtcChange", "gaugeBtcTrend", "gaugeBtcStrength",
+       "gaugeCompareValue", "gaugeCompareChange", "gaugeCompareTrend", "gaugeCompareStrength",
+       "gaugeTrendValue", "gaugeTrendChange", "gaugeTrendDir", "gaugeTrendPower",
+       "gaugeRsValue", "gaugeRsChange", "gaugeRsTrend", "gaugeRsLevel"]
         .forEach(id => setText(id, "غير متاح"));
     }
   }
