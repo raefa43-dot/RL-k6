@@ -413,6 +413,12 @@
    * حدث: rlk6:chart-ready
    * يُستدعى بعد ربط مكتبة الشموع لإخفاء الـ placeholder
    */
+  document.addEventListener("rlk6:forecast-update", (event) => { // استقبال توقع النموذج واحتماله
+    const d = event.detail || {}; // بيانات التنبؤ
+    setText("qForecast", d.forecast); // كتابة اتجاه التوقع
+    setText("qConfidence", d.confidence); // كتابة احتمال النموذج
+  }); // نهاية استقبال التنبؤ
+
   document.addEventListener("rlk6:chart-ready", () => { // عند وقوع الحدث نفّذ
     const ph = document.getElementById("chartPlaceholder"); // جلب عنصر من الصفحة
     if (ph) ph.style.display = "none"; // شرط التنفيذ
