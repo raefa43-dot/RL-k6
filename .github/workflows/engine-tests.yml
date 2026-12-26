@@ -3,6 +3,7 @@ name: RL-k6 Engine Tests # Runs validation on the isolated repair branch
 on:
   push:
     branches:
+      - main
       - engine-repair-20261217
   pull_request:
     branches:
