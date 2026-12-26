@@ -123,7 +123,8 @@ def portfolio_backtest(
             "planned_stop_risk": position["risk"], "stop_loss_price": position["stop"],
             "fees_paid": fees, "pnl": pnl, "return_pct": pnl / position["notional"] * 100,
             "entry_cost": entry_cost, "exit_proceeds": exit_proceeds,
-            "capital_before": before, "capital_after": marked_equity(),
+            "capital_before": before,
+            "capital_after": marked_equity() - position["qty"] * exit_fill * (1 - FEE_RATE),
         }
         trades.append(trade)
         last_marks[symbol] = raw_exit
