@@ -348,7 +348,7 @@ body { /* تنسيق هذا العنصر */
   font-size: 11px; /* حجم صغير مناسب لارتفاع شريط الأخبار */
   line-height: 1.4; /* ضبط ارتفاع السطر */
   white-space: nowrap; /* إبقاء العناوين في سطر واحد */
-  animation: newsTickerMove 60s linear infinite !important; /* حركة مستمرة من اليمين إلى اليسار */
+  animation: newsTickerMove 120s linear infinite !important; /* حركة مستمرة من اليمين إلى اليسار */
   will-change: transform; /* تحسين سلاسة الحركة */
 }
 
