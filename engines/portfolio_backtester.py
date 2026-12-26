@@ -1,6 +1,7 @@
-"""Shared-equity concurrent multi-symbol Spot backtester (research only)."""
+"""Shared-equity, multi-symbol, multi-candle Spot backtester (research only)."""
 import math
 import pandas as pd
+
 from config.risk_config import (
     FEE_RATE, INITIAL_CAPITAL, MAX_OPEN_POSITIONS, MAX_PORTFOLIO_RISK_PERCENT,
     MAX_POSITION_PERCENT, RISK_PER_TRADE_PERCENT, SLIPPAGE_RATE,
@@ -9,23 +10,25 @@ from data.candle_time import filter_closed_candles
 from engines.portfolio_risk import assess_portfolio_risk
 
 
-def portfolio_backtest(market_data, timeframe, initial_capital=INITIAL_CAPITAL,
-                       now_ms=None, signal_column="market_signal",
-                       risk_per_trade_percent=RISK_PER_TRADE_PERCENT,
-                       stop_loss_atr_multiple=2.0,
-                       max_portfolio_risk_percent=MAX_PORTFOLIO_RISK_PERCENT,
-                       max_open_positions=MAX_OPEN_POSITIONS,
-                       max_position_percent=MAX_POSITION_PERCENT):
-    """Admit same-timestamp signals as a portfolio batch using shared equity.
+def portfolio_backtest(
+    market_data, timeframe, initial_capital=INITIAL_CAPITAL, now_ms=None,
+    signal_column="market_signal", risk_per_trade_percent=RISK_PER_TRADE_PERCENT,
+    stop_loss_atr_multiple=2.0,
+    max_portfolio_risk_percent=MAX_PORTFOLIO_RISK_PERCENT,
+    max_open_positions=MAX_OPEN_POSITIONS,
+    max_position_percent=MAX_POSITION_PERCENT,
+):
+    """Simulate concurrent long Spot positions over a shared, timestamped portfolio.
 
-    Each signal is read from a closed candle, entered at the next candle open,
-    and exited on that candle's close or ATR stop, matching engines.backtester.
+    Signals are read only from closed candles and acted on at the next candle open.
+    Longs remain open across candles until an ATR stop, a bearish closed-candle
+    signal (executed at the following open), or end-of-data liquidation.
     """
     if not isinstance(market_data, dict) or not market_data:
         raise ValueError("market_data must be a non-empty mapping")
-    values = (initial_capital, risk_per_trade_percent, stop_loss_atr_multiple,
-              max_portfolio_risk_percent, max_position_percent)
-    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values):
+    numeric = (initial_capital, risk_per_trade_percent, stop_loss_atr_multiple,
+               max_portfolio_risk_percent, max_position_percent)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in numeric):
         raise ValueError("Portfolio parameters must be finite numbers")
     if initial_capital <= 0 or not 0 < risk_per_trade_percent <= 100:
         raise ValueError("Invalid capital or per-trade risk")
@@ -38,14 +41,13 @@ def portfolio_backtest(market_data, timeframe, initial_capital=INITIAL_CAPITAL,
     if not 0 <= FEE_RATE < 1 or not 0 <= SLIPPAGE_RATE < 1:
         raise ValueError("Invalid configured transaction costs")
 
-    events, normalized = {}, set()
+    frames, timeline = {}, set()
     for raw_symbol, raw in market_data.items():
         if not isinstance(raw_symbol, str) or not raw_symbol.strip():
             raise ValueError("Symbols must be non-empty strings")
         symbol = raw_symbol.strip().upper()
-        if symbol in normalized:
+        if symbol in frames:
             raise ValueError("Duplicate normalized symbols are not allowed")
-        normalized.add(symbol)
         frame = filter_closed_candles(raw, timeframe, now_ms=now_ms).copy()
         required = {"timestamp", "open", "high", "low", "close", "atr_14", signal_column}
         missing = required - set(frame.columns)
@@ -55,97 +57,155 @@ def portfolio_backtest(market_data, timeframe, initial_capital=INITIAL_CAPITAL,
         if frame.empty:
             raise ValueError(f"{symbol} has no closed candles")
         ts = pd.to_numeric(frame["timestamp"], errors="coerce")
-        if ts.isna().any() or ts.duplicated().any() or (ts.diff().dropna() <= 0).any():
+        if ts.isna().any() or not ts.map(math.isfinite).all() or ts.duplicated().any() or (ts.diff().dropna() <= 0).any():
             raise ValueError(f"{symbol} timestamps must be valid and strictly increasing")
         for col in ("open", "high", "low", "close"):
             frame[col] = pd.to_numeric(frame[col], errors="coerce")
-        p = frame[["open", "high", "low", "close"]].to_numpy(dtype=float)
-        if not all(math.isfinite(float(x)) and float(x) > 0 for x in p.flat):
+        prices = frame[["open", "high", "low", "close"]]
+        if prices.isna().any().any() or not prices.map(math.isfinite).all().all() or (prices <= 0).any().any():
             raise ValueError(f"{symbol} has invalid OHLC prices")
         if ((frame.high < frame[["open", "close"]].max(axis=1)) |
             (frame.low > frame[["open", "close"]].min(axis=1)) |
             (frame.high < frame.low)).any():
             raise ValueError(f"{symbol} has invalid OHLC range")
-        for i in range(len(frame) - 1):
-            if frame.iloc[i][signal_column] == "BULLISH":
-                row = frame.iloc[i + 1]
-                events.setdefault(int(row.timestamp), []).append({
-                    "symbol": symbol, "signal_timestamp": int(frame.iloc[i].timestamp),
-                    "entry_timestamp": int(row.timestamp), "entry": float(row.open),
-                    "row": row, "atr": float(frame.iloc[i].atr_14) if pd.notna(frame.iloc[i].atr_14) else float("nan"),
-                })
+        frames[symbol] = frame
+        timeline.update(int(x) for x in frame.timestamp)
 
-    equity, peak, max_dd = float(initial_capital), float(initial_capital), 0.0
-    trades, rejected = [], []
-    curve = [{"timestamp": None, "equity": equity}]
+    # Timestamp -> candle row. Rows are already closed; no future row is consulted.
+    rows = {
+        symbol: {int(row.timestamp): row for row in frame.itertuples(index=False)}
+        for symbol, frame in frames.items()
+    }
+    positions, trades, rejected = {}, [], []
+    cash_equity = float(initial_capital)
+    peak_equity, max_drawdown = cash_equity, 0.0
+    curve = [{"timestamp": None, "equity": cash_equity}]
     peak_concurrent = 0
-    for timestamp in sorted(events):
-        sized, meta = [], {}
-        for c in sorted(events[timestamp], key=lambda x: x["symbol"]):
-            entry, atr = c["entry"], c["atr"]
+
+    def close_position(symbol, position, raw_exit, timestamp, reason):
+        nonlocal cash_equity, peak_equity, max_drawdown
+        entry_fill = position["entry"] * (1 + SLIPPAGE_RATE)
+        exit_fill = raw_exit * (1 - SLIPPAGE_RATE)
+        fees = position["qty"] * (entry_fill + exit_fill) * FEE_RATE
+        pnl = position["qty"] * (exit_fill - entry_fill) - fees
+        before = cash_equity
+        cash_equity += pnl
+        trade = {
+            "symbol": symbol, "signal_timestamp": position["signal_timestamp"],
+            "entry_timestamp": position["entry_timestamp"], "exit_timestamp": timestamp,
+            "holding_candles": position["holding_candles"],
+            "entry_price": position["entry"], "exit_price": raw_exit,
+            "exit_reason": reason, "quantity": position["qty"],
+            "position_notional": position["notional"], "risk_budget": position["budget"],
+            "planned_stop_risk": position["risk"], "stop_loss_price": position["stop"],
+            "fees_paid": fees, "pnl": pnl, "return_pct": pnl / position["notional"] * 100,
+            "capital_before": before, "capital_after": cash_equity,
+        }
+        trades.append(trade)
+        peak_equity = max(peak_equity, cash_equity)
+        max_drawdown = max(max_drawdown, (peak_equity - cash_equity) / peak_equity * 100 if peak_equity > 0 else 100)
+        curve.append({"timestamp": timestamp, "equity": cash_equity})
+
+    for timestamp in sorted(timeline):
+        current_rows = {s: rows[s][timestamp] for s in rows if timestamp in rows[s]}
+
+        # Resolve exits of positions carried into this candle before admitting new entries.
+        for symbol in sorted(list(positions)):
+            row = current_rows.get(symbol)
+            if row is None:
+                continue
+            pos = positions[symbol]
+            open_price, low = float(row.open), float(row.low)
+            if open_price <= pos["stop"]:
+                close_position(symbol, pos, open_price, timestamp, "stop_loss_gap")
+                del positions[symbol]
+            elif low <= pos["stop"]:
+                close_position(symbol, pos, pos["stop"], timestamp, "stop_loss")
+                del positions[symbol]
+            elif pos["exit_signal"]:
+                close_position(symbol, pos, open_price, timestamp, "bearish_signal")
+                del positions[symbol]
+            else:
+                pos["holding_candles"] += 1
+                pos["exit_signal"] = row.market_signal == "BEARISH"
+
+        # Candidates use only the immediately preceding closed candle's signal and ATR.
+        candidates, meta = [], {}
+        for symbol in sorted(current_rows):
+            frame = frames[symbol]
+            idx = frame.index[frame["timestamp"].astype("int64") == timestamp]
+            if len(idx) == 0:
+                continue
+            i = int(idx[0])
+            if i == 0 or symbol in positions:
+                continue
+            previous = frame.iloc[i - 1]
+            row = current_rows[symbol]
+            if previous[signal_column] != "BULLISH":
+                continue
+            entry = float(row.open)
+            atr = float(previous.atr_14) if pd.notna(previous.atr_14) else float("nan")
             if not math.isfinite(atr) or atr <= 0 or atr * stop_loss_atr_multiple >= entry:
-                rejected.append({"symbol": c["symbol"], "timestamp": timestamp, "reasons": ["invalid_atr_or_stop"]})
+                rejected.append({"symbol": symbol, "timestamp": timestamp, "reasons": ["invalid_atr_or_stop"]})
                 continue
             stop = entry - atr * stop_loss_atr_multiple
-            se, sx = entry * (1 + SLIPPAGE_RATE), stop * (1 - SLIPPAGE_RATE)
-            loss_unit = se - sx + FEE_RATE * (se + sx)
-            budget = equity * risk_per_trade_percent / 100
-            notional = min(budget * entry / loss_unit, equity * max_position_percent / 100)
-            qty, risk = notional / entry, notional / entry * loss_unit
-            sized.append({"symbol": c["symbol"], "position_notional": notional, "planned_stop_risk": risk})
-            meta[c["symbol"]] = {**c, "stop": stop, "qty": qty, "notional": notional, "budget": budget, "risk": risk}
+            entry_fill = entry * (1 + SLIPPAGE_RATE)
+            stop_fill = stop * (1 - SLIPPAGE_RATE)
+            loss_unit = entry_fill - stop_fill + FEE_RATE * (entry_fill + stop_fill)
+            budget = cash_equity * risk_per_trade_percent / 100
+            notional = min(budget * entry / loss_unit, cash_equity * max_position_percent / 100)
+            qty = notional / entry
+            risk = qty * loss_unit
+            candidates.append({"symbol": symbol, "position_notional": notional, "planned_stop_risk": risk})
+            meta[symbol] = {
+                "entry": entry, "stop": stop, "qty": qty, "notional": notional,
+                "budget": budget, "risk": risk, "signal_timestamp": int(previous.timestamp),
+                "entry_timestamp": timestamp, "holding_candles": 1, "exit_signal": False,
+            }
 
-        if not sized:
-            continue
-        gate = assess_portfolio_risk(
-            sized, equity=equity, max_portfolio_risk_percent=max_portfolio_risk_percent,
-            max_open_positions=max_open_positions, max_position_percent=max_position_percent,
-        )
-        rejected.extend({"symbol": x["symbol"], "timestamp": timestamp, "reasons": x["reasons"]} for x in gate["rejected"])
-        accepted = gate["accepted"]
-        peak_concurrent = max(peak_concurrent, len(accepted))
-        batch = []
-        for item in accepted:
-            m, row = meta[item["symbol"]], meta[item["symbol"]]["row"]
-            stop = m["stop"]
-            exit_price, reason = float(row.close), "candle_close"
-            if float(row.low) <= stop:
-                exit_price, reason = min(float(row.open), stop), "stop_loss"
-            se, sx = m["entry"] * (1 + SLIPPAGE_RATE), exit_price * (1 - SLIPPAGE_RATE)
-            fees = m["qty"] * (se + sx) * FEE_RATE
-            pnl = m["qty"] * (sx - se) - fees
-            batch.append({
-                "symbol": item["symbol"], "signal_timestamp": m["signal_timestamp"],
-                "entry_timestamp": timestamp, "entry_price": m["entry"], "exit_price": exit_price,
-                "exit_reason": reason, "quantity": m["qty"], "position_notional": m["notional"],
-                "risk_budget": m["budget"], "planned_stop_risk": m["risk"],
-                "stop_loss_price": stop, "fees_paid": fees, "pnl": pnl,
-            })
-        # Batch sizing uses the same pre-entry equity; realize all outcomes together.
-        batch_pnl = sum(t["pnl"] for t in batch)
-        before = equity
-        equity += batch_pnl
-        for t in batch:
-            t["capital_before"] = before
-            t["capital_after"] = equity
-            t["return_pct"] = t["pnl"] / t["position_notional"] * 100
-        trades.extend(batch)
-        if batch:
-            peak = max(peak, equity)
-            max_dd = max(max_dd, (peak - equity) / peak * 100 if peak > 0 else 100)
-            curve.append({"timestamp": timestamp, "equity": equity})
+        if candidates:
+            existing = [
+                {"symbol": s, "position_notional": p["notional"], "planned_stop_risk": p["risk"]}
+                for s, p in positions.items()
+            ]
+            gate = assess_portfolio_risk(
+                candidates, open_positions=existing, equity=cash_equity,
+                max_portfolio_risk_percent=max_portfolio_risk_percent,
+                max_open_positions=max_open_positions,
+                max_position_percent=max_position_percent,
+            )
+            rejected.extend({"symbol": x["symbol"], "timestamp": timestamp, "reasons": x["reasons"]} for x in gate["rejected"])
+            for item in gate["accepted"]:
+                symbol = item["symbol"]
+                pos = meta[symbol]
+                positions[symbol] = pos
+                row = current_rows[symbol]
+                # Entry is at this candle open; a stop touched later in this candle is valid.
+                if float(row.low) <= pos["stop"]:
+                    raw_exit = min(float(row.open), pos["stop"])
+                    close_position(symbol, pos, raw_exit, timestamp, "stop_loss")
+                    del positions[symbol]
 
-    trades.sort(key=lambda t: (t["entry_timestamp"], t["symbol"]))
+        peak_concurrent = max(peak_concurrent, len(positions))
+
+    # Liquidate remaining positions at each symbol's final available close.
+    for symbol in sorted(list(positions)):
+        frame = frames[symbol]
+        last = frame.iloc[-1]
+        close_position(symbol, positions[symbol], float(last.close), int(last.timestamp), "end_of_data")
+        del positions[symbol]
+
     wins = sum(t["pnl"] > 0 for t in trades)
     return {
-        "initial_capital": float(initial_capital), "final_capital": equity,
-        "total_return_pct": (equity / initial_capital - 1) * 100,
+        "initial_capital": float(initial_capital), "final_capital": cash_equity,
+        "total_return_pct": (cash_equity / initial_capital - 1) * 100,
         "trades_count": len(trades), "win_rate_pct": wins / len(trades) * 100 if trades else 0.0,
-        "max_drawdown_pct": max_dd, "risk_per_trade_percent": float(risk_per_trade_percent),
+        "max_drawdown_pct": max_drawdown, "risk_per_trade_percent": float(risk_per_trade_percent),
         "max_portfolio_risk_percent": float(max_portfolio_risk_percent),
         "max_open_positions": max_open_positions, "max_position_percent": float(max_position_percent),
-        "peak_concurrent_positions": peak_concurrent, "equity_curve": curve,
-        "trades": trades, "rejected": rejected,
+        "peak_concurrent_positions": peak_concurrent, "open_positions_at_end": len(positions),
+        "equity_curve": curve, "trades": sorted(trades, key=lambda t: (t["entry_timestamp"], t["symbol"])),
+        "rejected": rejected,
     }
 
 
