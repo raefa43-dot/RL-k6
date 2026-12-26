@@ -109,7 +109,7 @@ class PortfolioBacktesterTests(unittest.TestCase):
         data = candles(
             ["BULLISH", "NEUTRAL", "NEUTRAL", "NEUTRAL"],
             opens=[100, 101, 102, 103],
-            closes=[100.5, 110, 112, 115],
+            closes=[100.5, 110, 105, 100],
         )
         result = portfolio_backtest({"BTC/USDT": data}, "15m", now_ms=4000000)
         by_timestamp = {point["timestamp"]: point["equity"] for point in result["equity_curve"] if point["timestamp"] is not None}
