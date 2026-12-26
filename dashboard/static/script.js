@@ -176,7 +176,7 @@
   /**
    * حدث: rlk6:gauges-update
    * detail = {
-   *   btc?:      { price, change, trend, strength },
+   *   selected?: { price, change, trend, strength },
    *   compare?:  { value, change, trend, strength },
    *   trend?:    { value, change, dir, power },
    *   rs?:       { value, change, trend, level }
@@ -184,7 +184,7 @@
    */
   document.addEventListener("rlk6:gauges-update", (event) => { // عند وقوع الحدث نفّذ
     const d = event.detail || {}; // تعريف متغير
-    applyGauge(d.btc, { // تعبئة العداد
+    applyGauge(d.selected, { // تعبئة العداد
       price: "gaugeBtcPrice", // قيمة ضمن البيانات
       change: "gaugeBtcChange", // قيمة ضمن البيانات
       trend: "gaugeBtcTrend", // قيمة ضمن البيانات
@@ -306,7 +306,7 @@
       }
       document.dispatchEvent(new CustomEvent("rlk6:gauges-update", {
         detail: {
-          btc: payload.btc,
+          selected: payload.selected,
           compare: payload.compare,
           trend: payload.trend,
           rs: payload.rs
@@ -330,11 +330,8 @@
 
   document.addEventListener("rlk6:timeframe-change", (event) => {
     const timeframe = String(event.detail?.timeframe || "");
-    if (!["15m", "30m", "1h", "4h"].includes(timeframe)) {
-      gaugeTimeframe = timeframe;
-    } else {
-      gaugeTimeframe = timeframe;
-    }
+    if (!["15m", "30m", "1h", "4h"].includes(timeframe)) return;
+    gaugeTimeframe = timeframe;
     refreshMarketGauges();
   });
 
