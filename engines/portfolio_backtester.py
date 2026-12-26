@@ -84,13 +84,12 @@ def portfolio_backtest(
     last_marks = {}
 
     def marked_equity():
+        # Spot equity = available cash + liquidation value of owned assets.
         value = cash_equity
         for symbol, position in positions.items():
             mark = last_marks.get(symbol, position["entry"])
-            entry_fill = position["entry"] * (1 + SLIPPAGE_RATE)
             exit_fill = mark * (1 - SLIPPAGE_RATE)
-            estimated_fees = position["qty"] * (entry_fill + exit_fill) * FEE_RATE
-            value += position["qty"] * (exit_fill - entry_fill) - estimated_fees
+            value += position["qty"] * exit_fill * (1 - FEE_RATE)
         return value
 
     def update_drawdown(timestamp):
@@ -106,10 +105,14 @@ def portfolio_backtest(
         nonlocal cash_equity, peak_equity, max_drawdown
         entry_fill = position["entry"] * (1 + SLIPPAGE_RATE)
         exit_fill = raw_exit * (1 - SLIPPAGE_RATE)
-        fees = position["qty"] * (entry_fill + exit_fill) * FEE_RATE
-        pnl = position["qty"] * (exit_fill - entry_fill) - fees
-        before = cash_equity
-        cash_equity += pnl
+        entry_fee = position["qty"] * entry_fill * FEE_RATE
+        exit_fee = position["qty"] * exit_fill * FEE_RATE
+        fees = entry_fee + exit_fee
+        entry_cost = position["qty"] * entry_fill + entry_fee
+        exit_proceeds = position["qty"] * exit_fill - exit_fee
+        pnl = exit_proceeds - entry_cost
+        before = marked_equity()
+        cash_equity += exit_proceeds
         trade = {
             "symbol": symbol, "signal_timestamp": position["signal_timestamp"],
             "entry_timestamp": position["entry_timestamp"], "exit_timestamp": timestamp,
@@ -119,7 +122,8 @@ def portfolio_backtest(
             "position_notional": position["notional"], "risk_budget": position["budget"],
             "planned_stop_risk": position["risk"], "stop_loss_price": position["stop"],
             "fees_paid": fees, "pnl": pnl, "return_pct": pnl / position["notional"] * 100,
-            "capital_before": before, "capital_after": cash_equity,
+            "entry_cost": entry_cost, "exit_proceeds": exit_proceeds,
+            "capital_before": before, "capital_after": marked_equity(),
         }
         trades.append(trade)
         last_marks[symbol] = raw_exit
@@ -185,6 +189,8 @@ def portfolio_backtest(
                 "entry": entry, "stop": stop, "qty": qty, "notional": notional,
                 "budget": budget, "risk": risk, "signal_timestamp": int(previous.timestamp),
                 "entry_timestamp": timestamp, "holding_candles": 1, "exit_signal": row.market_signal == "BEARISH",
+                "entry_fill": entry_fill,
+                "entry_cost": qty * entry_fill * (1 + FEE_RATE),
             }
 
         if candidates:
@@ -202,6 +208,14 @@ def portfolio_backtest(
             for item in gate["accepted"]:
                 symbol = item["symbol"]
                 pos = meta[symbol]
+                # Spot purchases must be fully funded from available quote cash.
+                if pos["entry_cost"] > cash_equity + 1e-12:
+                    rejected.append({
+                        "symbol": symbol, "timestamp": timestamp,
+                        "reasons": ["insufficient_available_cash"],
+                    })
+                    continue
+                cash_equity -= pos["entry_cost"]
                 positions[symbol] = pos
                 row = current_rows[symbol]
                 # Entry is at this candle open; a stop touched later in this candle is valid.
