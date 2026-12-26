@@ -1,0 +1,62 @@
+{
+  "engine": "model_trainer",
+  "target_column": "target",
+  "evaluation": "chronological_out_of_sample_test",
+  "training_rows": 32840,
+  "feature_columns": [
+    "return_1",
+    "return_5",
+    "return_20",
+    "volatility_10",
+    "volatility_20",
+    "close_to_ema_10",
+    "close_to_ema_20",
+    "close_to_ema_50",
+    "ema_spread_10_20",
+    "atr_pct",
+    "rsi_14",
+    "volume_ratio_20",
+    "candle_range_pct",
+    "candle_body_pct",
+    "upper_wick_pct",
+    "lower_wick_pct",
+    "trend_strength",
+    "trend_regime",
+    "volatility_regime"
+  ],
+  "training_classes": [
+    "DOWN",
+    "NEUTRAL",
+    "UP"
+  ],
+  "metrics": {
+    "rows": 7090,
+    "accuracy": 0.4056417489421721,
+    "log_loss": 1.0543340259151526,
+    "brier_score": 0.6442786218662818,
+    "classes": [
+      "DOWN",
+      "NEUTRAL",
+      "UP"
+    ],
+    "confusion_matrix": [
+      [
+        2489,
+        0,
+        290
+      ],
+      [
+        1100,
+        0,
+        101
+      ],
+      [
+        2723,
+        0,
+        387
+      ]
+    ]
+  },
+  "preprocessing_fit_partition": "train",
+  "live_trading": false
+}
