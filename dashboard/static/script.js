@@ -69,7 +69,49 @@
   document.addEventListener("rlk6:news-update", (event) => { // عند وقوع الحدث نفّذ
     const text = event.detail?.text; // تعريف متغير
     if (newsTrack && typeof text === "string") newsTrack.textContent = text; // شرط التنفيذ
-  }); // نهاية الكتلة
+  });
+
+  /* جلب الأخبار المنشورة في لقطة السوق الدورية وعرضها في الشريط الرئيسي */
+  const MARKET_SNAPSHOT_URL =
+    "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json";
+  let lastNewsSnapshot = "";
+
+  async function refreshNewsTicker() {
+    if (!newsTrack) return;
+    try {
+      const response = await fetch(
+        MARKET_SNAPSHOT_URL + "?v=" + Date.now(),
+        { cache: "no-store" }
+      );
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      const snapshot = await response.json();
+      if (
+        snapshot.project !== "RL-k6" ||
+        snapshot.live_orders !== false ||
+        !snapshot.news ||
+        !Array.isArray(snapshot.news.items)
+      ) {
+        throw new Error("بيانات الأخبار غير صالحة");
+      }
+      if (snapshot.generated_at === lastNewsSnapshot) return;
+      const headlines = snapshot.news.items
+        .filter(item => typeof item?.title === "string" && item.title.trim())
+        .slice(0, 12)
+        .map(item => item.title.trim());
+      if (headlines.length) {
+        lastNewsSnapshot = snapshot.generated_at || "";
+        document.dispatchEvent(new CustomEvent("rlk6:news-update", {
+          detail: { text: headlines.join("   •   ") }
+        }));
+      }
+    } catch (error) {
+      console.warn("RL-K6 news update unavailable:", error);
+    }
+  }
+
+  refreshNewsTicker();
+  window.setInterval(refreshNewsTicker, 60000);
+ // نهاية الكتلة
 
   /* استقبال قراءة الخوف والطمع من المحرك الحقيقي فقط */
   document.addEventListener("rlk6:fear-greed-update", (event) => { // عند وقوع الحدث نفّذ
