@@ -117,6 +117,36 @@ class PortfolioBacktesterTests(unittest.TestCase):
         self.assertGreater(result["max_drawdown_pct"], 0.0)
         self.assertAlmostEqual(result["final_equity"], result["final_capital"])
 
+    def test_spot_entries_cannot_exceed_available_quote_cash(self):
+        data = candles(["BULLISH", "NEUTRAL", "NEUTRAL", "NEUTRAL"])
+        result = portfolio_backtest(
+            {
+                "BTC/USDT": data,
+                "ETH/USDT": data.copy(),
+                "SOL/USDT": data.copy(),
+            },
+            "15m",
+            now_ms=4000000,
+            risk_per_trade_percent=100.0,
+            max_portfolio_risk_percent=100.0,
+            max_position_percent=40.0,
+            max_open_positions=5,
+        )
+        self.assertEqual(result["peak_concurrent_positions"], 2)
+        self.assertEqual(result["trades_count"], 2)
+        self.assertTrue(any(
+            "insufficient_available_cash" in item["reasons"]
+            for item in result["rejected"]
+        ))
+        self.assertLessEqual(
+            sum(trade["entry_cost"] for trade in result["trades"]),
+            1000.0 + 1e-9,
+        )
+        self.assertAlmostEqual(
+            result["final_capital"],
+            1000.0 + sum(trade["pnl"] for trade in result["trades"]),
+        )
+
     def test_trade_accounts_for_fees_slippage_and_equity(self):
         result = portfolio_backtest({
             "BTC/USDT": candles(["BULLISH", "NEUTRAL", "NEUTRAL"]),
