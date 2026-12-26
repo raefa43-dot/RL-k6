@@ -2,10 +2,9 @@
 This is an allocation gate only; it never places orders or connects to an exchange.
 """
 import math
-from config.risk_config import MAX_OPEN_POSITIONS, MAX_PORTFOLIO_RISK_PERCENT
+from config.risk_config import MAX_OPEN_POSITIONS, MAX_PORTFOLIO_RISK_PERCENT, MAX_POSITION_PERCENT
 
-# The per-position cap is an explicit default until the shared config lands with the risk-sized backtester.
-DEFAULT_MAX_POSITION_PERCENT = 100.0
+DEFAULT_MAX_POSITION_PERCENT = MAX_POSITION_PERCENT
 
 
 def _finite_positive(value, field):
