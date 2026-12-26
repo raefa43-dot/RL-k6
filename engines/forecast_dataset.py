@@ -147,6 +147,12 @@ def build_forecast_dataset(
 
         frame["timestamp"] = timestamps.astype("int64")
 
+        # Reject non-finite numeric inputs before they can reach model training.
+        finite_numeric = np.isfinite(
+            frame[[*NUMERIC_FEATURES, "forward_return"]].to_numpy(dtype=float)
+        ).all(axis=1)
+        frame = frame.loc[finite_numeric].copy()
+
         frame = frame.dropna(
             subset=[
                 *NUMERIC_FEATURES,
