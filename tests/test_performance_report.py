@@ -39,6 +39,10 @@ class PerformanceReportTests(unittest.TestCase):
             with self.subTest(pnl=pnl), self.assertRaises(ValueError):
                 calculate_performance_report([{"pnl": pnl}])
 
+    def test_rejects_aggregate_overflow_instead_of_emitting_invalid_json(self):
+        with self.assertRaisesRegex(ValueError, "gross_profit"):
+            calculate_performance_report([{"pnl": 1e308}, {"pnl": 1e308}])
+
 
 if __name__ == "__main__":
     unittest.main()
