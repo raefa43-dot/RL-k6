@@ -42,7 +42,7 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(response.json["status"], "ok")
         self.assertEqual(response.json["source"], "closed_local_candles")
         self.assertEqual(response.json["symbol"], "BTC/USDT")
-        self.assertIn("price", response.json["btc"])
+        self.assertIn("price", response.json["selected"])
         self.assertIn("value", response.json["compare"])
         self.assertFalse(response.json["live_orders"])
         self.assertFalse(response.json["paper_trading"])
@@ -50,6 +50,13 @@ class DashboardTests(unittest.TestCase):
     def test_gauges_api_rejects_unsupported_pair(self):
         response = dashboard.app.test_client().get(
             "/api/gauges?symbol=ETH%2FUSDT&timeframe=15m"
+        )
+        self.assertEqual(response.status_code, 400)
+
+
+    def test_gauges_api_rejects_unsupported_timeframe(self):
+        response = dashboard.app.test_client().get(
+            "/api/gauges?symbol=BTC%2FUSDT&timeframe=1m"
         )
         self.assertEqual(response.status_code, 400)
 
