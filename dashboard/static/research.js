@@ -126,7 +126,11 @@ function renderModules(market,forecast) {
     setModule("ai-forecast",{
       status:"نموذج مدرّب · BTC/USDT · 15m",
       values:[label(forecastItem.forecast),pct(probs.UP),pct(forecastItem.confidence)],
-      note:"أفق التنبؤ "+(forecast.horizon||20)+" شمعة. الاحتمال الخام غير معاير، وآخر توليد: "+
+      note:"أفق التنبؤ "+(forecast.horizon||20)+" شمعة. "+
+        (forecastItem.confidence_type==="temperature_scaled_class_probability"
+          ?"الاحتمال ناتج عن معايرة Temperature Scaling."
+          :"الاحتمال غير معاير؛ راجع حالة المعايرة قبل تفسير الثقة.")+
+        " آخر توليد: "+
         (forecast.generated_at?new Date(forecast.generated_at).toLocaleString("ar"):"غير محدد")+"."
     });
   }else{
