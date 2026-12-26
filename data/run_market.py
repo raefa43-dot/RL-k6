@@ -143,9 +143,8 @@ def _market_result(symbol, timeframe):
             "max_drawdown_pct": _json_value(backtest_result["max_drawdown_pct"]),
         },
         "performance": {
-            "profit_factor": _json_value(profit_factor),
-            "expectancy_per_trade": _json_value(performance_result["expectancy_per_trade"]),
-            "max_consecutive_losses": int(performance_result["max_consecutive_losses"]),
+            key: _json_value(value)
+            for key, value in performance_result.items()
         },
         "ema_10": _json_value(last["ema_10"]),
         "ema_20": _json_value(last["ema_20"]),
