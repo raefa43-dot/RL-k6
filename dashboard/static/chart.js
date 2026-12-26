@@ -116,6 +116,49 @@
     }
   } // نهاية الكتلة
 
+  async function loadForecast(id) { // جلب توقع النموذج واحتماله
+    const symbol = pair.replace(/(USDT)$/, "/$1"); // تحويل صيغة الزوج
+    try {
+      const res = await fetch("/api/forecast?symbol=" + encodeURIComponent(symbol) + "&timeframe=" + encodeURIComponent(tf), { cache: "no-store" });
+      let result = {};
+      try { result = await res.json(); } catch {}
+      if (id !== run) return; // تجاهل الطلب القديم
+      if (res.status === 404) {
+        send("rlk6:forecast-update", { forecast: "يتطلب خادم RL-K6", confidence: "—" });
+        return;
+      }
+      if (!res.ok) {
+        const message = result.status === "model_not_trained"
+          ? "النموذج غير مدرّب لهذا الفاصل"
+          : (result.message || ("تعذر جلب التنبؤ: HTTP " + res.status));
+        send("rlk6:forecast-update", { forecast: message, confidence: "—" });
+        return;
+      }
+      if (result.project !== "RL-k6" || result.live_orders !== false || result.paper_trading !== false) {
+        throw new Error("استجابة التنبؤ غير صالحة");
+      }
+      if (result.status !== "ok" || result.confidence == null) {
+        send("rlk6:forecast-update", { forecast: result.message || "بيانات غير كافية", confidence: "—" });
+        return;
+      }
+      const labels = { UP: "صعود", DOWN: "هبوط", NEUTRAL: "محايد" };
+      const label = labels[result.forecast] || result.forecast || "—";
+      const percent = (Number(result.confidence) * 100).toFixed(1) + "%";
+      const horizon = Number(result.horizon) || 20;
+      send("rlk6:forecast-update", {
+        forecast: label + " خلال " + horizon + " شمعة",
+        confidence: percent + " (احتمال النموذج غير معاير)"
+      });
+    } catch (error) {
+      if (id !== run) return;
+      send("rlk6:forecast-update", {
+        forecast: "تعذر حساب التنبؤ",
+        confidence: "—"
+      });
+      send("rlk6:forecast-error", { message: error?.message || "تعذر التنبؤ" });
+    }
+  } // نهاية الكتلة
+
   async function load() { // جلب البيانات
     const id = ++run; // رقم الطلب لتجاهل القديم
     ws?.close(); ws = null; data = []; offset = 0; note.textContent = "جارٍ التحميل…"; draw(); // تصفير
@@ -142,13 +185,14 @@
       if (!rows.length) throw new Error("لا توجد شموع متاحة لهذا الزوج والفاصل");
       data = rows; note.textContent = ""; // حفظ الشموع
       loadQuant(id); // جلب المؤشرات والإشارات من محركات Python
+      loadForecast(id); // جلب التنبؤ واحتمال النموذج
       ws = new WebSocket(`wss://data-stream.binance.vision/ws/${pair.toLowerCase()}@kline_${tf.toLowerCase()}`); // البث المباشر
       ws.onmessage = e => { // عند وصول تحديث
         if (id !== run) return; // بث قديم
         const k = JSON.parse(e.data).k, n = bar([k.t, k.o, k.h, k.l, k.c, k.v]); // الشمعة الحالية
         if (data.at(-1).t === n.t) data[data.length - 1] = n; else { data.push(n); if (offset) offset++; } // تعديل أو إضافة
         publish(); draw(); // تحديث الشاشة
-        if (k.x) loadQuant(id); // إعادة الحساب عند إغلاق الشمعة فقط
+        if (k.x) { loadQuant(id); loadForecast(id); } // تحديث التحليل والتنبؤ عند إغلاق الشمعة
       }; // نهاية الكتلة
       ws.onclose = () => { if (id === run) note.textContent = "انقطع البث المباشر، غيّر الفريم لإعادة الاتصال"; }; // تنبيه الانقطاع
     } catch (error) { // عند فشل الاتصال لا نعرض بيانات وهمية
