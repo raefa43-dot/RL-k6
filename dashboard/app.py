@@ -443,7 +443,7 @@ def gauges_api():
         return jsonify({
             "project": "RL-k6", "status": "ok", "source": "closed_local_candles",
             "symbol": symbol, "timeframe": timeframe,
-            "btc": {"price": f"{selected['close']:.4f}", "change": pct(selected["change"]),
+            "selected": {"price": f"{selected['close']:.4f}", "change": pct(selected["change"]),
                     "trend": selected_label, "strength": strength_label(selected["strength"])},
             "compare": {"value": pct(relative), "change": pct(selected["change"]),
                         "trend": relative_label, "strength": "مقارنة 20 شمعة"},
