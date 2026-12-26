@@ -2,7 +2,7 @@
   "engine": "model_trainer",
   "target_column": "target",
   "evaluation": "chronological_out_of_sample_test",
-  "training_rows": 23290,
+  "training_rows": 23320,
   "feature_columns": [
     "return_1",
     "return_5",
@@ -31,9 +31,9 @@
   ],
   "metrics": {
     "rows": 5040,
-    "accuracy": 0.4734126984126984,
-    "log_loss": 0.9195100209306216,
-    "brier_score": 0.5730293780628046,
+    "accuracy": 0.4744047619047619,
+    "log_loss": 0.9206856808788898,
+    "brier_score": 0.5731094031601849,
     "classes": [
       "DOWN",
       "NEUTRAL",
@@ -41,19 +41,19 @@
     ],
     "confusion_matrix": [
       [
-        1508,
+        1521,
         0,
-        861
+        825
       ],
       [
-        285,
+        296,
         0,
-        84
+        83
       ],
       [
-        1424,
+        1445,
         0,
-        878
+        870
       ]
     ]
   },
