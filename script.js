@@ -65,11 +65,31 @@
     button.addEventListener("click", () => selectTab(button.dataset.tab)); // عند وقوع الحدث نفّذ
   }); // نهاية الكتلة
 
+  /* عرض الأخبار بعناوين منفصلة وألوان متناوبة، مع إبقاء النص آمناً */
+  function renderNewsTicker(text) {
+    if (!newsTrack || typeof text !== "string") return;
+    const headlines = text.split(/\s*◈\s*/).map((item) => item.trim()).filter(Boolean);
+    newsTrack.replaceChildren();
+    headlines.forEach((headline, index) => {
+      const item = document.createElement("span");
+      item.className = "news-item news-color-" + ((index % 3) + 1);
+      item.dir = "auto";
+      item.textContent = headline;
+      newsTrack.appendChild(item);
+      if (index < headlines.length - 1) {
+        const separator = document.createElement("span");
+        separator.className = "news-separator";
+        separator.textContent = "   ◈   ";
+        newsTrack.appendChild(separator);
+      }
+    });
+  }
+
   /* استقبال نص الأخبار من محرك الأخبار الحقيقي */
-  document.addEventListener("rlk6:news-update", (event) => { // عند وقوع الحدث نفّذ
-    const text = event.detail?.text; // تعريف متغير
-    if (newsTrack && typeof text === "string") newsTrack.textContent = text; // شرط التنفيذ
-  }); // نهاية الكتلة
+  document.addEventListener("rlk6:news-update", (event) => {
+    const text = event.detail?.text;
+    if (typeof text === "string") renderNewsTicker(text);
+  });
 
   /* استقبال قراءة الخوف والطمع من المحرك الحقيقي فقط */
   document.addEventListener("rlk6:fear-greed-update", (event) => { // عند وقوع الحدث نفّذ
