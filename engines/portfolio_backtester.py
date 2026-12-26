@@ -133,9 +133,10 @@ def portfolio_backtest(
 
     for timestamp in sorted(timeline):
         current_rows = {s: rows[s][timestamp] for s in rows if timestamp in rows[s]}
-        for symbol, row in current_rows.items():
-            last_marks[symbol] = float(row.close)
 
+        # Keep last_marks at the prior as-of point while sizing and admitting entries.
+        # Current-candle closes are not available at this candle's open and must not
+        # influence entry sizing or portfolio-risk decisions.
         # Resolve exits of positions carried into this candle before admitting new entries.
         for symbol in sorted(list(positions)):
             row = current_rows.get(symbol)
@@ -226,6 +227,11 @@ def portfolio_backtest(
                     raw_exit = min(float(row.open), pos["stop"])
                     close_position(symbol, pos, raw_exit, timestamp, "stop_loss")
                     del positions[symbol]
+
+        # The current candle is now fully processed. Publish its closes only for
+        # end-of-candle mark-to-market and the next timestamp's decisions.
+        for symbol, row in current_rows.items():
+            last_marks[symbol] = float(row.close)
 
         peak_concurrent = max(peak_concurrent, len(positions))
         update_drawdown(timestamp)

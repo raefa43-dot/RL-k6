@@ -147,6 +147,34 @@ class PortfolioBacktesterTests(unittest.TestCase):
             1000.0 + sum(trade["pnl"] for trade in result["trades"]),
         )
 
+    def test_current_candle_close_cannot_inflate_same_timestamp_entry_sizing(self):
+        btc = candles(
+            ["BULLISH", "NEUTRAL", "NEUTRAL", "NEUTRAL"],
+            opens=[100.0, 101.0, 102.0, 103.0],
+            closes=[100.5, 101.5, 1000.0, 103.5],
+        )
+        eth = candles(
+            ["NEUTRAL", "BULLISH", "NEUTRAL", "NEUTRAL"],
+            opens=[100.0, 101.0, 102.0, 103.0],
+            closes=[100.5, 101.5, 102.5, 103.5],
+        )
+        result = portfolio_backtest(
+            {"BTC/USDT": btc, "ETH/USDT": eth},
+            "15m",
+            now_ms=4000000,
+            risk_per_trade_percent=100.0,
+            max_portfolio_risk_percent=100.0,
+            max_position_percent=40.0,
+            max_open_positions=5,
+        )
+        eth_trade = next(
+            (trade for trade in result["trades"] if trade["symbol"] == "ETH/USDT"),
+            None,
+        )
+        self.assertIsNotNone(eth_trade, "ETH entry must not be rejected using BTC's future close")
+        self.assertAlmostEqual(eth_trade["position_notional"], 400.0, delta=1.0)
+        self.assertEqual(result["peak_concurrent_positions"], 2)
+
     def test_trade_accounts_for_fees_slippage_and_equity(self):
         result = portfolio_backtest({
             "BTC/USDT": candles(["BULLISH", "NEUTRAL", "NEUTRAL"]),
