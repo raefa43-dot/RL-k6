@@ -204,33 +204,43 @@
     "Extreme Greed": "طمع شديد"
   };
 
+  function publishFearGreed(item, sourceName) {
+    const value = Number(item?.value);
+    if (!Number.isFinite(value) || value < 0 || value > 100) {
+      throw new Error("قراءة مؤشر الخوف والطمع غير صالحة");
+    }
+    const classification = item.value_classification || item.classification || "";
+    const sourceLabel = fearGreedLabels[classification] || classification || "غير محدد";
+    document.dispatchEvent(new CustomEvent("rlk6:fear-greed-update", {
+      detail: {
+        value,
+        label: sourceLabel + " · " + sourceName,
+        timestamp: item.timestamp
+      }
+    }));
+  }
+
   async function refreshFearGreed() {
     try {
       const response = await fetch(FEAR_GREED_URL, { cache: "no-store" });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const payload = await response.json();
-      const item = payload.data?.[0];
-      const value = Number(item?.value);
-      if (
-        payload.metadata?.error ||
-        !Number.isFinite(value) ||
-        value < 0 ||
-        value > 100
-      ) {
-        throw new Error("قراءة مؤشر الخوف والطمع غير صالحة");
+      if (payload.metadata?.error || !payload.data?.[0]) {
+        throw new Error("مصدر Alternative.me لم يرجع قراءة صالحة");
       }
-      const sourceLabel = fearGreedLabels[item.value_classification]
-        || item.value_classification
-        || "غير محدد";
-      document.dispatchEvent(new CustomEvent("rlk6:fear-greed-update", {
-        detail: {
-          value,
-          label: sourceLabel + " · Alternative.me",
-          timestamp: item.timestamp
+      publishFearGreed(payload.data[0], "Alternative.me");
+    } catch (directError) {
+      console.warn("RL-K6 direct Fear & Greed update unavailable:", directError);
+      try {
+        const snapshot = await fetchMarketSnapshot();
+        const item = snapshot.news?.fear_greed;
+        if (item?.status && item.status !== "ok") {
+          throw new Error("مؤشر الخوف والطمع غير متاح في لقطة السوق");
         }
-      }));
-    } catch (error) {
-      console.warn("RL-K6 Fear & Greed update unavailable:", error);
+        publishFearGreed(item, item?.source || "لقطة السوق");
+      } catch (fallbackError) {
+        console.warn("RL-K6 Fear & Greed fallback unavailable:", fallbackError);
+      }
     }
   }
 
@@ -372,16 +382,28 @@
 
   /* قراءة لقطة حديثة في كل تحديث حتى لا تبقى العدادات على بيانات قديمة */
   async function loadGaugeSnapshot() {
-    const response = await fetch(MARKET_SNAPSHOT_URL + "?v=" + Date.now(), {
-      cache: "no-store"
-    });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    const snapshot = await response.json();
-    if (snapshot.project !== "RL-k6" || snapshot.live_orders !== false ||
-        !Array.isArray(snapshot.results)) {
-      throw new Error("لقطة بيانات السوق غير صالحة");
+    let lastError = null;
+    for (const url of MARKET_SNAPSHOT_URLS) {
+      try {
+        const response = await fetch(url + "?v=" + Date.now(), {
+          cache: "no-store",
+          mode: "cors"
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const snapshot = await response.json();
+        if (
+          String(snapshot.project || "").trim().toUpperCase() !== "RL-K6" ||
+          snapshot.live_orders !== false ||
+          !Array.isArray(snapshot.results)
+        ) {
+          throw new Error("لقطة بيانات السوق غير صالحة");
+        }
+        return snapshot;
+      } catch (error) {
+        lastError = error;
+      }
     }
-    return snapshot;
+    throw lastError || new Error("تعذر الوصول إلى لقطة بيانات السوق");
   }
 
   function gaugeFromSnapshot(record) {
@@ -410,13 +432,19 @@
       timeframe: gaugeTimeframe
     });
     try {
-      const response = await fetch("/api/gauges?" + query.toString(), {
-        cache: "no-store"
-      });
       let payload;
-      let usedSnapshotFallback = false;
-      if (response.status === 404) {
-        usedSnapshotFallback = true;
+      try {
+        const response = await fetch("/api/gauges?" + query.toString(), {
+          cache: "no-store"
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        payload = await response.json();
+        if (payload.project !== "RL-k6" || payload.live_orders !== false ||
+            payload.status !== "ok") {
+          throw new Error(payload.message || "استجابة واجهة العدادات غير صالحة");
+        }
+      } catch (apiError) {
+        console.warn("RL-K6 /api/gauges unavailable; using market snapshot:", apiError);
         const snapshot = await loadGaugeSnapshot();
         const selectedRecord = snapshot.results.find(x =>
           x.symbol === gaugePair && x.timeframe === gaugeTimeframe && x.status === "ok"
@@ -440,12 +468,10 @@
           rs: { value: pct(relative), change: pct(selected.rawChange), trend: relativeLabel,
             level: relative == null ? "غير متاح" : relative > 0.05 ? "تفوق" : relative < -0.05 ? "تراجع" : "متوازن" }
         };
-      } else {
-        payload = await response.json();
       }
       if (requestId !== gaugeRequestId) return;
-      if ((!usedSnapshotFallback && !response.ok) || payload.project !== "RL-k6" ||
-          payload.live_orders !== false || payload.status !== "ok") {
+      if (payload.project !== "RL-k6" || payload.live_orders !== false ||
+          payload.status !== "ok") {
         throw new Error(payload.message || "تعذر تحديث العدادات");
       }
       document.dispatchEvent(new CustomEvent("rlk6:gauges-update", {

@@ -331,10 +331,10 @@ body { /* تنسيق هذا العنصر */
   direction: rtl; /* الحفاظ على اتجاه قراءة العربية */
 } /* نهاية حاوية الأخبار */
 
-/* حركة فعلية من اليسار إلى اليمين */
-@keyframes news-scroll-ltr {
-  from { transform: translateX(-100%); } /* يبدأ الخبر خارج الحافة اليسرى */
-  to { transform: translateX(var(--news-ticker-width, 100vw)); } /* يصل إلى يمين مساحة الشريط دون مسافة زائدة */
+/* حركة فعلية من اليمين إلى اليسار */
+@keyframes news-scroll-rtl {
+  from { transform: translateX(var(--news-ticker-width, 100vw)); } /* يبدأ الخبر خارج الحافة اليمنى */
+  to { transform: translateX(-100%); } /* ينتهي خارج الحافة اليسرى */
 }
 
 /* النص المتحرك مع ألوان متناوبة للعناوين */
@@ -351,7 +351,7 @@ body { /* تنسيق هذا العنصر */
   white-space: nowrap; /* إبقاء الأخبار في سطر واحد */
   overflow: visible; /* إظهار النص أثناء الحركة */
   text-overflow: clip; /* عدم استبدال النص بنقاط */
-  animation: news-scroll-ltr var(--news-duration, 120s) linear infinite; /* مدة محسوبة حسب طول الخبر بسرعة منخفضة */
+  animation: news-scroll-rtl var(--news-duration, 120s) linear infinite; /* مدة محسوبة حسب طول الخبر بسرعة منخفضة */
   will-change: transform; /* تحسين سلاسة الحركة */
 }
 .news-item { display: inline; color: #f5f7fa; } /* نص الخبر أبيض وتلوّن الأرقام داخله فقط */
