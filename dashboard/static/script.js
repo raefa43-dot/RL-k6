@@ -84,10 +84,10 @@
 
   function renderNewsTicker(text) {
     if (!newsTrack || typeof text !== "string") return;
-    const headlines = text.split(/\\s*(?:◈|•)\\s*/).map((item) => item.trim()).filter(Boolean);
+    const headlines = text.split(/\s*(?:◈|•)\s*/).map((item) => item.trim()).filter(Boolean);
     newsTrack.replaceChildren();
     let numberIndex = 0;
-    const numberPattern = /[+\\-−]?\\s?(?:[$€£])?(?:\\d{1,3}(?:,\\d{3})+|\\d+)(?:\\.\\d+)?\\s?%?/gu;
+    const numberPattern = /[+\-−]?\s?(?:[$€£])?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?\s?%?/gu;
     headlines.forEach((headline, index) => {
       const item = document.createElement("span");
       item.className = "news-item";
