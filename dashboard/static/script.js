@@ -110,7 +110,7 @@
         newsTrack.appendChild(separator);
       }
     });
-    updateNewsTickerMotion();
+    requestAnimationFrame(updateNewsTickerMotion); // قياس عرض الأخبار بعد اكتمال تحديث DOM
   }
 
   if (newsTicker && typeof ResizeObserver !== "undefined") {
@@ -139,7 +139,7 @@
       if (!response.ok) throw new Error("HTTP " + response.status);
       const snapshot = await response.json();
       if (
-        snapshot.project !== "RL-k6" ||
+        String(snapshot.project || "").trim().toUpperCase() !== "RL-K6" ||
         snapshot.live_orders !== false ||
         !snapshot.news ||
         !Array.isArray(snapshot.news.items)
