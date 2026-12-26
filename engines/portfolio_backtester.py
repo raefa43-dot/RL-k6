@@ -81,6 +81,26 @@ def portfolio_backtest(
     peak_equity, max_drawdown = cash_equity, 0.0
     curve = [{"timestamp": None, "equity": cash_equity}]
     peak_concurrent = 0
+    last_marks = {}
+
+    def marked_equity():
+        value = cash_equity
+        for symbol, position in positions.items():
+            mark = last_marks.get(symbol, position["entry"])
+            entry_fill = position["entry"] * (1 + SLIPPAGE_RATE)
+            exit_fill = mark * (1 - SLIPPAGE_RATE)
+            estimated_fees = position["qty"] * (entry_fill + exit_fill) * FEE_RATE
+            value += position["qty"] * (exit_fill - entry_fill) - estimated_fees
+        return value
+
+    def update_drawdown(timestamp):
+        nonlocal peak_equity, max_drawdown
+        equity = marked_equity()
+        peak_equity = max(peak_equity, equity)
+        drawdown = (peak_equity - equity) / peak_equity * 100 if peak_equity > 0 else 100
+        max_drawdown = max(max_drawdown, drawdown)
+        curve.append({"timestamp": timestamp, "equity": equity})
+        return equity
 
     def close_position(symbol, position, raw_exit, timestamp, reason):
         nonlocal cash_equity, peak_equity, max_drawdown
@@ -102,12 +122,12 @@ def portfolio_backtest(
             "capital_before": before, "capital_after": cash_equity,
         }
         trades.append(trade)
-        peak_equity = max(peak_equity, cash_equity)
-        max_drawdown = max(max_drawdown, (peak_equity - cash_equity) / peak_equity * 100 if peak_equity > 0 else 100)
-        curve.append({"timestamp": timestamp, "equity": cash_equity})
+        last_marks[symbol] = raw_exit
 
     for timestamp in sorted(timeline):
         current_rows = {s: rows[s][timestamp] for s in rows if timestamp in rows[s]}
+        for symbol, row in current_rows.items():
+            last_marks[symbol] = float(row.close)
 
         # Resolve exits of positions carried into this candle before admitting new entries.
         for symbol in sorted(list(positions)):
@@ -152,8 +172,12 @@ def portfolio_backtest(
             entry_fill = entry * (1 + SLIPPAGE_RATE)
             stop_fill = stop * (1 - SLIPPAGE_RATE)
             loss_unit = entry_fill - stop_fill + FEE_RATE * (entry_fill + stop_fill)
-            budget = cash_equity * risk_per_trade_percent / 100
-            notional = min(budget * entry / loss_unit, cash_equity * max_position_percent / 100)
+            sizing_equity = max(0.0, marked_equity())
+            if sizing_equity <= 0:
+                rejected.append({"symbol": symbol, "timestamp": timestamp, "reasons": ["non_positive_equity"]})
+                continue
+            budget = sizing_equity * risk_per_trade_percent / 100
+            notional = min(budget * entry / loss_unit, sizing_equity * max_position_percent / 100)
             qty = notional / entry
             risk = qty * loss_unit
             candidates.append({"symbol": symbol, "position_notional": notional, "planned_stop_risk": risk})
@@ -169,7 +193,7 @@ def portfolio_backtest(
                 for s, p in positions.items()
             ]
             gate = assess_portfolio_risk(
-                candidates, open_positions=existing, equity=cash_equity,
+                candidates, open_positions=existing, equity=max(marked_equity(), 1e-12),
                 max_portfolio_risk_percent=max_portfolio_risk_percent,
                 max_open_positions=max_open_positions,
                 max_position_percent=max_position_percent,
@@ -187,6 +211,7 @@ def portfolio_backtest(
                     del positions[symbol]
 
         peak_concurrent = max(peak_concurrent, len(positions))
+        update_drawdown(timestamp)
 
     # Liquidate remaining positions at each symbol's final available close.
     for symbol in sorted(list(positions)):
@@ -194,10 +219,12 @@ def portfolio_backtest(
         last = frame.iloc[-1]
         close_position(symbol, positions[symbol], float(last.close), int(last.timestamp), "end_of_data")
         del positions[symbol]
+        update_drawdown(int(last.timestamp))
 
     wins = sum(t["pnl"] > 0 for t in trades)
     return {
         "initial_capital": float(initial_capital), "final_capital": cash_equity,
+        "final_equity": marked_equity(),
         "total_return_pct": (cash_equity / initial_capital - 1) * 100,
         "trades_count": len(trades), "win_rate_pct": wins / len(trades) * 100 if trades else 0.0,
         "max_drawdown_pct": max_drawdown, "risk_per_trade_percent": float(risk_per_trade_percent),
