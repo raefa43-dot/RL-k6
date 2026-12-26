@@ -1,7 +1,8 @@
 from datetime import datetime, timezone
+from pathlib import Path
 
 import pandas as pd
-from flask import Flask, render_template, jsonify, request
+from flask import Flask, render_template, jsonify, request, send_file
 
 from config.markets import SYMBOLS
 from config.settings import TIMEFRAMES
@@ -22,6 +23,18 @@ def home():
 @app.get("/research")
 def research():
     return render_template("research.html")
+
+
+@app.get("/gauge-btc.png")
+def gauge_btc_image():
+    image_path = Path(__file__).resolve().parent.parent / "gauge-btc.png"
+    return send_file(image_path, mimetype="image/png")
+
+
+@app.get("/gauge-fg.png")
+def gauge_fg_image():
+    image_path = Path(__file__).resolve().parent.parent / "gauge-fg.png"
+    return send_file(image_path, mimetype="image/png")
 
 
 @app.get("/health")
