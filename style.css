@@ -1,0 +1,1234 @@
+/*
+دليل الأقسام والأدوات (RL-K6)
+  1) الهيدر: زر 𝕽𝕷 يفتح القائمة الجانبية، وبجانبه اسم المنصة.
+  2) القائمة الجانبية: روابط الأقسام.
+  3) أزرار التنقل: الأسواق، السوق الحالي، التنبؤات، القوة النسبية.
+  4) شريط الأخبار: يعرض أخبار السوق.
+  5) الخوف والطمع: قيمة ومقياس.
+  6) العدادات: اختيار العملة يعمل، وكل عداد يعرض رقماً وتغيره.
+  7) الفريمات: تغيير إطار الشمعة الزمني.
+  8) المقياسان: صورتان ثابتتان.
+  9) قائمة الأدوات: مؤشرات، رسم، إعدادات، إظهار الجدول.
+ 10) المؤشرات المرسومة: EMA وSMA وBollinger وVolume فقط.
+ 11) الشموع: تكبير وسحب وتقاطع، والبيانات من Binance.
+ 12) الجدول الكمي: OHLCV وRSI وEMA وSMA، والاتجاه والإشارة والتوقع.
+ملفات المشروع: index.html (الهيكل) · style.css (الشكل) · script.js (الأزرار) · chart.js (الشموع)
+*/
+/* RL-K6 — تنسيق الواجهة مع الحفاظ على بساطة توزيع الأقسام */
+
+:root { /* تنسيق هذا العنصر */
+  --page-bg: #0b111a; /* متغير لون أو مقاس */
+  --panel-bg: #111b28; /* متغير لون أو مقاس */
+  --panel-soft: #152233; /* متغير لون أو مقاس */
+  --border-color: #26384b; /* متغير لون أو مقاس */
+  --divider-color: rgba(157,180,205,.20); /* متغير لون أو مقاس */
+  --text-color: #e8eef6; /* متغير لون أو مقاس */
+  --muted-color: #91a3b8; /* متغير لون أو مقاس */
+  --accent-color: #37c6b0; /* متغير لون أو مقاس */
+  --accent-soft: rgba(55,198,176,.14); /* متغير لون أو مقاس */
+  --up-color: #26a69a; /* متغير لون أو مقاس */
+  --down-color: #ef5350; /* متغير لون أو مقاس */
+  --radius: 10px; /* متغير لون أو مقاس */
+  --section-gap: 1px; /* متغير لون أو مقاس */
+  --page-padding: 12px; /* متغير لون أو مقاس */
+  --shadow: 0 5px 16px rgba(0,0,0,.18); /* متغير لون أو مقاس */
+
+  /* أحجام الأقسام الخارجية */
+  --header-min-height: 62px; /* متغير لون أو مقاس */
+  --markets-min-height: 54px; /* متغير لون أو مقاس */
+  --news-min-height: 22px; /* متغير لون أو مقاس */
+  --fear-min-height: 48px; /* متغير لون أو مقاس */
+  --gauges-min-height: 72px; /* متغير لون أو مقاس */
+  --chart-min-height: 480px; /* متغير لون أو مقاس */
+
+  --header-width: 100%; /* متغير لون أو مقاس */
+  --markets-width: 100%; /* متغير لون أو مقاس */
+  --news-width: 100%; /* متغير لون أو مقاس */
+  --fear-width: 100%; /* متغير لون أو مقاس */
+  --gauges-width: 100%; /* متغير لون أو مقاس */
+  --chart-width: 100%; /* متغير لون أو مقاس */
+
+  --header-bg: var(--panel-bg); /* متغير لون أو مقاس */
+  --markets-bg: var(--panel-bg); /* متغير لون أو مقاس */
+  --news-bg: var(--panel-bg); /* متغير لون أو مقاس */
+  --fear-bg: var(--panel-bg); /* متغير لون أو مقاس */
+  --gauges-bg: var(--panel-bg); /* متغير لون أو مقاس */
+  --chart-bg: var(--panel-bg); /* متغير لون أو مقاس */
+
+  /* نسب شاشة الشموع */
+  --chart-area-pct: 76%; /* متغير لون أو مقاس */
+  --quant-panel-pct: 24%; /* نسبة عرض الجدول الكمي داخل شاشة الشموع */
+
+  /* إعدادات المقياس الأول: غيّر القيم للتحكم في حجمه ومكانه */
+  --btc-gauge-width: 46px; /* عرض مقياس BTC */
+  --btc-gauge-height: 46px; /* ارتفاع مقياس BTC */
+  --btc-gauge-x: 0px; /* تحريك مقياس BTC أفقياً: الموجب يميناً والسالب يساراً */
+  --btc-gauge-y: 0px; /* تحريك مقياس BTC رأسياً: الموجب للأسفل والسالب للأعلى */
+
+  /* إعدادات المقياس الثاني: غيّر القيم للتحكم في حجمه ومكانه */
+  --fg-gauge-width: 46px; /* عرض مقياس الخوف والطمع */
+  --fg-gauge-height: 46px; /* ارتفاع مقياس الخوف والطمع */
+  --fg-gauge-x: 0px; /* تحريك مقياس الخوف والطمع أفقياً */
+  --fg-gauge-y: 0px; /* تحريك مقياس الخوف والطمع رأسياً */
+
+  /* إعدادات شريط الفريمات: تقليل الارتفاع والمسافات دون تغيير وظائفه */
+  --timeframe-button-height: 22px; /* ارتفاع زر الفريم */
+  --timeframe-button-min-width: 28px; /* أقل عرض لزر الفريم */
+  --timeframe-gap: 2px; /* المسافة بين أزرار الفريمات */
+  --news-bar-height: 18px; /* ارتفاع شريط الأخبار */
+} /* نهاية التنسيق */
+
+* { box-sizing: border-box; }
+
+body { /* تنسيق هذا العنصر */
+  margin: 0; /* المسافة الخارجية */
+  min-width: 300px; /* أقل عرض */
+  background: var(--page-bg); /* الخلفية */
+  color: var(--text-color); /* لون النص */
+  font-family: Tahoma, Arial, sans-serif; /* نوع الخط */
+  font-size: 14px; /* حجم الخط */
+} /* نهاية التنسيق */
+
+.terminal { /* تنسيق هذا العنصر */
+  width: min(100%, 1100px); /* العرض */
+  margin: 0 auto; /* المسافة الخارجية */
+  padding: var(--page-padding); /* المسافة الداخلية */
+} /* نهاية التنسيق */
+
+.section { /* تنسيق هذا العنصر */
+  background: var(--panel-bg); /* الخلفية */
+  border: 1px solid var(--border-color); /* الإطار */
+  box-shadow: var(--shadow); /* الظل */
+  overflow: hidden; /* المحتوى الزائد */
+} /* نهاية التنسيق */
+
+.section + .section { /* تنسيق هذا العنصر */
+  margin-top: var(--section-gap); /* المسافة الخارجية */
+  border-top-color: var(--divider-color); /* الإطار */
+} /* نهاية التنسيق */
+
+/* ─── القسم 1: الهيدر ─── */
+.section-header { /* تنسيق هذا العنصر */
+  width: var(--header-width); /* العرض */
+  min-height: var(--header-min-height); /* أقل ارتفاع */
+  border-radius: var(--radius) var(--radius) 0 0; /* تدوير الزوايا */
+  background: var(--header-bg); /* الخلفية */
+} /* نهاية التنسيق */
+
+.site-header { /* تنسيق هذا العنصر */
+  min-height: 62px; /* أقل ارتفاع */
+  padding: 9px 13px; /* المسافة الداخلية */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 14px; /* المسافة بين العناصر */
+  background: linear-gradient(110deg,#17283a,#101a27); /* الخلفية */
+} /* نهاية التنسيق */
+
+.brand { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 9px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.brand-badge { /* تنسيق هذا العنصر */
+  width: 37px; /* العرض */
+  height: 37px; /* الارتفاع */
+  flex: 0 0 37px; /* التمدد والانكماش */
+  display: grid; /* طريقة العرض */
+  place-items: center; /* توسيط المحتوى */
+  padding: 0; /* المسافة الداخلية */
+  border: 1px solid var(--accent-color); /* الإطار */
+  border-radius: 8px; /* تدوير الزوايا */
+  background: var(--accent-soft); /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+  font: inherit; /* الخط */
+  font-size: 15px; /* حجم الخط */
+  font-weight: 800; /* سماكة الخط */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.brand-badge:focus-visible { /* تنسيق هذا العنصر */
+  outline: 2px solid var(--text-color); /* إطار التحديد */
+  outline-offset: 3px; /* إطار التحديد */
+} /* نهاية التنسيق */
+
+.brand-title { /* تنسيق هذا العنصر */
+  margin: 0; /* المسافة الخارجية */
+  color: var(--accent-color); /* لون النص */
+  font-size: 12px; /* حجم الخط */
+  letter-spacing: .7px; /* تباعد الحروف */
+} /* نهاية التنسيق */
+
+/* القائمة الجانبية */
+.drawer-backdrop { /* تنسيق هذا العنصر */
+  position: fixed; /* طريقة التموضع */
+  inset: 0; /* البعد من الحواف */
+  z-index: 20; /* ترتيب الطبقات */
+  background: rgba(0,0,0,.58); /* الخلفية */
+} /* نهاية التنسيق */
+
+.side-drawer { /* تنسيق هذا العنصر */
+  position: fixed; /* طريقة التموضع */
+  z-index: 21; /* ترتيب الطبقات */
+  top: 0; /* البعد من الأعلى */
+  right: 0; /* البعد من اليمين */
+  width: min(190px, 32vw); /* العرض */
+  height: 100dvh; /* الارتفاع */
+  padding: 14px; /* المسافة الداخلية */
+  background: #111d2b; /* الخلفية */
+  border-left: 1px solid var(--border-color); /* الإطار */
+  box-shadow: -10px 0 28px rgba(0,0,0,.30); /* الظل */
+  transform: translateX(105%); /* تحريك أو تدوير */
+  transition: transform .22s ease; /* نعومة الحركة */
+} /* نهاية التنسيق */
+
+.side-drawer.is-open { transform: translateX(0); }
+
+.drawer-head { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  justify-content: space-between; /* المحاذاة الأفقية */
+  padding-bottom: 12px; /* المسافة الداخلية */
+  border-bottom: 1px solid var(--border-color); /* الإطار */
+} /* نهاية التنسيق */
+
+.drawer-title { color: var(--accent-color); font-weight: 800; }
+
+.drawer-close { /* تنسيق هذا العنصر */
+  width: 32px; /* العرض */
+  height: 32px; /* الارتفاع */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 6px; /* تدوير الزوايا */
+  background: var(--panel-soft); /* الخلفية */
+  color: var(--text-color); /* لون النص */
+  font-size: 22px; /* حجم الخط */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.drawer-nav { display: grid; gap: 7px; padding-top: 13px; }
+
+.drawer-nav button { /* تنسيق هذا العنصر */
+  min-height: 42px; /* أقل ارتفاع */
+  padding: 9px 12px; /* المسافة الداخلية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 7px; /* تدوير الزوايا */
+  background: var(--panel-soft); /* الخلفية */
+  color: var(--text-color); /* لون النص */
+  text-align: right; /* محاذاة النص */
+  font: inherit; /* الخط */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+/* ─── القسم 2: أزرار الأسواق ─── */
+.section-markets { /* تنسيق هذا العنصر */
+  width: var(--markets-width); /* العرض */
+  min-height: var(--markets-min-height); /* أقل ارتفاع */
+  background: var(--markets-bg); /* الخلفية */
+} /* نهاية التنسيق */
+
+.market-tabs { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 6px; /* المسافة بين العناصر */
+  padding: 8px; /* المسافة الداخلية */
+  overflow-x: auto; /* المحتوى الزائد */
+} /* نهاية التنسيق */
+
+.tab-btn { /* تنسيق هذا العنصر */
+  flex: 1 0 auto; /* التمدد والانكماش */
+  min-height: 36px; /* أقل ارتفاع */
+  padding: 7px 12px; /* المسافة الداخلية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 7px; /* تدوير الزوايا */
+  background: var(--panel-soft); /* الخلفية */
+  color: var(--muted-color); /* لون النص */
+  font: inherit; /* الخط */
+  font-size: 12px; /* حجم الخط */
+  white-space: nowrap; /* التفاف النص */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.tab-btn.is-active { /* تنسيق هذا العنصر */
+  border-color: var(--accent-color); /* لون الإطار */
+  background: var(--accent-soft); /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+} /* نهاية التنسيق */
+
+/* ─── القسم 3: الأخبار ─── */
+.section-news { /* تنسيق هذا العنصر */
+  width: var(--news-width); /* العرض */
+  min-height: var(--news-min-height); /* أقل ارتفاع */
+  background: var(--news-bg); /* الخلفية */
+} /* نهاية التنسيق */
+
+.news-bar { /* تنسيق هذا العنصر */
+  min-height: var(--news-bar-height); /* ارتفاع شريط الأخبار من إعدادات CSS */
+  display: flex; /* طريقة العرض */
+  align-items: stretch; /* المحاذاة العمودية */
+} /* نهاية التنسيق */
+
+.news-label { /* تنسيق هذا العنصر */
+  min-width: 48px; /* أقل عرض يكفي لكلمة الأخبار فقط */
+  display: grid; /* طريقة العرض */
+  place-items: center; /* توسيط المحتوى */
+  padding: 2px 6px; /* المسافة الداخلية */
+  border-left: 1px solid var(--border-color); /* الإطار */
+  background: linear-gradient(145deg, #24485c, #102633); /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+  font-weight: 700; /* سماكة الخط */
+  position: relative; /* طريقة التموضع */
+  overflow: hidden; /* المحتوى الزائد */
+  border-radius: 7px 3px 3px 7px; /* تدوير الزوايا */
+  box-shadow: inset 0 1px 5px #ffffff20, 0 2px 7px #00000055; /* الظل */
+} /* نهاية التنسيق */
+
+.news-label::after { /* تنسيق هذا العنصر */
+  content: ""; /* محتوى مضاف */
+  position: absolute; /* طريقة التموضع */
+  top: 0; /* البعد من الأعلى */
+  left: -120%; /* البعد من اليسار */
+  width: 55%; /* العرض */
+  height: 100%; /* الارتفاع */
+  background: linear-gradient(110deg, transparent, #ffffff55, transparent); /* الخلفية */
+  transform: skewX(-25deg); /* تحريك أو تدوير */
+  animation: newsShine 9s infinite; /* الحركة المتكررة */
+} /* نهاية التنسيق */
+
+@keyframes newsShine { /* تنسيق هذا العنصر */
+  0%, 35% { left: -120%; }
+  90% { left: 90%; }
+} /* نهاية التنسيق */
+
+@media (prefers-reduced-motion: reduce) { /* حسب مقاس الشاشة */
+  .news-label::after { animation: none; }
+} /* نهاية التنسيق */
+
+.news-label-text { /* تنسيق هذا العنصر */
+  display: inline-block; /* طريقة العرض */
+  transform-origin: center; /* تحريك أو تدوير */
+  white-space: nowrap; /* التفاف النص */
+  perspective: 400px; /* خاصية تنسيق */
+} /* نهاية التنسيق */
+
+
+
+@keyframes newsWordEnter { /* تنسيق هذا العنصر */
+  0%   { opacity: 0; transform: translateY(12px) rotateX(-65deg) scale(.85); }
+  65%  { opacity: 1; transform: translateY(-3px) rotateX(12deg) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) rotateX(0) scale(1); }
+} /* نهاية التنسيق */
+
+
+
+
+.news-ticker { /* تنسيق هذا العنصر */
+  min-width: 0; /* أقل عرض */
+  flex: 1; /* التمدد والانكماش */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  padding: 0 12px; /* المسافة الداخلية */
+  overflow: hidden; /* المحتوى الزائد */
+} /* نهاية التنسيق */
+
+.news-track { /* تنسيق هذا العنصر */
+  width: 100%; /* العرض */
+  color: var(--text-color); /* لون النص */
+  white-space: nowrap; /* التفاف النص */
+  overflow: hidden; /* المحتوى الزائد */
+  text-overflow: ellipsis; /* شكل النص الطويل */
+} /* نهاية التنسيق */
+
+/* ─── القسم 4: الخوف والطمع ─── */
+.section-fear { /* تنسيق هذا العنصر */
+  width: var(--fear-width); /* العرض */
+  min-height: var(--fear-min-height); /* أقل ارتفاع */
+  background: var(--fear-bg); /* الخلفية */
+  /* لم يعد القسم الأخير — الزوايا السفلية على شاشة الشموع */
+} /* نهاية التنسيق */
+
+.fear-strip { /* تنسيق هذا العنصر */
+  min-height: 48px; /* أقل ارتفاع */
+  display: grid; /* طريقة العرض */
+  grid-template-columns: auto auto minmax(110px, 1fr); /* تقسيم الشبكة */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 11px; /* المسافة بين العناصر */
+  padding: 7px 10px; /* المسافة الداخلية */
+  background: #101a27; /* الخلفية */
+} /* نهاية التنسيق */
+
+.fear-label { /* تنسيق هذا العنصر */
+  min-width: 82px; /* أقل عرض */
+  color: var(--accent-color); /* لون النص */
+  font-weight: 700; /* سماكة الخط */
+  font-size: 12px; /* حجم الخط */
+} /* نهاية التنسيق */
+
+.fear-reading { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: baseline; /* المحاذاة العمودية */
+  gap: 8px; /* المسافة بين العناصر */
+  white-space: nowrap; /* التفاف النص */
+} /* نهاية التنسيق */
+
+.fear-value { /* تنسيق هذا العنصر */
+  color: var(--text-color); /* لون النص */
+  font-size: 16px; /* حجم الخط */
+  font-weight: 800; /* سماكة الخط */
+} /* نهاية التنسيق */
+
+.fear-status { /* تنسيق هذا العنصر */
+  color: var(--muted-color); /* لون النص */
+  font-size: 12px; /* حجم الخط */
+} /* نهاية التنسيق */
+
+.fear-meter { min-width: 0; }
+
+.meter-track { /* تنسيق هذا العنصر */
+  height: 7px; /* الارتفاع */
+  overflow: hidden; /* المحتوى الزائد */
+  border-radius: 20px; /* تدوير الزوايا */
+  background: linear-gradient(90deg,#d65f63,#d7b45c,#37b89c); /* الخلفية */
+} /* نهاية التنسيق */
+
+.meter-fill { /* تنسيق هذا العنصر */
+  display: block; /* طريقة العرض */
+  width: 0%; /* العرض */
+  height: 100%; /* الارتفاع */
+  border-left: 2px solid #fff; /* الإطار */
+  background: rgba(255,255,255,.22); /* الخلفية */
+  transition: width .25s ease; /* نعومة الحركة */
+} /* نهاية التنسيق */
+
+.meter-labels { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  justify-content: space-between; /* المحاذاة الأفقية */
+  margin-top: 4px; /* المسافة الخارجية */
+  color: var(--muted-color); /* لون النص */
+  font-size: 9px; /* حجم الخط */
+} /* نهاية التنسيق */
+
+/* ═══════════════════════════════════════════
+   القسم 5: شريط العدادات الكمية
+   ═══════════════════════════════════════════ */
+.section-gauges { /* تنسيق هذا العنصر */
+  width: var(--gauges-width); /* العرض */
+  min-height: var(--gauges-min-height); /* أقل ارتفاع */
+  background: var(--gauges-bg); /* الخلفية */
+  overflow: visible; /* المحتوى الزائد */
+  position: relative; /* طريقة التموضع */
+  z-index: 6; /* ترتيب الطبقات */
+} /* نهاية التنسيق */
+
+.gauges-strip { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: stretch; /* المحاذاة العمودية */
+  gap: 0; /* المسافة بين العناصر */
+  padding: 6px 4px; /* المسافة الداخلية */
+  overflow-x: auto; /* المحتوى الزائد */
+  overflow-y: visible; /* المحتوى الزائد */
+  background: #0e1620; /* الخلفية */
+  min-height: var(--gauges-min-height); /* أقل ارتفاع */
+  position: relative; /* طريقة التموضع */
+  z-index: 7; /* ترتيب الطبقات */
+} /* نهاية التنسيق */
+
+.gauge-item { /* تنسيق هذا العنصر */
+  flex: 1 1 0; /* التمدد والانكماش */
+  min-width: 120px; /* أقل عرض */
+  display: flex; /* طريقة العرض */
+  flex-direction: column; /* اتجاه العناصر */
+  justify-content: center; /* المحاذاة الأفقية */
+  gap: 3px; /* المسافة بين العناصر */
+  padding: 6px 10px; /* المسافة الداخلية */
+  border-radius: 6px; /* تدوير الزوايا */
+  transition: background .15s ease; /* نعومة الحركة */
+} /* نهاية التنسيق */
+
+.gauge-item.gauge-btc { /* تنسيق هذا العنصر */
+  position: relative; /* طريقة التموضع */
+  z-index: 10; /* ترتيب الطبقات */
+  overflow: visible; /* المحتوى الزائد */
+} /* نهاية التنسيق */
+
+.gauge-item:hover { /* تنسيق هذا العنصر */
+  background: rgba(55,198,176,.06); /* الخلفية */
+} /* نهاية التنسيق */
+
+.gauge-divider { /* تنسيق هذا العنصر */
+  width: 1px; /* العرض */
+  align-self: stretch; /* المحاذاة العمودية */
+  margin: 6px 2px; /* المسافة الخارجية */
+  background: var(--divider-color); /* الخلفية */
+  flex-shrink: 0; /* التمدد والانكماش */
+} /* نهاية التنسيق */
+
+.gauge-head { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: baseline; /* المحاذاة العمودية */
+  gap: 4px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.gauge-symbol { /* تنسيق هذا العنصر */
+  color: var(--accent-color); /* لون النص */
+  font-weight: 700; /* سماكة الخط */
+  font-size: 11px; /* حجم الخط */
+  letter-spacing: .3px; /* تباعد الحروف */
+  direction: ltr; /* اتجاه الكتابة */
+  unicode-bidi: isolate; /* ترتيب اتجاه النص */
+} /* نهاية التنسيق */
+
+.gauge-pair { /* تنسيق هذا العنصر */
+  color: var(--muted-color); /* لون النص */
+  font-size: 9px; /* حجم الخط */
+  direction: ltr; /* اتجاه الكتابة */
+  unicode-bidi: isolate; /* ترتيب اتجاه النص */
+} /* نهاية التنسيق */
+
+/* اختيار العملة داخل عداد BTC */
+.gauge-pair-wrap { /* تنسيق هذا العنصر */
+  position: relative; /* طريقة التموضع */
+} /* نهاية التنسيق */
+
+.gauge-pair-btn { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 3px; /* المسافة بين العناصر */
+  min-height: 22px; /* أقل ارتفاع */
+  padding: 1px 6px; /* المسافة الداخلية */
+  border: 1px solid transparent; /* الإطار */
+  border-radius: 5px; /* تدوير الزوايا */
+  background: transparent; /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+  font: inherit; /* الخط */
+  font-size: 11px; /* حجم الخط */
+  font-weight: 700; /* سماكة الخط */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.gauge-pair-btn:hover { /* تنسيق هذا العنصر */
+  border-color: var(--accent-color); /* لون الإطار */
+  background: var(--accent-soft); /* الخلفية */
+} /* نهاية التنسيق */
+
+.gauge-pair-btn .pair-text { /* تنسيق هذا العنصر */
+  color: var(--accent-color); /* لون النص */
+  font-size: 11px; /* حجم الخط */
+  font-weight: 700; /* سماكة الخط */
+  direction: ltr; /* اتجاه الكتابة */
+  unicode-bidi: isolate; /* ترتيب اتجاه النص */
+} /* نهاية التنسيق */
+
+.gauge-pair-btn .pair-caret { /* تنسيق هذا العنصر */
+  color: var(--muted-color); /* لون النص */
+  font-size: 9px; /* حجم الخط */
+} /* نهاية التنسيق */
+
+.gauge-pair-wrap .pair-menu { /* تنسيق هذا العنصر */
+  position: absolute; /* طريقة التموضع */
+  top: calc(100% + 4px); /* البعد من الأعلى */
+  right: 0; /* البعد من اليمين */
+  min-width: 140px; /* أقل عرض */
+  padding: 4px; /* المسافة الداخلية */
+  background: #152233; /* الخلفية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 8px; /* تدوير الزوايا */
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); /* الظل */
+  z-index: 40; /* ترتيب الطبقات */
+  display: grid; /* طريقة العرض */
+  gap: 2px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.gauge-pair-wrap .pair-menu[hidden] { display: none !important; }
+
+/* قائمة الأدوات داخل صف الفريمات */
+.toolbar-tools-menu { /* تنسيق هذا العنصر */
+  position: relative; /* طريقة التموضع */
+  flex: 0 0 auto; /* التمدد والانكماش */
+} /* نهاية التنسيق */
+
+.tool-menu-btn { /* تنسيق هذا العنصر */
+  width: 28px; /* العرض */
+  height: 22px; /* الارتفاع */
+  display: grid; /* طريقة العرض */
+  place-items: center; /* توسيط المحتوى */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 4px; /* تدوير الزوايا */
+  background: var(--panel-soft); /* الخلفية */
+  color: var(--muted-color); /* لون النص */
+  font-size: 12px; /* حجم الخط */
+  cursor: pointer; /* شكل المؤشر */
+  padding: 0; /* المسافة الداخلية */
+} /* نهاية التنسيق */
+
+.tool-menu-btn:hover, /* عنصر يشترك في التنسيق */
+.tool-menu-btn.is-active { /* تنسيق هذا العنصر */
+  border-color: var(--accent-color); /* لون الإطار */
+  color: var(--accent-color); /* لون النص */
+  background: var(--accent-soft); /* الخلفية */
+} /* نهاية التنسيق */
+
+.tools-menu { /* تنسيق هذا العنصر */
+  position: absolute; /* طريقة التموضع */
+  top: calc(100% + 4px); /* البعد من الأعلى */
+  left: 0; /* البعد من اليسار */
+  min-width: 130px; /* أقل عرض */
+  padding: 4px; /* المسافة الداخلية */
+  background: #152233; /* الخلفية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 8px; /* تدوير الزوايا */
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); /* الظل */
+  z-index: 30; /* ترتيب الطبقات */
+  display: grid; /* طريقة العرض */
+  gap: 2px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.tools-menu[hidden] { display: none !important; }
+
+.tools-menu .tool-btn { /* تنسيق هذا العنصر */
+  width: 100%; /* العرض */
+  justify-content: flex-start; /* المحاذاة الأفقية */
+  min-height: 32px; /* أقل ارتفاع */
+  border: none; /* الإطار */
+  border-radius: 5px; /* تدوير الزوايا */
+  background: transparent; /* الخلفية */
+} /* نهاية التنسيق */
+
+.tools-menu .tool-btn:hover, /* عنصر يشترك في التنسيق */
+.tools-menu .tool-btn.is-active { /* تنسيق هذا العنصر */
+  background: var(--accent-soft); /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+  border-color: transparent; /* لون الإطار */
+} /* نهاية التنسيق */
+
+.tools-menu .tool-label { display: inline; }
+
+
+.gauge-body { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: baseline; /* المحاذاة العمودية */
+  gap: 8px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.gauge-price { /* تنسيق هذا العنصر */
+  color: var(--text-color); /* لون النص */
+  font-size: 14px; /* حجم الخط */
+  font-weight: 800; /* سماكة الخط */
+  font-variant-numeric: tabular-nums; /* الخط */
+} /* نهاية التنسيق */
+
+.gauge-change { /* تنسيق هذا العنصر */
+  font-size: 11px; /* حجم الخط */
+  font-weight: 600; /* سماكة الخط */
+  font-variant-numeric: tabular-nums; /* الخط */
+} /* نهاية التنسيق */
+
+.gauge-change.is-up   { color: var(--up-color); }
+.gauge-change.is-down { color: var(--down-color); }
+
+.gauge-meta { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  gap: 10px; /* المسافة بين العناصر */
+  font-size: 10px; /* حجم الخط */
+  color: var(--muted-color); /* لون النص */
+} /* نهاية التنسيق */
+
+.gauge-trend, /* عنصر يشترك في التنسيق */
+.gauge-strength { /* تنسيق هذا العنصر */
+  white-space: nowrap; /* التفاف النص */
+} /* نهاية التنسيق */
+
+.gauges-extra { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: stretch; /* المحاذاة العمودية */
+} /* نهاية التنسيق */
+
+
+/* ─── شريط المقاييس المرئية (تحت قسم المعلومات) ─── */
+
+
+
+
+
+
+.gauge-img { /* تنسيق هذا العنصر */
+  width: 36px; /* العرض */
+  height: 36px; /* الارتفاع */
+  object-fit: contain; /* ملاءمة الصورة */
+  border-radius: 50%; /* تدوير الزوايا */
+  display: block; /* طريقة العرض */
+  flex-shrink: 0; /* التمدد والانكماش */
+} /* نهاية التنسيق */
+
+
+
+@media (max-width: 560px) { /* حسب مقاس الشاشة */
+  .gauge-img { width: 30px; height: 30px; }
+  
+} /* نهاية التنسيق */
+
+/* ═══════════════════════════════════════════
+   القسم 6: شاشة الشموع والتحليل
+   ═══════════════════════════════════════════ */
+.section-chart { /* تنسيق هذا العنصر */
+  width: var(--chart-width); /* العرض */
+  min-height: var(--chart-min-height); /* أقل ارتفاع */
+  border-radius: 0 0 var(--radius) var(--radius); /* تدوير الزوايا */
+  background: var(--chart-bg); /* الخلفية */
+  display: flex; /* طريقة العرض */
+  flex-direction: column; /* اتجاه العناصر */
+  position: relative; /* طريقة التموضع */
+  overflow: visible; /* المحتوى الزائد */
+  z-index: 5; /* ترتيب الطبقات */
+} /* نهاية التنسيق */
+
+/* شريط الأدوات — صفّان داخل شاشة الشموع */
+.chart-toolbar { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  flex-direction: column; /* اتجاه العناصر */
+  gap: 0; /* المسافة بين العناصر */
+  padding: 0; /* المسافة الداخلية */
+  background: linear-gradient(180deg, #152233, #111b28); /* الخلفية */
+  border-bottom: 1px solid var(--border-color); /* الإطار */
+  position: relative; /* طريقة التموضع */
+  z-index: 8; /* ترتيب الطبقات */
+  overflow: visible; /* المحتوى الزائد */
+} /* نهاية التنسيق */
+
+.toolbar-row { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 8px; /* المسافة بين العناصر */
+  padding: 5px 8px; /* المسافة الداخلية */
+} /* نهاية التنسيق */
+
+
+
+.toolbar-row-tf { /* تنسيق هذا العنصر */
+  justify-content: space-between; /* المحاذاة الأفقية */
+  overflow-x: auto; /* المحتوى الزائد */
+  -webkit-overflow-scrolling: touch; /* ضبط خاص بالمتصفح */
+  scrollbar-width: none; /* شريط التمرير */
+  gap: 6px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.toolbar-row-tf::-webkit-scrollbar { display: none; }
+
+.toolbar-group { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 4px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+
+
+.pair-btn { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 5px; /* المسافة بين العناصر */
+  min-height: 32px; /* أقل ارتفاع */
+  padding: 4px 10px; /* المسافة الداخلية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 6px; /* تدوير الزوايا */
+  background: var(--panel-soft); /* الخلفية */
+  color: var(--text-color); /* لون النص */
+  font: inherit; /* الخط */
+  font-size: 12px; /* حجم الخط */
+  font-weight: 700; /* سماكة الخط */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.pair-btn:hover { border-color: var(--accent-color); }
+
+.pair-text { /* تنسيق هذا العنصر */
+  color: var(--accent-color); /* لون النص */
+  font-weight: 700; /* سماكة الخط */
+  letter-spacing: .3px; /* تباعد الحروف */
+  direction: ltr; /* اتجاه الكتابة */
+  unicode-bidi: isolate; /* ترتيب اتجاه النص */
+} /* نهاية التنسيق */
+
+.pair-caret { /* تنسيق هذا العنصر */
+  color: var(--muted-color); /* لون النص */
+  font-size: 10px; /* حجم الخط */
+} /* نهاية التنسيق */
+
+.pair-menu { /* تنسيق هذا العنصر */
+  position: absolute; /* طريقة التموضع */
+  top: calc(100% + 4px); /* البعد من الأعلى */
+  right: 0; /* البعد من اليمين */
+  min-width: 148px; /* أقل عرض */
+  padding: 4px; /* المسافة الداخلية */
+  background: #152233; /* الخلفية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 8px; /* تدوير الزوايا */
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); /* الظل */
+  z-index: 30; /* ترتيب الطبقات */
+  display: grid; /* طريقة العرض */
+  gap: 2px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.pair-menu[hidden] { display: none !important; }
+
+.pair-menu button { /* تنسيق هذا العنصر */
+  padding: 9px 12px; /* المسافة الداخلية */
+  border: none; /* الإطار */
+  border-radius: 5px; /* تدوير الزوايا */
+  background: transparent; /* الخلفية */
+  color: var(--text-color); /* لون النص */
+  font: inherit; /* الخط */
+  font-size: 12px; /* حجم الخط */
+  text-align: right; /* محاذاة النص */
+  cursor: pointer; /* شكل المؤشر */
+  direction: ltr; /* اتجاه الكتابة */
+  unicode-bidi: isolate; /* ترتيب اتجاه النص */
+} /* نهاية التنسيق */
+
+.pair-menu button:hover, /* عنصر يشترك في التنسيق */
+.pair-menu button:active { /* تنسيق هذا العنصر */
+  background: var(--accent-soft); /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+} /* نهاية التنسيق */
+
+/* الفريمات — صف كامل قابل للتمرير */
+.toolbar-timeframes { /* تنسيق هذا العنصر */
+  flex: 1 1 auto; /* التمدد والانكماش */
+  min-width: 0; /* أقل عرض */
+  justify-content: flex-start; /* المحاذاة الأفقية */
+  gap: var(--timeframe-gap); /* المسافة بين أزرار الفريمات من إعدادات CSS */
+  flex-wrap: nowrap; /* التفاف العناصر */
+  overflow-x: auto; /* المحتوى الزائد */
+  scrollbar-width: none; /* شريط التمرير */
+} /* نهاية التنسيق */
+
+.toolbar-timeframes::-webkit-scrollbar { display: none; }
+
+.tf-btn { /* تنسيق هذا العنصر */
+  flex: 0 0 auto; /* التمدد والانكماش */
+  min-height: var(--timeframe-button-height); /* ارتفاع زر الفريم من إعدادات CSS */
+  min-width: var(--timeframe-button-min-width); /* أقل عرض لزر الفريم من إعدادات CSS */
+  padding: 1px 5px; /* المسافة الداخلية */
+  border: 1px solid transparent; /* الإطار */
+  border-radius: 4px; /* تدوير الزوايا */
+  background: transparent; /* الخلفية */
+  color: var(--muted-color); /* لون النص */
+  font: inherit; /* الخط */
+  font-size: 10px; /* حجم الخط */
+  font-weight: 600; /* سماكة الخط */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.tf-btn:hover { /* تنسيق هذا العنصر */
+  color: var(--text-color); /* لون النص */
+  background: rgba(255,255,255,.04); /* الخلفية */
+} /* نهاية التنسيق */
+
+.tf-btn.is-active { /* تنسيق هذا العنصر */
+  border-color: var(--accent-color); /* لون الإطار */
+  background: var(--accent-soft); /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+} /* نهاية التنسيق */
+
+/* أزرار الأدوات */
+.tool-btn { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 4px; /* المسافة بين العناصر */
+  min-height: 30px; /* أقل ارتفاع */
+  padding: 3px 8px; /* المسافة الداخلية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 5px; /* تدوير الزوايا */
+  background: var(--panel-soft); /* الخلفية */
+  color: var(--muted-color); /* لون النص */
+  font: inherit; /* الخط */
+  font-size: 11px; /* حجم الخط */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.tool-btn:hover { /* تنسيق هذا العنصر */
+  border-color: var(--accent-color); /* لون الإطار */
+  color: var(--accent-color); /* لون النص */
+} /* نهاية التنسيق */
+
+.tool-btn.is-active { /* تنسيق هذا العنصر */
+  border-color: var(--accent-color); /* لون الإطار */
+  background: var(--accent-soft); /* الخلفية */
+  color: var(--accent-color); /* لون النص */
+} /* نهاية التنسيق */
+
+.tool-icon { font-size: 13px; }
+.tool-label { white-space: nowrap; }
+
+/* لوحة المؤشرات */
+.indicators-panel { /* تنسيق هذا العنصر */
+  position: absolute; /* طريقة التموضع */
+  top: 42px; /* البعد من الأعلى */
+  left: 8px; /* البعد من اليسار */
+  z-index: 12; /* ترتيب الطبقات */
+  width: min(220px, 80vw); /* العرض */
+  padding: 10px; /* المسافة الداخلية */
+  background: #152233; /* الخلفية */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 8px; /* تدوير الزوايا */
+  box-shadow: 0 10px 28px rgba(0,0,0,.45); /* الظل */
+} /* نهاية التنسيق */
+
+.ind-head { /* تنسيق هذا العنصر */
+  color: var(--accent-color); /* لون النص */
+  font-weight: 700; /* سماكة الخط */
+  font-size: 12px; /* حجم الخط */
+  margin-bottom: 8px; /* المسافة الخارجية */
+  padding-bottom: 6px; /* المسافة الداخلية */
+  border-bottom: 1px solid var(--border-color); /* الإطار */
+} /* نهاية التنسيق */
+
+.ind-list { /* تنسيق هذا العنصر */
+  display: grid; /* طريقة العرض */
+  gap: 4px; /* المسافة بين العناصر */
+} /* نهاية التنسيق */
+
+.ind-item { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 8px; /* المسافة بين العناصر */
+  padding: 5px 6px; /* المسافة الداخلية */
+  border-radius: 5px; /* تدوير الزوايا */
+  font-size: 12px; /* حجم الخط */
+  color: var(--text-color); /* لون النص */
+  cursor: pointer; /* شكل المؤشر */
+} /* نهاية التنسيق */
+
+.ind-item:hover { background: rgba(255,255,255,.04); }
+
+.ind-item input { /* تنسيق هذا العنصر */
+  accent-color: var(--accent-color); /* خاصية تنسيق */
+  width: 14px; /* العرض */
+  height: 14px; /* الارتفاع */
+} /* نهاية التنسيق */
+
+/* جسم الشاشة: رسم + جدول */
+.chart-body { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  flex: 1; /* التمدد والانكماش */
+  min-height: 420px; /* أقل ارتفاع */
+  position: relative; /* طريقة التموضع */
+} /* نهاية التنسيق */
+
+/* منطقة الرسم (~76%) */
+.chart-area { /* تنسيق هذا العنصر */
+  flex: 1 1 var(--chart-area-pct); /* التمدد والانكماش */
+  min-width: 0; /* أقل عرض */
+  display: flex; /* طريقة العرض */
+  flex-direction: column; /* اتجاه العناصر */
+  background: #0c131c; /* الخلفية */
+  position: relative; /* طريقة التموضع */
+} /* نهاية التنسيق */
+
+.candle-container { /* تنسيق هذا العنصر */
+  flex: 1; /* التمدد والانكماش */
+  position: relative; /* طريقة التموضع */
+  min-height: 340px; /* أقل ارتفاع */
+} /* نهاية التنسيق */
+
+.candle-chart { /* تنسيق هذا العنصر */
+  position: absolute; /* طريقة التموضع */
+  inset: 0; /* البعد من الحواف */
+  width: 100%; /* العرض */
+  height: 100%; /* الارتفاع */
+} /* نهاية التنسيق */
+
+.chart-placeholder { /* تنسيق هذا العنصر */
+  position: absolute; /* طريقة التموضع */
+  inset: 0; /* البعد من الحواف */
+  display: flex; /* طريقة العرض */
+  flex-direction: column; /* اتجاه العناصر */
+  align-items: center; /* المحاذاة العمودية */
+  justify-content: center; /* المحاذاة الأفقية */
+  gap: 8px; /* المسافة بين العناصر */
+  color: var(--muted-color); /* لون النص */
+  pointer-events: none; /* استجابة اللمس */
+  z-index: 1; /* ترتيب الطبقات */
+} /* نهاية التنسيق */
+
+.placeholder-icon { /* تنسيق هذا العنصر */
+  font-size: 36px; /* حجم الخط */
+  color: var(--accent-color); /* لون النص */
+  opacity: .35; /* الشفافية */
+} /* نهاية التنسيق */
+
+.placeholder-title { /* تنسيق هذا العنصر */
+  font-size: 14px; /* حجم الخط */
+  font-weight: 700; /* سماكة الخط */
+  color: var(--text-color); /* لون النص */
+  opacity: .5; /* الشفافية */
+} /* نهاية التنسيق */
+
+.placeholder-desc { /* تنسيق هذا العنصر */
+  font-size: 11px; /* حجم الخط */
+  opacity: .45; /* الشفافية */
+} /* نهاية التنسيق */
+
+.placeholder-meta { /* تنسيق هذا العنصر */
+  margin-top: 6px; /* المسافة الخارجية */
+  font-size: 10px; /* حجم الخط */
+  opacity: .35; /* الشفافية */
+  letter-spacing: .5px; /* تباعد الحروف */
+} /* نهاية التنسيق */
+
+/* شريط OHLC أسفل الرسم */
+.chart-ohlc { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  gap: 14px; /* المسافة بين العناصر */
+  padding: 5px 12px; /* المسافة الداخلية */
+  background: #0e1620; /* الخلفية */
+  border-top: 1px solid var(--border-color); /* الإطار */
+  font-size: 11px; /* حجم الخط */
+  font-variant-numeric: tabular-nums; /* الخط */
+  overflow-x: auto; /* المحتوى الزائد */
+} /* نهاية التنسيق */
+
+.ohlc-item b { /* تنسيق هذا العنصر */
+  color: var(--muted-color); /* لون النص */
+  font-weight: 600; /* سماكة الخط */
+  margin-left: 3px; /* المسافة الخارجية */
+} /* نهاية التنسيق */
+
+.ohlc-item span { color: var(--text-color); }
+
+/* الجدول الكمي (~24%) */
+.quant-panel { /* تنسيق هذا العنصر */
+  flex: 0 0 var(--quant-panel-pct); /* التمدد والانكماش */
+  max-width: 280px; /* أقصى عرض */
+  min-width: 160px; /* أقل عرض */
+  display: flex; /* طريقة العرض */
+  flex-direction: column; /* اتجاه العناصر */
+  background: #101a27; /* الخلفية */
+  border-right: 1px solid var(--border-color); /* الإطار */
+  transition: flex-basis .2s ease, max-width .2s ease, opacity .2s ease; /* نعومة الحركة */
+} /* نهاية التنسيق */
+
+.quant-panel.is-collapsed { /* تنسيق هذا العنصر */
+  flex-basis: 0; /* التمدد والانكماش */
+  max-width: 0; /* أقصى عرض */
+  min-width: 0; /* أقل عرض */
+  opacity: 0; /* الشفافية */
+  overflow: hidden; /* المحتوى الزائد */
+  border: none; /* الإطار */
+} /* نهاية التنسيق */
+
+.quant-head { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  align-items: center; /* المحاذاة العمودية */
+  justify-content: space-between; /* المحاذاة الأفقية */
+  padding: 8px 10px; /* المسافة الداخلية */
+  border-bottom: 1px solid var(--border-color); /* الإطار */
+  background: #121e2c; /* الخلفية */
+} /* نهاية التنسيق */
+
+.quant-title { /* تنسيق هذا العنصر */
+  color: var(--accent-color); /* لون النص */
+  font-weight: 700; /* سماكة الخط */
+  font-size: 11px; /* حجم الخط */
+  letter-spacing: .3px; /* تباعد الحروف */
+} /* نهاية التنسيق */
+
+.quant-collapse { /* تنسيق هذا العنصر */
+  width: 26px; /* العرض */
+  height: 26px; /* الارتفاع */
+  border: 1px solid var(--border-color); /* الإطار */
+  border-radius: 5px; /* تدوير الزوايا */
+  background: var(--panel-soft); /* الخلفية */
+  color: var(--muted-color); /* لون النص */
+  font-size: 14px; /* حجم الخط */
+  cursor: pointer; /* شكل المؤشر */
+  display: grid; /* طريقة العرض */
+  place-items: center; /* توسيط المحتوى */
+} /* نهاية التنسيق */
+
+.quant-collapse:hover { /* تنسيق هذا العنصر */
+  color: var(--accent-color); /* لون النص */
+  border-color: var(--accent-color); /* لون الإطار */
+} /* نهاية التنسيق */
+
+.quant-scroll { /* تنسيق هذا العنصر */
+  flex: 1; /* التمدد والانكماش */
+  overflow-y: auto; /* المحتوى الزائد */
+  padding: 6px 0; /* المسافة الداخلية */
+  scrollbar-width: thin; /* شريط التمرير */
+  scrollbar-color: var(--border-color) transparent; /* شريط التمرير */
+} /* نهاية التنسيق */
+
+.quant-group { /* تنسيق هذا العنصر */
+  padding: 4px 10px 8px; /* المسافة الداخلية */
+} /* نهاية التنسيق */
+
+.quant-group + .quant-group { /* تنسيق هذا العنصر */
+  border-top: 1px solid rgba(38,56,75,.5); /* الإطار */
+  margin-top: 2px; /* المسافة الخارجية */
+  padding-top: 8px; /* المسافة الداخلية */
+} /* نهاية التنسيق */
+
+.quant-group-title { /* تنسيق هذا العنصر */
+  color: var(--muted-color); /* لون النص */
+  font-size: 10px; /* حجم الخط */
+  font-weight: 700; /* سماكة الخط */
+  letter-spacing: .4px; /* تباعد الحروف */
+  margin-bottom: 5px; /* المسافة الخارجية */
+  text-transform: uppercase; /* تنسيق النص */
+} /* نهاية التنسيق */
+
+.quant-row { /* تنسيق هذا العنصر */
+  display: flex; /* طريقة العرض */
+  justify-content: space-between; /* المحاذاة الأفقية */
+  align-items: center; /* المحاذاة العمودية */
+  padding: 3px 0; /* المسافة الداخلية */
+  font-size: 12px; /* حجم الخط */
+  font-variant-numeric: tabular-nums; /* الخط */
+} /* نهاية التنسيق */
+
+.quant-row span:first-child { /* تنسيق هذا العنصر */
+  color: var(--muted-color); /* لون النص */
+  font-size: 11px; /* حجم الخط */
+} /* نهاية التنسيق */
+
+.quant-row span:last-child { /* تنسيق هذا العنصر */
+  color: var(--text-color); /* لون النص */
+  font-weight: 600; /* سماكة الخط */
+} /* نهاية التنسيق */
+
+.quant-row .is-up   { color: var(--up-color); }
+.quant-row .is-down { color: var(--down-color); }
+
+/* ─── تجاوب الشاشات ─── */
+@media (max-width: 768px) { /* حسب مقاس الشاشة */
+  .chart-body { /* تنسيق هذا العنصر */
+    flex-direction: column; /* اتجاه العناصر */
+  } /* نهاية التنسيق */
+
+  .chart-area { /* تنسيق هذا العنصر */
+    flex: 1 1 auto; /* التمدد والانكماش */
+    min-height: 300px; /* أقل ارتفاع */
+  } /* نهاية التنسيق */
+
+  .quant-panel { /* تنسيق هذا العنصر */
+    flex: 0 0 auto; /* التمدد والانكماش */
+    max-width: 100%; /* أقصى عرض */
+    min-width: 100%; /* أقل عرض */
+    border-right: none; /* الإطار */
+    border-top: 1px solid var(--border-color); /* الإطار */
+    max-height: 260px; /* أقصى ارتفاع */
+  } /* نهاية التنسيق */
+
+  .quant-panel.is-collapsed { /* تنسيق هذا العنصر */
+    max-height: 0; /* أقصى ارتفاع */
+    min-height: 0; /* أقل ارتفاع */
+  } /* نهاية التنسيق */
+
+  .toolbar-tools .tool-label { display: none; }
+
+  .gauge-item { min-width: 100px; }
+} /* نهاية التنسيق */
+
+@media (max-width: 560px) { /* حسب مقاس الشاشة */
+  .market-tabs { gap: 5px; padding: 7px; }
+  .tab-btn { padding: 7px 9px; font-size: 11px; }
+  .fear-strip { grid-template-columns: auto auto; gap: 8px; }
+  .fear-meter { grid-column: 1 / -1; }
+
+  .toolbar-row { padding: 4px 6px; gap: 6px; }
+  .tf-btn { min-width: 26px; padding: 1px 4px; font-size: 9px; }
+  .pair-btn { font-size: 11px; padding: 3px 8px; }
+
+  .gauges-strip { padding: 4px 2px; }
+  .gauge-item { min-width: 90px; padding: 4px 6px; }
+  .gauge-price { font-size: 12px; }
+} /* نهاية التنسيق */
+
+@media (prefers-reduced-motion: reduce) { /* حسب مقاس الشاشة */
+  .side-drawer, /* عنصر يشترك في التنسيق */
+  .meter-fill, /* عنصر يشترك في التنسيق */
+  .quant-panel { /* تنسيق هذا العنصر */
+    transition-duration: .01ms; /* نعومة الحركة */
+  } /* نهاية التنسيق */
+} /* نهاية التنسيق */
+
+/* ═══ المقياسان بين الفريمات وقائمة الأدوات ═══ */
+.tf-gauges { /* حاوية المقياسين */
+  display: flex;        /* ترتيبهما جنباً إلى جنب */
+  flex: 0 0 auto;       /* لا يتمددان ولا ينضغطان */
+  gap: 4px;             /* مسافة صغيرة بينهما */
+} /* نهاية التنسيق */
+.tf-gauges .img-tool:first-child .gauge-img { /* مقياس BTC: حجم مستقل */
+  width: var(--btc-gauge-width); /* عرض مقياس BTC */
+  height: var(--btc-gauge-height); /* ارتفاع مقياس BTC */
+  transform: translate(var(--btc-gauge-x), var(--btc-gauge-y)); /* تحريك مقياس BTC */
+}
+.tf-gauges .img-tool:last-child .gauge-img { /* مقياس الخوف والطمع: حجم مستقل */
+  width: var(--fg-gauge-width); /* عرض مقياس الخوف والطمع */
+  height: var(--fg-gauge-height); /* ارتفاع مقياس الخوف والطمع */
+  transform: translate(var(--fg-gauge-x), var(--fg-gauge-y)); /* تحريك مقياس الخوف والطمع */
+}
+@media (max-width: 560px) { /* للهاتف: تبقى المقاسات قابلة للتعديل من المتغيرات أعلاه */
+  .tf-gauges .gauge-img { max-width: 100%; } /* منع تجاوز عرض الشاشة */
+} /* نهاية التنسيق */
+
+/* ═══ رسم الشموع ═══ */
+.candle-chart canvas { /* لوحة الرسم */
+  display: block;       /* تمنع الفراغ أسفلها */
+  touch-action: none;   /* السحب والتكبير بالإصبع داخل الرسم */
+  cursor: crosshair;    /* مؤشر على شكل تقاطع */
+} /* نهاية التنسيق */
+.chart-note { /* تنبيه حالة البيانات */
+  position: absolute;   /* فوق الرسم */
+  bottom: 24px;         /* فوق محور الوقت */
+  left: 8px;            /* في اليسار */
+  font-size: 10px;      /* خط صغير */
+  color: #f0b90b;       /* أصفر للتنبيه */
+  pointer-events: none; /* لا يعيق اللمس */
+} /* نهاية التنسيق */
+
+/* ═══ الشرح الظاهر بجانب الأدوات ═══ */
+.hint { display: block; font-size: 9px; font-weight: 400; opacity: .7; } /* خط صغير تحت اسم الأداة */
+.tools-menu { min-width: 190px; } /* توسيع قائمة الأدوات للشرح */
+.tools-menu .tool-btn { height: auto; flex-wrap: nowrap; align-items: center; gap: 5px; } /* اسم الأداة وشرحها في صف واحد */
+.tools-menu .hint { flex: 0 1 auto; margin-inline-start: 5px; text-align: start; white-space: normal; } /* الشرح العربي بجانب اسم الأداة */
+.tab-btn .hint { white-space: nowrap; } /* شرح أزرار الأقسام */
+.tf-btn { height: auto; } /* زر الفريم يتسع للشرح */
+.tf-btn .hint { font-size: 8px; white-space: nowrap; } /* شرح الفريم */
+.tool-menu-btn { height: auto; flex-direction: column; } /* زر الأدوات مع شرحه */
+.img-tool { text-align: center; font-size: 8px; } /* المقياس وشرحه */
+.img-tool img { margin: 0 auto; } /* توسيط الصورة */
+.gauge-head { flex-wrap: wrap; } .gauge-head .hint { flex-basis: 100%; } /* شرح العداد في سطر مستقل */
+
+
+/* تحسينات الشريط المختصر للأخبار */
+.news-bar { min-height: var(--news-bar-height); height: var(--news-bar-height); } /* تثبيت ارتفاع شريط الأخبار */
+.news-label { min-height: var(--news-bar-height); padding: 1px 6px; } /* تصغير مساحة عنوان الأخبار */
+.news-label-text { font-size: 10px; line-height: 1; } /* تصغير كلمة الأخبار */
+.news-ticker { min-height: var(--news-bar-height); line-height: 1.2; } /* محاذاة نص الخبر داخل الشريط الصغير */
+
+
+/* ─── رابط الصفحة التالية في أسفل القائمة الجانبية ─── */
+.drawer-next-page { display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 8px; min-height:52px; margin-top:9px; padding:9px 10px; border:1px solid var(--accent-color); border-radius:7px; background:var(--accent-soft); color:var(--accent-color); text-decoration:none; font-weight:800; }
+.drawer-next-page .hint { grid-column:1 / -1; color:var(--muted-color); font-weight:400; }
+.drawer-next-arrow { font-size:22px; line-height:1; }
+.drawer-next-page:focus-visible { outline:2px solid var(--text-color); outline-offset:3px; }
+
+/* ─── صفحة التحليل الكمي المستقلة ─── */
+.quant-page-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:13px; border:1px solid var(--border-color); border-radius:var(--radius); background:linear-gradient(110deg,#17283a,#101a27); }
+.quant-page-title { margin:0; color:var(--accent-color); font-size:17px; }
+.quant-page-subtitle { margin:5px 0 0; color:var(--muted-color); font-size:11px; line-height:1.7; }
+.quant-back-link { flex:0 0 auto; padding:8px 10px; border:1px solid var(--border-color); border-radius:7px; background:var(--panel-soft); color:var(--text-color); text-decoration:none; font-size:12px; }
+.quant-sections { display:grid; gap:9px; margin-top:10px; }
+.quant-module { padding:12px; border:1px solid var(--border-color); border-radius:var(--radius); background:var(--panel-bg); box-shadow:var(--shadow); }
+.quant-module-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+.quant-module h2 { margin:0; color:var(--text-color); font-size:14px; }
+.quant-module p { margin:0; color:var(--muted-color); font-size:12px; line-height:1.8; }
+.quant-state { flex:0 0 auto; padding:4px 7px; border:1px solid rgba(230,177,75,.35); border-radius:20px; color:#e6b14b; background:rgba(230,177,75,.08); font-size:10px; }
+.quant-state.is-ready { color:var(--accent-color); border-color:rgba(55,198,176,.35); background:var(--accent-soft); }
+.quant-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:10px; }
+.quant-metric { min-width:0; padding:8px; border:1px solid var(--divider-color); border-radius:7px; background:var(--panel-soft); }
+.quant-metric span { display:block; color:var(--muted-color); font-size:10px; }
+.quant-metric b { display:block; margin-top:5px; color:var(--text-color); font-size:13px; font-weight:700; }
+.quant-note { margin-top:9px !important; padding-top:8px; border-top:1px solid var(--divider-color); font-size:11px !important; }
+@media(max-width:520px) { .quant-page-head { align-items:flex-start; } .quant-page-title { font-size:15px; } .quant-back-link { padding:7px 8px; font-size:11px; } .quant-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } .quant-module { padding:10px; } }

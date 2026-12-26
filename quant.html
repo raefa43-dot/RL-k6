@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>RL-K6 | مركز التحليل الكمي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="terminal" aria-label="مركز التحليل الكمي">
+    <header class="quant-page-head">
+      <div>
+        <h1 class="quant-page-title">مركز التحليل الكمي</h1>
+        <p class="quant-page-subtitle">المحركات والتحليلات التاريخية وجودة البيانات والنموذج</p>
+      </div>
+      <a class="quant-back-link" href="index.html">&</a>
+    </header>
+    <div class="quant-sections">
+      <section class="quant-module" id="market-signals">
+        <div class="quant-module-head"><h2>1. إشارات السوق — Market Signals</h2><span class="quant-state">المحرك غير موصول بالواجهة</span></div>
+        <p>عرض إشارة المحرك: شراء أو بيع أو انتظار، مع درجة الإشارة وقوتها والأسباب والمؤشرات التي دعمت القرار.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>الإشارة الحالية</span><b>—</b></div><div class="quant-metric"><span>درجة الإشارة</span><b>—</b></div><div class="quant-metric"><span>قوة الإشارة</span><b>—</b></div></div>
+        <p class="quant-note">ملف المحرك موجود في المشروع، لكن لا توجد نتائج إشارات منشورة في لقطة بيانات السوق الحالية؛ لذلك لا نعرض قيماً افتراضية.</p>
+      </section>
+      <section class="quant-module" id="ai-forecast">
+        <div class="quant-module-head"><h2>2. التنبؤات الذكية — AI Forecast</h2><span class="quant-state">بانتظار نموذج مدرّب ومخرجاته</span></div>
+        <p>عرض اتجاه التوقع، الاحتمالات، أفق التنبؤ، وثقة النموذج، مع توضيح آخر تدريب ونسخة النموذج.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>الاتجاه المتوقع</span><b>—</b></div><div class="quant-metric"><span>احتمال الصعود</span><b>—</b></div><div class="quant-metric"><span>ثقة النموذج</span><b>—</b></div></div>
+        <p class="quant-note">توجد ملفات تجهيز بيانات وأهداف وتدريب، لكن لا توجد حالياً مخرجات نموذج مدرّب موصولة بواجهة العرض.</p>
+      </section>
+      <section class="quant-module" id="backtesting">
+        <div class="quant-module-head"><h2>3. الاختبارات التاريخية — Backtesting</h2><span class="quant-state">المحرك موجود؛ النتائج غير معروضة</span></div>
+        <p>تشغيل الاستراتيجية على بيانات تاريخية مع تحديد العملة والفريم والفترة ورأس المال والرسوم، ثم عرض منحنى رأس المال وسجل الصفقات.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>رأس المال النهائي</span><b>—</b></div><div class="quant-metric"><span>العائد الكلي</span><b>—</b></div><div class="quant-metric"><span>عدد الصفقات</span><b>—</b></div></div>
+        <p class="quant-note">لا توجد نتائج Backtest محفوظة أو مربوطة بهذه الصفحة في النسخة الحالية.</p>
+      </section>
+      <section class="quant-module" id="performance">
+        <div class="quant-module-head"><h2>4. تحليل الأداء والتقارير — Performance Analytics</h2><span class="quant-state">بانتظار ربط التقرير بنتائج الاختبار</span></div>
+        <p>تحليل العائد والمخاطرة وجودة الصفقات، بما يشمل Profit Factor وDrawdown ومتوسط الربح والخسارة وسلاسل الخسارة.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>Profit Factor</span><b>—</b></div><div class="quant-metric"><span>أقصى تراجع</span><b>—</b></div><div class="quant-metric"><span>متوسط الصفقة</span><b>—</b></div></div>
+        <p class="quant-note">ملف تقرير الأداء موجود، لكن لا توجد بيانات نتائج فعلية موصولة لملء هذه المؤشرات.</p>
+      </section>
+      <section class="quant-module" id="engine-quality">
+        <div class="quant-module-head"><h2>5. جودة المحركات والنموذج — Engine &amp; Model Quality</h2><span class="quant-state">حالة القياس غير متاحة</span></div>
+        <p>مراقبة حالة كل محرك، نجاح التنفيذ، مدة التشغيل، جودة التدريب والاختبار، ومقاييس التقييم مثل Log Loss وBrier Score ومصفوفة الالتباس عند توفرها.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>حالة التدريب</span><b>—</b></div><div class="quant-metric"><span>Log Loss</span><b>—</b></div><div class="quant-metric"><span>Brier Score</span><b>—</b></div></div>
+        <p class="quant-note">لن تُعرض حالة نجاح أو فشل أو دقة نموذج قبل وجود سجل تشغيل ونتائج تقييم فعلية.</p>
+      </section>
+      <section class="quant-module" id="data-integrity">
+        <div class="quant-module-head"><h2>6. سلامة البيانات ومزامنة الأطر — Data Integrity &amp; Timeframe Sync</h2><span class="quant-state is-ready">طبقة التحقق موجودة</span></div>
+        <p>عرض اكتمال الشموع لكل عملة وفريم، الشموع المفقودة أو غير الصالحة، آخر تحديث، جودة التنزيل، وحالة مزامنة الأطر الزمنية.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>اكتمال البيانات</span><b>—</b></div><div class="quant-metric"><span>الشموع غير الصالحة</span><b>—</b></div><div class="quant-metric"><span>حالة المزامنة</span><b>—</b></div></div>
+        <p class="quant-note">توجد أدوات تحقق وجودة ومزامنة في المشروع؛ يلزم توصيل مخرجاتها التفصيلية بهذه الصفحة قبل عرض أرقام.</p>
+      </section>
+      <section class="quant-module" id="news-analysis">
+        <div class="quant-module-head"><h2>7. الأخبار والتحليل الإخباري — News Analysis</h2><span class="quant-state is-ready">مصدر RSS واحد حالياً</span></div>
+        <p>تجميع الأخبار المؤثرة على سوق العملات، مع تصنيف المصدر والوقت والأصل المتأثر، وتحليل أثر الأخبار على الاتجاه والسيولة والمخاطر.</p>
+        <div class="quant-metrics"><div class="quant-metric"><span>مصادر الأخبار</span><b>1 حالياً</b></div><div class="quant-metric"><span>تصنيف الأثر</span><b>—</b></div><div class="quant-metric"><span>آخر تحليل</span><b>—</b></div></div>
+        <p class="quant-note">النسخة الحالية تجمع عناوين من موجز RSS واحد ضمن تحديث السوق؛ لا يوجد بعد محرك أخبار مستقل متعدد المصادر وتحليل أثر متكامل.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>ection>
+    </div>
+  </main>
+</body>
+</html>
