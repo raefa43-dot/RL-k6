@@ -380,6 +380,96 @@ def market_api():
     })
 
 
+@app.get("/api/gauges")
+def gauges_api():
+    """Return market gauges calculated from closed stored candles only."""
+    symbol = request.args.get("symbol", "BTC/USDT")
+    timeframe = request.args.get("timeframe", "15m")
+    if symbol not in SYMBOLS:
+        return jsonify({"project": "RL-k6", "status": "error",
+                        "message": "زوج التداول غير مدعوم",
+                        "allowed_symbols": SYMBOLS}), 400
+    if timeframe not in TIMEFRAMES:
+        return jsonify({"project": "RL-k6", "status": "error",
+                        "message": "الفاصل الزمني غير مدعوم",
+                        "allowed_timeframes": TIMEFRAMES}), 400
+
+    def read_market(pair):
+        candles = filter_closed_candles(load_candles(pair, timeframe), timeframe)
+        if candles.empty:
+            raise FileNotFoundError(f"No closed candles for {pair}")
+        features = build_features(candles.tail(500), timeframe)
+        regimes = classify_market(features)
+        if regimes.empty:
+            raise ValueError(f"Insufficient market data for {pair}")
+        latest = regimes.iloc[-1]
+        close = float(latest["close"])
+        previous = float(regimes.iloc[-21]["close"]) if len(regimes) >= 21 else None
+        change = ((close / previous) - 1.0) * 100 if previous and previous > 0 else None
+        trend = str(latest["trend_regime"])
+        strength = float(latest["trend_strength"]) if pd.notna(latest["trend_strength"]) else None
+        return {"close": close, "change": change, "trend": trend,
+                "strength": strength, "timestamp": int(latest["timestamp"])}
+
+    try:
+        selected = read_market(symbol)
+        btc = selected if symbol == "BTC/USDT" else read_market("BTC/USDT")
+        if selected["change"] is None or btc["change"] is None:
+            relative = None
+        else:
+            relative = selected["change"] - btc["change"]
+
+        def pct(value):
+            return None if value is None else f"{value:+.2f}%"
+
+        def trend_label(value):
+            return {"UPTREND": "صاعد", "DOWNTREND": "هابط",
+                    "RANGE": "عرضي"}.get(value, "بيانات غير كافية")
+
+        def strength_label(value):
+            if value is None:
+                return "غير متاح"
+            if value >= 1.5:
+                return "قوي"
+            if value >= 1.0:
+                return "متوسط"
+            return "ضعيف"
+
+        btc_label = trend_label(btc["trend"])
+        selected_label = trend_label(selected["trend"])
+        relative_label = ("يتفوق على BTC" if relative is not None and relative > 0.05
+                          else "أضعف من BTC" if relative is not None and relative < -0.05
+                          else "قريب من BTC" if relative is not None else "غير متاح")
+        return jsonify({
+            "project": "RL-k6", "status": "ok", "source": "closed_local_candles",
+            "symbol": symbol, "timeframe": timeframe,
+            "btc": {"price": f"{btc['close']:.4f}", "change": pct(btc["change"]),
+                    "trend": btc_label, "strength": strength_label(btc["strength"])},
+            "compare": {"value": pct(relative), "change": pct(selected["change"]),
+                        "trend": relative_label, "strength": "مقارنة 20 شمعة"},
+            "trend": {"value": selected_label, "change": pct(selected["change"]),
+                      "dir": selected_label, "power": strength_label(selected["strength"])},
+            "rs": {"value": pct(relative), "change": pct(selected["change"]),
+                   "trend": relative_label, "level": strength_label(
+                       abs(relative) if relative is not None else None)},
+            "live_orders": False, "paper_trading": False,
+        })
+    except FileNotFoundError as exc:
+        return jsonify({"project": "RL-k6", "status": "unavailable",
+                        "message": str(exc), "live_orders": False,
+                        "paper_trading": False}), 503
+    except ValueError as exc:
+        return jsonify({"project": "RL-k6", "status": "insufficient_data",
+                        "message": str(exc), "live_orders": False,
+                        "paper_trading": False}), 422
+    except Exception as exc:
+        app.logger.exception("Failed to calculate market gauges")
+        return jsonify({"project": "RL-k6", "status": "error",
+                        "message": str(exc), "live_orders": False,
+                        "paper_trading": False}), 500
+
+
+
 if __name__ == "__main__":
     app.run(
         host="127.0.0.1",
