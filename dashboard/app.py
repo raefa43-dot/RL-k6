@@ -6,12 +6,14 @@ import pandas as pd
 from flask import Flask, render_template, jsonify, request, send_file
 
 from config.markets import SYMBOLS
-from config.settings import TIMEFRAMES
+from config.settings import TIMEFRAMES, PROJECT_ROOT, FORECAST_HORIZON
 from data.storage import load_candles
 from data.candle_time import filter_closed_candles
 from engines.features import build_features
 from engines.market_regime import classify_market
 from engines.market_signal import generate_market_signal
+from engines.model_trainer import load_model
+from engines.forecast_dataset import NUMERIC_FEATURES, CATEGORICAL_FEATURES
 
 
 app = Flask(__name__)
@@ -191,6 +193,110 @@ def quant_api():
         return jsonify({"status": "error", "message": str(exc)}), 422
     except Exception as exc:
         app.logger.exception("Failed to calculate quantitative analysis")
+        return jsonify({"status": "error", "message": str(exc)}), 500
+
+
+@app.get("/api/forecast")
+def forecast_api():
+    """Return the latest model forecast and its raw class probability."""
+    symbol = request.args.get("symbol", "BTC/USDT")
+    timeframe = request.args.get("timeframe", "15m")
+
+    if symbol not in SYMBOLS:
+        return jsonify({"status": "error", "message": "زوج التداول غير مدعوم"}), 400
+    if timeframe not in TIMEFRAMES:
+        return jsonify({"status": "error", "message": "الفاصل الزمني غير مدعوم"}), 400
+
+    try:
+        candles = filter_closed_candles(
+            load_candles(symbol, timeframe), timeframe
+        ).tail(1000)
+        if candles.empty:
+            return jsonify({"status": "error", "message": "لا توجد شموع مغلقة"}), 503
+
+        features = build_features(candles, timeframe)
+        regimes = classify_market(features)
+        latest = regimes.iloc[-1]
+
+        if (
+            latest["trend_regime"] == "INSUFFICIENT_DATA"
+            or latest["volatility_regime"] == "INSUFFICIENT_DATA"
+        ):
+            return jsonify({
+                "project": "RL-k6",
+                "status": "insufficient_data",
+                "forecast": None,
+                "confidence": None,
+                "message": "بيانات تاريخية غير كافية للتنبؤ",
+                "horizon": FORECAST_HORIZON,
+                "live_orders": False,
+                "paper_trading": False,
+            })
+
+        model_path = (
+            PROJECT_ROOT / "storage" / "models"
+            / f"forecast_model_{timeframe}.pkl"
+        )
+        model = load_model(model_path)
+        required = list(model.feature_columns_)
+        missing = set(required) - set(regimes.columns)
+        if missing:
+            raise ValueError(
+                f"Model feature columns are unavailable: {sorted(missing)}"
+            )
+
+        model_input = regimes.iloc[[-1]][required]
+        probabilities = model.predict_proba(model_input)[0]
+        classes = list(model.classes_)
+        if len(classes) != len(probabilities) or not classes:
+            raise ValueError("Model returned an invalid probability vector")
+
+        probability_map = {
+            str(label): float(probability)
+            for label, probability in zip(classes, probabilities)
+        }
+        values = list(probability_map.values())
+        if (
+            not all(math.isfinite(value) and 0 <= value <= 1 for value in values)
+            or not math.isclose(sum(values), 1.0, rel_tol=1e-5, abs_tol=1e-6)
+        ):
+            raise ValueError("Model probabilities are invalid")
+
+        forecast = max(probability_map, key=probability_map.get)
+        confidence = probability_map[forecast]
+        return jsonify({
+            "project": "RL-k6",
+            "status": "ok",
+            "source": "trained_model",
+            "symbol": symbol,
+            "timeframe": timeframe,
+            "timestamp": int(latest["timestamp"]),
+            "forecast": forecast,
+            "confidence": confidence,
+            "confidence_type": "uncalibrated_class_probability",
+            "probabilities": probability_map,
+            "horizon": FORECAST_HORIZON,
+            "horizon_unit": "candles",
+            "live_orders": False,
+            "paper_trading": False,
+        })
+    except FileNotFoundError:
+        return jsonify({
+            "project": "RL-k6",
+            "status": "model_not_trained",
+            "message": (
+                "لا يوجد نموذج مدرّب لهذا الفاصل. شغّل "
+                f"python -m engines.train_forecast --timeframe {timeframe}"
+            ),
+            "forecast": None,
+            "confidence": None,
+            "live_orders": False,
+            "paper_trading": False,
+        }), 503
+    except ValueError as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 422
+    except Exception as exc:
+        app.logger.exception("Failed to calculate forecast")
         return jsonify({"status": "error", "message": str(exc)}), 500
 
 
