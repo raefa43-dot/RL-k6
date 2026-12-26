@@ -21,12 +21,12 @@ class PortfolioBacktesterTests(unittest.TestCase):
         result = portfolio_backtest({
             "BTC/USDT": candles(["BULLISH", "NEUTRAL", "NEUTRAL", "NEUTRAL"]),
             "ETH/USDT": candles(["BULLISH", "NEUTRAL", "NEUTRAL", "NEUTRAL"]),
-        }, "15m", now_ms=4000000, max_portfolio_risk_percent=1.0)
+        }, "15m", now_ms=4000000, max_portfolio_risk_percent=0.75)
         self.assertEqual(result["peak_concurrent_positions"], 1)
         self.assertEqual(result["trades_count"], 1)
         self.assertEqual(len(result["rejected"]), 1)
         self.assertIn("max_portfolio_risk", result["rejected"][0]["reasons"])
-        self.assertLessEqual(sum(t["planned_stop_risk"] for t in result["trades"]), 10.0)
+        self.assertLessEqual(sum(t["planned_stop_risk"] for t in result["trades"]), 7.5)
 
     def test_open_position_count_limit_is_applied_to_concurrent_batch(self):
         result = portfolio_backtest({
