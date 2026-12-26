@@ -5,9 +5,11 @@ on:
     branches:
       - main
       - engine-repair-20261217
+      - audit/engine-ecosystem-review
   pull_request:
     branches:
       - main
+      - audit/engine-ecosystem-review
   workflow_dispatch:
 
 permissions:

@@ -41,6 +41,8 @@ class MarketSnapshotEngineIntegrationTests(unittest.TestCase):
         self.assertIn("performance", result)
         self.assertIn("trades_count", result["backtest"])
         self.assertIn("max_consecutive_losses", result["performance"])
+        self.assertIn("risk_per_trade_percent", result["backtest"])
+        self.assertIn("stop_loss_atr_multiple", result["backtest"])
         self.assertTrue(
             result["performance"]["profit_factor"] is None
             or math.isfinite(result["performance"]["profit_factor"])
