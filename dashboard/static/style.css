@@ -321,48 +321,49 @@ body { /* تنسيق هذا العنصر */
 
 
 
-.news-ticker { /* تنسيق هذا العنصر */
-  min-width: 0; /* أقل عرض */
-  flex: 1; /* التمدد والانكماش */
-  display: flex; /* طريقة العرض */
-  align-items: center; /* المحاذاة العمودية */
-  padding: 0 12px; /* المسافة الداخلية */
-  overflow: hidden; /* المحتوى الزائد */
-} /* نهاية التنسيق */
-
-.news-track { /* نافذة عرض الأخبار المتحركة */
-  min-width: 0; /* السماح للشريط بالانكماش داخل الصف */
-  width: 100%; /* العرض الكامل للمساحة المتاحة */
-  color: var(--text-color); /* لون النص */
-  white-space: nowrap; /* منع التفاف العناوين */
+.news-ticker { /* حاوية شريط الأخبار */
+  min-width: 0; /* منع تجاوز عرض الصف */
+  flex: 1; /* التمدد داخل المساحة المتاحة */
+  display: flex; /* ترتيب المحتوى */
+  align-items: center; /* توسيط النص عمودياً */
+  padding: 0 12px; /* مسافة داخلية */
   overflow: hidden; /* إخفاء النص خارج حدود الشريط */
-  direction: ltr; /* ضبط مسار حركة النص من اليمين إلى اليسار */
-  text-align: left; /* محاذاة النص مع اتجاه الحركة */
+  direction: rtl; /* الحفاظ على اتجاه قراءة العربية */
+} /* نهاية حاوية الأخبار */
+
+/* حركة فعلية من اليسار إلى اليمين */
+@keyframes news-scroll-ltr {
+  from { transform: translateX(-100%); } /* يبدأ الخبر خارج الحافة اليسرى */
+  to { transform: translateX(calc(100% + 100vw)); } /* يخرج بالكامل من الحافة اليمنى */
 }
 
-.news-track-content { /* النص الفعلي الذي يتحرك داخل الشريط */
-  display: inline-block; /* جعل النص قابلاً للتحريك */
-  width: max-content; /* الاحتفاظ بعرض جميع العناوين */
-  max-width: none; /* منع قص النص */
-  padding-left: 100%; /* دفع النص ليبدأ خارج الطرف الأيمن */
-  font-size: 11px; /* حجم صغير مناسب لارتفاع شريط الأخبار */
-  line-height: 1.4; /* ضبط ارتفاع السطر */
-  white-space: nowrap; /* إبقاء العناوين في سطر واحد */
-  animation: newsTickerMove 120s linear infinite !important; /* حركة مستمرة من اليمين إلى اليسار */
+/* النص المتحرك مع ألوان متناوبة للعناوين */
+.news-track {
+  display: inline-block; /* يسمح بتحريك النص كاملاً */
+  flex: 0 0 auto; /* يمنع ضغط عرض النص */
+  width: max-content; /* العرض حسب طول الأخبار */
+  max-width: none; /* عدم قص العناوين */
+  color: #f5f7fa; /* اللون الافتراضي الأبيض */
+  font-size: clamp(9px, 2.5vw, 10px); /* حجم مناسب لارتفاع الشريط */
+  line-height: 1.2; /* ضبط ارتفاع السطر */
+  direction: rtl; /* قراءة العناوين العربية بشكل صحيح */
+  text-align: right; /* محاذاة النص */
+  white-space: nowrap; /* إبقاء الأخبار في سطر واحد */
+  overflow: visible; /* إظهار النص أثناء الحركة */
+  text-overflow: clip; /* عدم استبدال النص بنقاط */
+  animation: news-scroll-ltr 55s linear infinite; /* حركة هادئة من اليسار إلى اليمين */
   will-change: transform; /* تحسين سلاسة الحركة */
 }
+.news-item { display: inline; } /* كل عنوان خبر مستقل */
+.news-color-1 { color: #ffd84d; } /* أصفر */
+.news-color-2 { color: #a8e6a1; } /* أخضر فاتح */
+.news-color-3 { color: #f5f7fa; } /* أبيض */
+.news-separator { color: #aeb8c4; } /* فاصل محايد بين الأخبار */
 
-@keyframes newsTickerMove {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
+.news-ticker:hover .news-track { animation-play-state: paused; } /* إيقاف الحركة عند تمرير المؤشر */
+@media (prefers-reduced-motion: reduce) {
+  .news-track { animation: none; width: 100%; white-space: normal; }
 }
-
-.news-ticker:hover .news-track-content {
-  animation-play-state: paused; /* إيقاف مؤقت عند تمرير المؤشر */
-}
-
-/* شريط الأخبار يتحرك حتى عند تفعيل تقليل الحركة في إعدادات الجهاز،
-   لأن الحركة هنا جزء أساسي من وظيفة الواجهة المطلوبة. */
 
 /* ─── القسم 4: الخوف والطمع ─── */
 .section-fear { /* تنسيق هذا العنصر */

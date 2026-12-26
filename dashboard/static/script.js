@@ -65,17 +65,24 @@
     button.addEventListener("click", () => selectTab(button.dataset.tab)); // عند وقوع الحدث نفّذ
   }); // نهاية الكتلة
 
-  /* بناء نص متحرك لشريط الأخبار مع الحفاظ على النص كاملاً */
+  /* عرض الأخبار بعناوين منفصلة وألوان متناوبة، مع إبقاء النص آمناً */
   function renderNewsTicker(text) {
     if (!newsTrack || typeof text !== "string") return;
-    const tickerText = document.createElement("span");
-    tickerText.className = "news-track-content";
-    tickerText.textContent = text;
-    newsTrack.replaceChildren(tickerText);
-    // إعادة الحركة من البداية عند وصول عناوين جديدة
-    tickerText.style.animation = "none";
-    void tickerText.offsetWidth;
-    tickerText.style.animation = "";
+    const headlines = text.split(/\s*(?:◈|•)\s*/).map((item) => item.trim()).filter(Boolean);
+    newsTrack.replaceChildren();
+    headlines.forEach((headline, index) => {
+      const item = document.createElement("span");
+      item.className = "news-item news-color-" + ((index % 3) + 1);
+      item.dir = "auto";
+      item.textContent = headline;
+      newsTrack.appendChild(item);
+      if (index < headlines.length - 1) {
+        const separator = document.createElement("span");
+        separator.className = "news-separator";
+        separator.textContent = "   ◈   ";
+        newsTrack.appendChild(separator);
+      }
+    });
   }
 
   /* استقبال نص الأخبار من محرك الأخبار الحقيقي */
