@@ -6,7 +6,7 @@ from config.settings import TIMEFRAMES, HISTORY_CANDLES
 from data.candle_validator import TIMEFRAME_MS
 from data.downloader import fetch_candles
 from data.history_downloader import fetch_historical_candles
-from data.download_quality import validate_download_quality
+from data.download_quality import validate_download_quality, QUALITY_COUNTERS
 from data.storage import load_candles, save_candles
 
 MAX_INCREMENTAL_BATCHES = 5
@@ -29,6 +29,23 @@ def _catch_up_complete(exchange, timeframe, last_timestamp, fallback):
     if latest_closed is None:
         return bool(fallback)
     return int(last_timestamp) >= latest_closed
+
+def _data_freshness(exchange, timeframe, last_timestamp):
+    """Measure stored data against the latest expected closed candle."""
+    latest_closed = _latest_closed_timestamp(exchange, timeframe)
+    if latest_closed is None:
+        return {"status": "unknown", "age_intervals": None, "latest_closed_timestamp": None}
+    interval = TIMEFRAME_MS[timeframe]
+    age = max(0, (int(latest_closed) - int(last_timestamp)) // interval)
+    return {
+        "status": "fresh" if age == 0 else "stale",
+        "age_intervals": int(age),
+        "latest_closed_timestamp": int(latest_closed),
+    }
+
+
+def _quality_summary(report):
+    return {field: int(report.get(field, 0)) for field in QUALITY_COUNTERS}
 
 def _validate_overlap(local_data, downloaded_data):
     """Reject changed OHLCV values in the overlap candle."""
@@ -57,12 +74,15 @@ def _fetch_incremental_batches(exchange, symbol, timeframe, local_data, limit):
     last_batch_size = 0
     batches_used = 0
     no_more_data = False
+    quality = {field: 0 for field in QUALITY_COUNTERS}
     for _ in range(MAX_INCREMENTAL_BATCHES):
         df, report = fetch_candles(exchange, symbol, timeframe, limit=limit, since=cursor)
         if df.empty:
             no_more_data = True
             break
         validate_download_quality(report, actual_rows=len(df))
+        for field in QUALITY_COUNTERS:
+            quality[field] += int(report.get(field, 0))
         first_timestamp = int(df["timestamp"].iloc[0])
         if first_timestamp != cursor:
             raise ValueError(
@@ -82,11 +102,11 @@ def _fetch_incremental_batches(exchange, symbol, timeframe, local_data, limit):
             break
     if not new_frames:
         complete = _catch_up_complete(exchange, timeframe, cursor, True)
-        return None, 0, complete, batches_used
+        return None, 0, complete, batches_used, quality
     combined = pd.concat([local_data.iloc[[-1]].copy(), *new_frames], ignore_index=True)
     fallback_complete = no_more_data or last_batch_size < limit
     complete = _catch_up_complete(exchange, timeframe, cursor, fallback_complete)
-    return combined, sum(len(frame) for frame in new_frames), complete, batches_used
+    return combined, sum(len(frame) for frame in new_frames), complete, batches_used, quality
 
 def update_market_data(exchange, symbols=None, timeframes=None, limit=100):
     """Bootstrap missing histories, then perform bounded incremental updates.
@@ -113,7 +133,7 @@ def update_market_data(exchange, symbols=None, timeframes=None, limit=100):
                     local_data = None
                     last_timestamp = None
                 if last_timestamp is not None:
-                    df, new_candles, complete, batches = _fetch_incremental_batches(
+                    df, new_candles, complete, batches, quality = _fetch_incremental_batches(
                         exchange, symbol, timeframe, local_data, limit
                     )
                     if df is None:
@@ -125,8 +145,10 @@ def update_market_data(exchange, symbols=None, timeframes=None, limit=100):
                             "stored": len(local_data),
                             "catch_up_complete": complete,
                             "batches": batches,
-                            "gaps": 0,
-                            "duplicates": 0,
+                            "quality": quality,
+                            "gaps": quality["missing_intervals"],
+                            "duplicates": quality["duplicate_timestamps"],
+                            "freshness": _data_freshness(exchange, timeframe, last_timestamp),
                         })
                         continue
                 else:
@@ -144,6 +166,7 @@ def update_market_data(exchange, symbols=None, timeframes=None, limit=100):
                     new_candles = len(df)
                     complete = bool(validation.get("download_complete"))
                     batches = int(validation.get("batches_used", 0))
+                    quality = _quality_summary(validation)
                 storage = save_candles(df, symbol, timeframe)
                 results.append({
                     "symbol": symbol,
@@ -153,8 +176,12 @@ def update_market_data(exchange, symbols=None, timeframes=None, limit=100):
                     "stored": storage["rows"],
                     "catch_up_complete": complete,
                     "batches": batches,
-                    "gaps": 0,
-                    "duplicates": 0,
+                    "quality": quality,
+                    "gaps": quality["missing_intervals"],
+                    "duplicates": quality["duplicate_timestamps"],
+                    "freshness": _data_freshness(
+                        exchange, timeframe, int(df["timestamp"].iloc[-1])
+                    ),
                 })
             except Exception as exc:
                 results.append({
