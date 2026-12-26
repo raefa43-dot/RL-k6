@@ -96,20 +96,21 @@ def _market_data_status(update_status):
     if not isinstance(update_status, dict):
         return "stale"
 
+    update_state = update_status.get("status")
+    if update_state == "FAILED":
+        return "stale"
+    if update_state == "PARTIAL" or update_status.get("catch_up_complete") is not True:
+        return "catching_up"
+
     freshness = update_status.get("freshness")
     freshness_status = (
         freshness.get("status") if isinstance(freshness, dict) else None
     )
     if freshness_status != "fresh":
         return "stale"
-
-    if update_status.get("status") == "FAILED":
-        return "stale"
-    if update_status.get("catch_up_complete") is not True:
-        return "catching_up"
-    if update_status.get("status") in {"SUCCESS", "NO_NEW_DATA"}:
+    if update_state in {"SUCCESS", "NO_NEW_DATA"}:
         return "ok"
-    return "catching_up"
+    return "stale"
 
 
 def _market_result(symbol, timeframe):
