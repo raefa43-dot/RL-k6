@@ -35,7 +35,20 @@ def generate():
         report_path = PROJECT_ROOT / "reports" / f"forecast_model_{timeframe}.json"
         report = json.loads(report_path.read_text(encoding="utf-8"))
         metrics = report.get("metrics", {})
+        calibration = report.get("calibration", {})
+        calibration_status = str(calibration.get("status", "not_available"))
+        confidence_type = (
+            "temperature_scaled_class_probability"
+            if calibration_status == "fitted"
+            else "uncalibrated_class_probability"
+        )
         snapshot["model_quality"][timeframe] = {
+            "calibration": {
+                "status": calibration_status,
+                "method": calibration.get("method"),
+                "temperature": calibration.get("temperature", 1.0),
+                "validation_rows": calibration.get("validation_rows"),
+            },
             "evaluation": report.get("evaluation"),
             "training_rows": report.get("training_rows"),
             "test_rows": metrics.get("rows"),
@@ -71,7 +84,7 @@ def generate():
                     "timestamp": int(latest["timestamp"]),
                     "forecast": forecast,
                     "confidence": probability_map[forecast],
-                    "confidence_type": "uncalibrated_class_probability",
+                    "confidence_type": confidence_type,
                     "probabilities": probability_map,
                 }
             except Exception as exc:
