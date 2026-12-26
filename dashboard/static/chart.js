@@ -116,46 +116,34 @@
     }
   } // نهاية الكتلة
 
-  async function loadForecast(id) { // جلب توقع النموذج واحتماله
-    const symbol = pair.replace(/(USDT)$/, "/$1"); // تحويل صيغة الزوج
+  async function loadForecast(id) { // قراءة لقطة التنبؤ الثابتة المنشورة على GitHub Pages
+    const symbol = pair.replace(/(USDT)$/, "/$1");
+    const snapshotUrl = "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/forecast_snapshot.json";
     try {
-      const res = await fetch("/api/forecast?symbol=" + encodeURIComponent(symbol) + "&timeframe=" + encodeURIComponent(tf), { cache: "no-store" });
-      let result = {};
-      try { result = await res.json(); } catch {}
-      if (id !== run) return; // تجاهل الطلب القديم
-      if (res.status === 404) {
-        send("rlk6:forecast-update", { forecast: "يتطلب خادم RL-K6", confidence: "—" });
-        return;
+      const res = await fetch(snapshotUrl + "?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const snapshot = await res.json();
+      if (id !== run) return;
+      if (snapshot.project !== "RL-k6" || snapshot.live_orders !== false || snapshot.paper_trading !== false) {
+        throw new Error("ملف التنبؤ غير صالح");
       }
-      if (!res.ok) {
-        const message = result.status === "model_not_trained"
-          ? "النموذج غير مدرّب لهذا الفاصل"
-          : (result.message || ("تعذر جلب التنبؤ: HTTP " + res.status));
-        send("rlk6:forecast-update", { forecast: message, confidence: "—" });
-        return;
-      }
-      if (result.project !== "RL-k6" || result.live_orders !== false || result.paper_trading !== false) {
-        throw new Error("استجابة التنبؤ غير صالحة");
-      }
-      if (result.status !== "ok" || result.confidence == null) {
-        send("rlk6:forecast-update", { forecast: result.message || "بيانات غير كافية", confidence: "—" });
+      const result = snapshot.timeframes?.[tf]?.symbols?.[symbol];
+      if (!result || result.status !== "ok" || result.confidence == null) {
+        send("rlk6:forecast-update", { forecast: result?.message || "لا يوجد تنبؤ لهذا الزوج والفاصل", confidence: "—" });
         return;
       }
       const labels = { UP: "صعود", DOWN: "هبوط", NEUTRAL: "محايد" };
       const label = labels[result.forecast] || result.forecast || "—";
       const percent = (Number(result.confidence) * 100).toFixed(1) + "%";
-      const horizon = Number(result.horizon) || 20;
+      const generated = snapshot.generated_at ? new Date(snapshot.generated_at).toLocaleString() : "";
       send("rlk6:forecast-update", {
-        forecast: label + " خلال " + horizon + " شمعة",
-        confidence: percent + " (احتمال النموذج غير معاير)"
+        forecast: label + " خلال " + (Number(snapshot.horizon) || 20) + " شمعة",
+        confidence: percent + " (احتمال غير معاير) · " + generated
       });
     } catch (error) {
       if (id !== run) return;
-      send("rlk6:forecast-update", {
-        forecast: "تعذر حساب التنبؤ",
-        confidence: "—"
-      });
-      send("rlk6:forecast-error", { message: error?.message || "تعذر التنبؤ" });
+      send("rlk6:forecast-update", { forecast: "التنبؤ الدوري غير متاح حالياً", confidence: "—" });
+      send("rlk6:forecast-error", { message: error?.message || "تعذر قراءة لقطة التنبؤ" });
     }
   } // نهاية الكتلة
 
