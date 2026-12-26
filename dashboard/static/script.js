@@ -125,40 +125,69 @@
   });
 
   /* جلب الأخبار المنشورة في لقطة السوق الدورية وعرضها في الشريط الرئيسي */
-  const MARKET_SNAPSHOT_URL =
-    "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json";
+  const MARKET_SNAPSHOT_URLS = [
+    "https://raw.githubusercontent.com/raefa43-dot/RL-k6/market-data/public/market_snapshot.json",
+    "https://cdn.jsdelivr.net/gh/raefa43-dot/RL-k6@market-data/public/market_snapshot.json"
+  ];
   let lastNewsSnapshot = "";
+
+  function renderNewsStatus(message) {
+    if (!newsTrack || newsTrack.childElementCount > 0) return;
+    const status = document.createElement("span");
+    status.className = "news-item news-status";
+    status.dir = "rtl";
+    status.textContent = message;
+    newsTrack.replaceChildren(status);
+    requestAnimationFrame(updateNewsTickerMotion);
+  }
+
+  async function fetchMarketSnapshot() {
+    let lastError = null;
+    for (const url of MARKET_SNAPSHOT_URLS) {
+      try {
+        const response = await fetch(url + "?v=" + Date.now(), {
+          cache: "no-store",
+          mode: "cors"
+        });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        const snapshot = await response.json();
+        if (
+          String(snapshot.project || "").trim().toUpperCase() !== "RL-K6" ||
+          snapshot.live_orders !== false ||
+          !snapshot.news ||
+          !Array.isArray(snapshot.news.items)
+        ) {
+          throw new Error("بيانات الأخبار غير صالحة");
+        }
+        return snapshot;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError || new Error("تعذر الوصول إلى مصادر الأخبار");
+  }
 
   async function refreshNewsTicker() {
     if (!newsTrack) return;
     try {
-      const response = await fetch(
-        MARKET_SNAPSHOT_URL + "?v=" + Date.now(),
-        { cache: "no-store" }
-      );
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      const snapshot = await response.json();
-      if (
-        String(snapshot.project || "").trim().toUpperCase() !== "RL-K6" ||
-        snapshot.live_orders !== false ||
-        !snapshot.news ||
-        !Array.isArray(snapshot.news.items)
-      ) {
-        throw new Error("بيانات الأخبار غير صالحة");
-      }
-      if (snapshot.generated_at === lastNewsSnapshot) return;
+      const snapshot = await fetchMarketSnapshot();
+      if (snapshot.generated_at === lastNewsSnapshot && newsTrack.childElementCount > 0) return;
       const headlines = snapshot.news.items
         .filter(item => typeof item?.title === "string" && item.title.trim())
         .slice(0, 12)
         .map(item => item.title.trim());
+      lastNewsSnapshot = snapshot.generated_at || "";
       if (headlines.length) {
-        lastNewsSnapshot = snapshot.generated_at || "";
         document.dispatchEvent(new CustomEvent("rlk6:news-update", {
           detail: { text: headlines.join("   •   ") }
         }));
+      } else {
+        newsTrack.replaceChildren();
+        renderNewsStatus("لا توجد أخبار منشورة حالياً");
       }
     } catch (error) {
       console.warn("RL-K6 news update unavailable:", error);
+      renderNewsStatus("تعذر جلب الأخبار حالياً — جارٍ إعادة المحاولة");
     }
   }
 
