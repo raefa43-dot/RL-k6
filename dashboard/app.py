@@ -1,5 +1,6 @@
 from datetime import datetime, timezone
 from pathlib import Path
+import math
 
 import pandas as pd
 from flask import Flask, render_template, jsonify, request, send_file
@@ -10,6 +11,7 @@ from data.storage import load_candles
 from data.candle_time import filter_closed_candles
 from engines.features import build_features
 from engines.market_regime import classify_market
+from engines.market_signal import generate_market_signal
 
 
 app = Flask(__name__)
@@ -107,6 +109,88 @@ def candles_api():
         return jsonify({"status": "error", "message": str(exc)}), 503
     except Exception as exc:
         app.logger.exception("Failed to serve stored candles")
+        return jsonify({"status": "error", "message": str(exc)}), 500
+
+
+@app.get("/api/quant")
+def quant_api():
+    """Return real quantitative engine outputs for the latest closed candle."""
+    symbol = request.args.get("symbol", "BTC/USDT")
+    timeframe = request.args.get("timeframe", "15m")
+
+    if symbol not in SYMBOLS:
+        return jsonify({
+            "status": "error",
+            "message": "زوج التداول غير مدعوم",
+            "allowed_symbols": SYMBOLS,
+        }), 400
+
+    if timeframe not in TIMEFRAMES:
+        return jsonify({
+            "status": "error",
+            "message": "الفاصل الزمني غير مدعوم",
+            "allowed_timeframes": TIMEFRAMES,
+        }), 400
+
+    try:
+        candles = load_candles(symbol, timeframe)
+        candles = filter_closed_candles(candles, timeframe).tail(500)
+        if candles.empty:
+            return jsonify({
+                "status": "error",
+                "message": "لا توجد شموع مغلقة متاحة للتحليل",
+            }), 503
+
+        features = build_features(candles, timeframe)
+        regimes = classify_market(features)
+        signals = generate_market_signal(regimes)
+        last = signals.iloc[-1]
+
+        def number(column):
+            value = last[column]
+            if pd.isna(value):
+                return None
+            value = float(value)
+            return value if math.isfinite(value) else None
+
+        signal_status = str(last["signal_status"])
+        reasons = last["signal_reasons"]
+        if not isinstance(reasons, list):
+            reasons = []
+
+        return jsonify({
+            "project": "RL-k6",
+            "status": "ok" if signal_status == "OK" else "insufficient_data",
+            "source": "local_storage",
+            "symbol": symbol,
+            "timeframe": timeframe,
+            "timestamp": int(last["timestamp"]),
+            "rsi": number("rsi_14"),
+            "macd": number("macd"),
+            "macd_signal": number("macd_signal"),
+            "macd_histogram": number("macd_histogram"),
+            "ema": number("ema_20"),
+            "sma": number("sma_20"),
+            "atr": number("atr_14"),
+            "atr_pct": number("atr_pct"),
+            "volatility": number("volatility_20"),
+            "trend": str(last["trend_regime"]),
+            "volatility_regime": str(last["volatility_regime"]),
+            "regime": str(last["market_regime"]),
+            "signal_status": signal_status,
+            "signal": str(last["market_signal"]),
+            "signal_score": number("signal_score"),
+            "signal_strength": str(last["signal_strength"]),
+            "signal_reasons": reasons,
+            "live_orders": False,
+            "paper_trading": False,
+        })
+    except FileNotFoundError as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 503
+    except ValueError as exc:
+        return jsonify({"status": "error", "message": str(exc)}), 422
+    except Exception as exc:
+        app.logger.exception("Failed to calculate quantitative analysis")
         return jsonify({"status": "error", "message": str(exc)}), 500
 
 
