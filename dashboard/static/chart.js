@@ -7,7 +7,7 @@
   const note = document.createElement("div"); note.className = "chart-note"; // سطر التنبيه
   box.append(cv, note); // إضافتهما للصفحة
   let pair = "BTCUSDT", tf = "15m"; // العملة والفريم
-  let data = [], count = 80, offset = 0, mouse = null, ws = null, run = 0, demo = false; // حالة الرسم
+  let data = [], count = 80, offset = 0, mouse = null, ws = null, run = 0; // حالة الرسم
   const on = {}; // المؤشرات المفعّلة
   document.querySelectorAll("[data-ind]").forEach(i => on[i.dataset.ind] = i.checked); // قراءة الاختيارات
   const send = (name, detail) => document.dispatchEvent(new CustomEvent(name, { detail })); // إرسال حدث للواجهة
@@ -87,10 +87,27 @@
     const id = ++run; // رقم الطلب لتجاهل القديم
     ws?.close(); ws = null; data = []; offset = 0; demo = false; note.textContent = "جارٍ التحميل…"; draw(); // تصفير
     try { // محاولة الاتصال
-      const res = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${pair}&interval=${tf.toLowerCase()}&limit=500`); // طلب 500 شمعة
-      if (!res.ok) throw new Error(); // خطأ من الخادم
-      const rows = await res.json(); if (id !== run) return; // تجاهل الرد القديم
-      data = rows.map(bar); note.textContent = ""; // حفظ الشموع
+      let res = await fetch(`/api/candles?symbol=${encodeURIComponent(pair.replace(/(USDT)$/, "/$1"))}&timeframe=${encodeURIComponent(tf)}&limit=500`, { cache: "no-store" }); // طلب البيانات من محرك RL-K6 أولاً
+      let rows;
+      if (res.status === 404) { // استضافة GitHub Pages لا توفر Flask API
+        res = await fetch(`https://data-api.binance.vision/api/v3/klines?symbol=${pair}&interval=${tf.toLowerCase()}&limit=500`);
+        if (!res.ok) throw new Error(`تعذر جلب بيانات Binance: HTTP ${res.status}`);
+        rows = (await res.json()).map(bar);
+      } else {
+        if (!res.ok) {
+          let detail = "";
+          try { detail = (await res.json()).message || ""; } catch {}
+          throw new Error(detail || `تعذر جلب بيانات RL-K6: HTTP ${res.status}`);
+        }
+        const payload = await res.json();
+        if (payload.project !== "RL-k6" || payload.live_orders !== false || !Array.isArray(payload.candles)) {
+          throw new Error("استجابة بيانات RL-K6 غير صالحة");
+        }
+        rows = payload.candles.map(x => ({ t: +x.timestamp, o: +x.open, h: +x.high, l: +x.low, c: +x.close, v: +x.volume }));
+      }
+      if (id !== run) return; // تجاهل الرد القديم
+      if (!rows.length) throw new Error("لا توجد شموع متاحة لهذا الزوج والفاصل");
+      data = rows; note.textContent = ""; // حفظ الشموع
       ws = new WebSocket(`wss://data-stream.binance.vision/ws/${pair.toLowerCase()}@kline_${tf.toLowerCase()}`); // البث المباشر
       ws.onmessage = e => { // عند وصول تحديث
         if (id !== run) return; // بث قديم
@@ -99,13 +116,13 @@
         publish(); draw(); // تحديث الشاشة
       }; // نهاية الكتلة
       ws.onclose = () => { if (id === run) note.textContent = "انقطع البث المباشر، غيّر الفريم لإعادة الاتصال"; }; // تنبيه الانقطاع
-    } catch { // عند فشل الاتصال
+    } catch (error) { // عند فشل الاتصال لا نعرض بيانات وهمية
       if (id !== run) return; // طلب قديم
-      let p = 100; demo = true; // سعر افتراضي
-      data = Array.from({ length: 200 }, (_, i) => { const o = p; p += (Math.random() - 0.5) * 3; return { t: Date.now() - (200 - i) * 9e5, o, c: p, h: Math.max(o, p) + Math.random(), l: Math.min(o, p) - Math.random(), v: Math.random() * 100 }; }); // شموع تجريبية
-      note.textContent = "⚠ بيانات تجريبية وليست أسعاراً حقيقية (تعذر الاتصال)"; // تنبيه واضح
+      data = [];
+      note.textContent = error?.message || "تعذر تحميل بيانات السوق الحقيقية";
+      send("rlk6:chart-error", { message: note.textContent });
     } // نهاية الكتلة
-    send("rlk6:chart-ready"); if (!demo) publish(); draw(); // إخفاء النص المؤقت والرسم
+    send("rlk6:chart-ready"); if (data.length) publish(); draw(); // تحديث الرسم
   } // نهاية الكتلة
 
   const zoom = f => { count = Math.round(Math.min(250, Math.max(20, count * f))); draw(); }; // تكبير وتصغير
