@@ -5,46 +5,46 @@
       "calibration": {
         "status": "fitted",
         "method": "scalar_temperature_scaling",
-        "temperature": 1.051196323410978,
-        "validation_rows": 6910
+        "temperature": 1.0777691541520114,
+        "validation_rows": 6930
       },
       "evaluation": "chronological_out_of_sample_test",
-      "training_rows": 33000,
-      "test_rows": 7120,
-      "accuracy": 0.4174157303370786,
-      "log_loss": 1.0504111329021404,
-      "brier_score": 0.6404136283275539,
-      "generated_at": "2026-12-26T05:36:28.056689+00:00"
+      "training_rows": 33050,
+      "test_rows": 7130,
+      "accuracy": 0.4280504908835905,
+      "log_loss": 1.0464935402385822,
+      "brier_score": 0.6370355124427224,
+      "generated_at": "2026-12-26T10:07:29.016049+00:00"
     },
     "30m": {
       "calibration": {
         "status": "fitted",
         "method": "scalar_temperature_scaling",
-        "temperature": 1.0777691541520114,
-        "validation_rows": 5530
+        "temperature": 1.1050137103527575,
+        "validation_rows": 5540
       },
       "evaluation": "chronological_out_of_sample_test",
-      "training_rows": 26550,
+      "training_rows": 26580,
       "test_rows": 5740,
-      "accuracy": 0.47073170731707314,
-      "log_loss": 0.9788272369214837,
-      "brier_score": 0.5996000476779692,
-      "generated_at": "2026-12-26T05:36:28.056689+00:00"
+      "accuracy": 0.47282229965156797,
+      "log_loss": 0.9776090923759194,
+      "brier_score": 0.5986252753875473,
+      "generated_at": "2026-12-26T10:07:29.016049+00:00"
     },
     "1h": {
       "calibration": {
         "status": "fitted",
         "method": "scalar_temperature_scaling",
-        "temperature": 0.9512970866899025,
-        "validation_rows": 4840
+        "temperature": 0.9753445989443437,
+        "validation_rows": 4850
       },
       "evaluation": "chronological_out_of_sample_test",
-      "training_rows": 23330,
+      "training_rows": 23340,
       "test_rows": 5050,
-      "accuracy": 0.4766336633663366,
-      "log_loss": 0.9204157881922914,
-      "brier_score": 0.5727535279190527,
-      "generated_at": "2026-12-26T05:36:28.056689+00:00"
+      "accuracy": 0.4801980198019802,
+      "log_loss": 0.918982581239857,
+      "brier_score": 0.5714752295390486,
+      "generated_at": "2026-12-26T10:07:29.016049+00:00"
     },
     "4h": {
       "calibration": {
@@ -59,453 +59,453 @@
       "accuracy": 0.5986754966887418,
       "log_loss": 0.8020294577688521,
       "brier_score": 0.5104488714873514,
-      "generated_at": "2026-12-26T05:36:28.056689+00:00"
+      "generated_at": "2026-12-26T10:07:29.016049+00:00"
     }
   },
   "status": "ok",
-  "generated_at": "2026-12-26T05:36:28.056689+00:00",
+  "generated_at": "2026-12-26T10:07:29.016049+00:00",
   "live_orders": false,
   "paper_trading": false,
   "horizon": 20,
   "horizon_unit": "candles",
   "timeframes": {
     "15m": {
-      "generated_at": "2026-12-26T05:36:28.056689+00:00",
+      "generated_at": "2026-12-26T10:07:29.016049+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
           "symbol": "BTC/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
+          "timestamp": 1798268400000,
           "forecast": "DOWN",
-          "confidence": 0.47614678795692267,
+          "confidence": 0.47704114689205424,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.47614678795692267,
-            "NEUTRAL": 0.20637375964388197,
-            "UP": 0.3174794523991954
+            "DOWN": 0.47704114689205424,
+            "NEUTRAL": 0.22260214337486375,
+            "UP": 0.3003567097330819
           }
         },
         "ZEC/USDT": {
           "status": "ok",
           "symbol": "ZEC/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
+          "timestamp": 1798268400000,
           "forecast": "DOWN",
-          "confidence": 0.4886275689250244,
+          "confidence": 0.5022537064749663,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4886275689250244,
-            "NEUTRAL": 0.1296769248766365,
-            "UP": 0.3816955061983391
+            "DOWN": 0.5022537064749663,
+            "NEUTRAL": 0.16338161582273208,
+            "UP": 0.3343646777023017
           }
         },
         "QNT/USDT": {
           "status": "ok",
           "symbol": "QNT/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
+          "timestamp": 1798268400000,
           "forecast": "DOWN",
-          "confidence": 0.4635396326947131,
+          "confidence": 0.4819780614333713,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4635396326947131,
-            "NEUTRAL": 0.218959980874505,
-            "UP": 0.31750038643078193
+            "DOWN": 0.4819780614333713,
+            "NEUTRAL": 0.22276900063865743,
+            "UP": 0.29525293792797114
           }
         },
         "BNB/USDT": {
           "status": "ok",
           "symbol": "BNB/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
+          "timestamp": 1798268400000,
           "forecast": "DOWN",
-          "confidence": 0.46355564267629534,
+          "confidence": 0.4691043824797864,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.46355564267629534,
-            "NEUTRAL": 0.2358688700897233,
-            "UP": 0.3005754872339813
+            "DOWN": 0.4691043824797864,
+            "NEUTRAL": 0.259551681092271,
+            "UP": 0.27134393642794247
           }
         },
         "SOL/USDT": {
           "status": "ok",
           "symbol": "SOL/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
+          "timestamp": 1798268400000,
           "forecast": "DOWN",
-          "confidence": 0.4776617220174935,
+          "confidence": 0.4697637976909333,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4776617220174935,
-            "NEUTRAL": 0.1971720259903648,
-            "UP": 0.32516625199214183
+            "DOWN": 0.4697637976909333,
+            "NEUTRAL": 0.21025828066143407,
+            "UP": 0.3199779216476327
           }
         },
         "PROM/USDT": {
           "status": "ok",
           "symbol": "PROM/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
-          "forecast": "DOWN",
-          "confidence": 0.4906040489535795,
+          "timestamp": 1798268400000,
+          "forecast": "UP",
+          "confidence": 0.44128032272274065,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4906040489535795,
-            "NEUTRAL": 0.16037718687845645,
-            "UP": 0.34901876416796396
+            "DOWN": 0.43004642291029693,
+            "NEUTRAL": 0.12867325436696248,
+            "UP": 0.44128032272274065
           }
         },
         "LINK/USDT": {
           "status": "ok",
           "symbol": "LINK/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
-          "forecast": "UP",
-          "confidence": 0.3914274693978211,
+          "timestamp": 1798268400000,
+          "forecast": "DOWN",
+          "confidence": 0.48378930541136117,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.38190999810386306,
-            "NEUTRAL": 0.2266625324983159,
-            "UP": 0.3914274693978211
+            "DOWN": 0.48378930541136117,
+            "NEUTRAL": 0.22206367300116417,
+            "UP": 0.2941470215874746
           }
         },
         "NEAR/USDT": {
           "status": "ok",
           "symbol": "NEAR/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
+          "timestamp": 1798268400000,
           "forecast": "DOWN",
-          "confidence": 0.51838446315342,
+          "confidence": 0.4848925458078713,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.51838446315342,
-            "NEUTRAL": 0.1616491534536896,
-            "UP": 0.31996638339289035
+            "DOWN": 0.4848925458078713,
+            "NEUTRAL": 0.19443129147440064,
+            "UP": 0.32067616271772803
           }
         },
         "LTC/USDT": {
           "status": "ok",
           "symbol": "LTC/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
+          "timestamp": 1798268400000,
           "forecast": "DOWN",
-          "confidence": 0.4568524324602883,
+          "confidence": 0.44970977316577476,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4568524324602883,
-            "NEUTRAL": 0.21510024764242053,
-            "UP": 0.3280473198972913
+            "DOWN": 0.44970977316577476,
+            "NEUTRAL": 0.239733397764874,
+            "UP": 0.31055682906935117
           }
         },
         "RENDER/USDT": {
           "status": "ok",
           "symbol": "RENDER/USDT",
           "timeframe": "15m",
-          "timestamp": 1798261200000,
-          "forecast": "UP",
-          "confidence": 0.3966446674271269,
+          "timestamp": 1798268400000,
+          "forecast": "DOWN",
+          "confidence": 0.4679469132225638,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.3910480015339067,
-            "NEUTRAL": 0.21230733103896643,
-            "UP": 0.3966446674271269
+            "DOWN": 0.4679469132225638,
+            "NEUTRAL": 0.22484940741141174,
+            "UP": 0.3072036793660245
           }
         }
       }
     },
     "30m": {
-      "generated_at": "2026-12-26T05:36:28.056689+00:00",
+      "generated_at": "2026-12-26T10:07:29.016049+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
           "symbol": "BTC/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.5029795298737428,
+          "confidence": 0.4898633959607903,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.5029795298737428,
-            "NEUTRAL": 0.14934599002639695,
-            "UP": 0.3476744800998603
+            "DOWN": 0.4898633959607903,
+            "NEUTRAL": 0.1685199784101448,
+            "UP": 0.3416166256290649
           }
         },
         "ZEC/USDT": {
           "status": "ok",
           "symbol": "ZEC/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.4867646269144832,
+          "confidence": 0.4885198020087772,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4867646269144832,
-            "NEUTRAL": 0.1118651828200397,
-            "UP": 0.40137019026547704
+            "DOWN": 0.4885198020087772,
+            "NEUTRAL": 0.13728870413663408,
+            "UP": 0.37419149385458866
           }
         },
         "QNT/USDT": {
           "status": "ok",
           "symbol": "QNT/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.45736155145408613,
+          "confidence": 0.4661920160996067,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.45736155145408613,
-            "NEUTRAL": 0.1785297192547194,
-            "UP": 0.36410872929119437
+            "DOWN": 0.4661920160996067,
+            "NEUTRAL": 0.16877251916487318,
+            "UP": 0.3650354647355202
           }
         },
         "BNB/USDT": {
           "status": "ok",
           "symbol": "BNB/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.48953719168688065,
+          "confidence": 0.4979093665279531,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.48953719168688065,
-            "NEUTRAL": 0.17060119955715283,
-            "UP": 0.33986160875596666
+            "DOWN": 0.4979093665279531,
+            "NEUTRAL": 0.18945769673554771,
+            "UP": 0.3126329367364991
           }
         },
         "SOL/USDT": {
           "status": "ok",
           "symbol": "SOL/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.46632423257158784,
+          "confidence": 0.47150589713733204,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.46632423257158784,
-            "NEUTRAL": 0.1547627723189056,
-            "UP": 0.37891299510950655
+            "DOWN": 0.47150589713733204,
+            "NEUTRAL": 0.16139684013374153,
+            "UP": 0.36709726272892645
           }
         },
         "PROM/USDT": {
           "status": "ok",
           "symbol": "PROM/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "UP",
-          "confidence": 0.4680483135488764,
+          "confidence": 0.449371495834462,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4184880295903223,
-            "NEUTRAL": 0.11346365686080143,
-            "UP": 0.4680483135488764
+            "DOWN": 0.4355928101590355,
+            "NEUTRAL": 0.11503569400650251,
+            "UP": 0.449371495834462
           }
         },
         "LINK/USDT": {
           "status": "ok",
           "symbol": "LINK/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.4363517524113258,
+          "confidence": 0.4985165341094274,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4363517524113258,
-            "NEUTRAL": 0.17966303878881087,
-            "UP": 0.3839852087998634
+            "DOWN": 0.4985165341094274,
+            "NEUTRAL": 0.16722735727638213,
+            "UP": 0.33425610861419053
           }
         },
         "NEAR/USDT": {
           "status": "ok",
           "symbol": "NEAR/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.48966427089811293,
+          "confidence": 0.5069264531610129,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.48966427089811293,
-            "NEUTRAL": 0.15023110703637466,
-            "UP": 0.36010462206551236
+            "DOWN": 0.5069264531610129,
+            "NEUTRAL": 0.14543202960172505,
+            "UP": 0.347641517237262
           }
         },
         "LTC/USDT": {
           "status": "ok",
           "symbol": "LTC/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.5096010728305338,
+          "confidence": 0.5066019456562469,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.5096010728305338,
-            "NEUTRAL": 0.14758325653965013,
-            "UP": 0.3428156706298161
+            "DOWN": 0.5066019456562469,
+            "NEUTRAL": 0.18035368774494553,
+            "UP": 0.31304436659880747
           }
         },
         "RENDER/USDT": {
           "status": "ok",
           "symbol": "RENDER/USDT",
           "timeframe": "30m",
-          "timestamp": 1798259400000,
+          "timestamp": 1798266600000,
           "forecast": "DOWN",
-          "confidence": 0.49433444097266077,
+          "confidence": 0.5058466788493101,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.49433444097266077,
-            "NEUTRAL": 0.13684670701267734,
-            "UP": 0.36881885201466186
+            "DOWN": 0.5058466788493101,
+            "NEUTRAL": 0.15263005395692736,
+            "UP": 0.3415232671937625
           }
         }
       }
     },
     "1h": {
-      "generated_at": "2026-12-26T05:36:28.056689+00:00",
+      "generated_at": "2026-12-26T10:07:29.016049+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
           "symbol": "BTC/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "DOWN",
-          "confidence": 0.4677270607832158,
+          "confidence": 0.43083568161281033,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4677270607832158,
-            "NEUTRAL": 0.1327183153340437,
-            "UP": 0.39955462388274043
+            "DOWN": 0.43083568161281033,
+            "NEUTRAL": 0.14538209795462567,
+            "UP": 0.423782220432564
           }
         },
         "ZEC/USDT": {
           "status": "ok",
           "symbol": "ZEC/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "DOWN",
-          "confidence": 0.49883989838183773,
+          "confidence": 0.47592858020607726,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.49883989838183773,
-            "NEUTRAL": 0.06880026153915304,
-            "UP": 0.4323598400790092
+            "DOWN": 0.47592858020607726,
+            "NEUTRAL": 0.08393867840060881,
+            "UP": 0.4401327413933138
           }
         },
         "QNT/USDT": {
           "status": "ok",
           "symbol": "QNT/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "DOWN",
-          "confidence": 0.4958444447681706,
+          "confidence": 0.46883670084926066,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4958444447681706,
-            "NEUTRAL": 0.12545679961204717,
-            "UP": 0.3786987556197822
+            "DOWN": 0.46883670084926066,
+            "NEUTRAL": 0.1245836422363677,
+            "UP": 0.4065796569143717
           }
         },
         "BNB/USDT": {
           "status": "ok",
           "symbol": "BNB/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "DOWN",
-          "confidence": 0.4345316693247504,
+          "confidence": 0.4241622485058287,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4345316693247504,
-            "NEUTRAL": 0.16424514705194473,
-            "UP": 0.4012231836233049
+            "DOWN": 0.4241622485058287,
+            "NEUTRAL": 0.16424123705495308,
+            "UP": 0.41159651443921824
           }
         },
         "SOL/USDT": {
           "status": "ok",
           "symbol": "SOL/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "UP",
-          "confidence": 0.4362015962344243,
+          "confidence": 0.4580462302670004,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4189233560667699,
-            "NEUTRAL": 0.14487504769880574,
-            "UP": 0.4362015962344243
+            "DOWN": 0.38249514647920274,
+            "NEUTRAL": 0.15945862325379687,
+            "UP": 0.4580462302670004
           }
         },
         "PROM/USDT": {
           "status": "ok",
           "symbol": "PROM/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "UP",
-          "confidence": 0.5216122146980645,
+          "confidence": 0.5295411271190141,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.3918241684645422,
-            "NEUTRAL": 0.08656361683739326,
-            "UP": 0.5216122146980645
+            "DOWN": 0.36740692803714425,
+            "NEUTRAL": 0.10305194484384175,
+            "UP": 0.5295411271190141
           }
         },
         "LINK/USDT": {
           "status": "ok",
           "symbol": "LINK/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "DOWN",
-          "confidence": 0.46407204898358195,
+          "confidence": 0.4358799048312547,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.46407204898358195,
-            "NEUTRAL": 0.13121456820626054,
-            "UP": 0.40471338281015756
+            "DOWN": 0.4358799048312547,
+            "NEUTRAL": 0.14342226061114957,
+            "UP": 0.4206978345575957
           }
         },
         "NEAR/USDT": {
           "status": "ok",
           "symbol": "NEAR/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
+          "timestamp": 1798264800000,
           "forecast": "DOWN",
-          "confidence": 0.5058923584980253,
+          "confidence": 0.48102028585056067,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.5058923584980253,
-            "NEUTRAL": 0.1082733008841605,
-            "UP": 0.38583434061781413
+            "DOWN": 0.48102028585056067,
+            "NEUTRAL": 0.09535108834700302,
+            "UP": 0.4236286258024362
           }
         },
         "LTC/USDT": {
           "status": "ok",
           "symbol": "LTC/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
-          "forecast": "DOWN",
-          "confidence": 0.44123033881671764,
+          "timestamp": 1798264800000,
+          "forecast": "UP",
+          "confidence": 0.44123948050235184,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.44123033881671764,
-            "NEUTRAL": 0.12221649647293926,
-            "UP": 0.4365531647103432
+            "DOWN": 0.41653242019085834,
+            "NEUTRAL": 0.14222809930678976,
+            "UP": 0.44123948050235184
           }
         },
         "RENDER/USDT": {
           "status": "ok",
           "symbol": "RENDER/USDT",
           "timeframe": "1h",
-          "timestamp": 1798257600000,
-          "forecast": "DOWN",
-          "confidence": 0.4398835163638974,
+          "timestamp": 1798264800000,
+          "forecast": "UP",
+          "confidence": 0.43245587641014366,
           "confidence_type": "temperature_scaled_class_probability",
           "probabilities": {
-            "DOWN": 0.4398835163638974,
-            "NEUTRAL": 0.13340532605451652,
-            "UP": 0.4267111575815862
+            "DOWN": 0.4204730171801613,
+            "NEUTRAL": 0.14707110640969506,
+            "UP": 0.43245587641014366
           }
         }
       }
     },
     "4h": {
-      "generated_at": "2026-12-26T05:36:28.056689+00:00",
+      "generated_at": "2026-12-26T10:07:29.016049+00:00",
       "symbols": {
         "BTC/USDT": {
           "status": "ok",
